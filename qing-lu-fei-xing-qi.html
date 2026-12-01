@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>私密飞行棋</title>
+<style>
+  :root{
+    --bg:#fff7f9; --bg2:#eef5ff; --card:#ffffff; --ink:#2b2130; --muted:#7a6b7d;
+    --pink:#e7548a; --pink-soft:#ffd9e7; --pink-deep:#c22e68;
+    --blue:#3a7bd5; --blue-soft:#d3e6ff; --blue-deep:#245fa8;
+    --line:#ecdde6; --gold:#e9a13b; --shadow:0 10px 30px rgba(90,40,80,.14);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#1d1622; --bg2:#141c2b; --card:#2a2133; --ink:#f6eef3; --muted:#b8a6ba;
+      --line:#463650; --pink-soft:#5a2c44; --blue-soft:#27436b; --shadow:0 10px 30px rgba(0,0,0,.4); }
+  }
+  *{box-sizing:border-box}
+  html,body{width:100%;overflow-x:hidden}
+  body{margin:0;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:linear-gradient(160deg,var(--bg),var(--bg2));color:var(--ink);min-height:100vh;-webkit-text-size-adjust:100%}
+  button{font-family:inherit;cursor:pointer;min-height:44px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .wrap{max-width:820px;margin:0 auto;padding:14px 12px 40px}
+  h1{font-size:24px;margin:4px 0 2px;text-align:center;letter-spacing:1px}
+  .sub{text-align:center;color:var(--muted);font-size:13px;margin:0 0 12px}
+  .topbar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+  .btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;font-size:14px;box-shadow:var(--shadow)}
+  .btn:active{transform:scale(.97)}
+  .turnbar{display:flex;gap:8px;margin-bottom:10px}
+  .pcard{flex:1;border-radius:14px;padding:10px 12px;background:var(--card);border:2px solid var(--line);transition:.2s}
+  .pcard .nm{font-weight:700;font-size:16px}
+  .pcard .st{font-size:12px;color:var(--muted);margin-top:2px}
+  .pcard.pink.active{border-color:var(--pink);background:var(--pink-soft)}
+  .pcard.blue.active{border-color:var(--blue);background:var(--blue-soft)}
+  .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:middle}
+  .dot.p{background:var(--pink)} .dot.b{background:var(--blue)}
+  /* Board */
+  .boardwrap{position:relative;width:100%;max-width:720px;margin:0 auto;aspect-ratio:1/1;background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:8px}
+  #planes{position:absolute;inset:0;pointer-events:none}
+  #planes .plane{pointer-events:auto}
+  .board{position:relative;width:100%;height:100%;display:grid;grid-template-columns:repeat(15,1fr);grid-template-rows:repeat(15,1fr);gap:2px}
+  .cell{border-radius:4px;background:#f4eef2;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden}
+  @media (prefers-color-scheme: dark){ .cell{background:#3a3045} }
+  .cell.loop{background:#fdfbf7;border:1px solid #e7dce4}
+  @media (prefers-color-scheme: dark){ .cell.loop{background:#332a40;border-color:#4a3c58} }
+  .cell .em{font-size:clamp(10px,3.4vw,20px);line-height:1.05}
+  .cell .lb{font-size:clamp(6px,1.9vw,11px);line-height:1.15;color:var(--muted);white-space:nowrap}
+  .cell.safe{outline:2px solid var(--gold);outline-offset:-2px}
+  .cell.c-pink{background:var(--pink-soft)} .cell.c-blue{background:var(--blue-soft)}
+  .cell.c-green{background:#d9efdc} .cell.c-yellow{background:#fbeecb}
+  .cell.home-pink{background:var(--pink);opacity:.75} .cell.home-blue{background:var(--blue);opacity:.75}
+  .cell.center{background:linear-gradient(135deg,var(--pink-soft) 50%,var(--blue-soft) 50%);font-size:clamp(10px,3vw,18px)}
+  .yard{position:absolute;border-radius:12px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;place-items:center;padding:9%}
+  .yard.pink{left:0;top:0;width:40%;height:40%;background:var(--pink-soft);border:2px solid var(--pink)}
+  .yard.blue{right:0;bottom:0;width:40%;height:40%;background:var(--blue-soft);border:2px solid var(--blue)}
+  .yard.green{right:0;top:0;width:40%;height:40%;background:#e2f1e4;border:2px dashed #9dc4a4}
+  .yard.yellow{left:0;bottom:0;width:40%;height:40%;background:#fdf3d3;border:2px dashed #dcc37e}
+  @media (prefers-color-scheme: dark){ .yard.green{background:#26382a}.yard.yellow{background:#3d3520} }
+  .slot{width:72%;height:72%;border-radius:50%;background:rgba(255,255,255,.75);display:flex;align-items:center;justify-content:center}
+  @media (prefers-color-scheme: dark){ .slot{background:rgba(0,0,0,.25)} }
+  .plane{width:clamp(20px,6.4vw,40px);height:clamp(20px,6.4vw,40px);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:clamp(12px,3.8vw,22px);color:#fff;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);position:absolute;z-index:5;transform:translate(-50%,-50%);transition:left .16s,top .16s}
+  .plane.p{background:var(--pink)} .plane.b{background:var(--blue)}
+  .plane.movable{animation:pulse 0.8s infinite;cursor:pointer;z-index:8}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(233,161,59,.75)}50%{box-shadow:0 0 0 7px rgba(233,161,59,0)}}
+  @media (prefers-reduced-motion: reduce){ .plane.movable{animation:none;outline:3px solid var(--gold)} }
+  .plane.done{opacity:.45}
+  /* Controls */
+  .controls{display:flex;align-items:center;gap:12px;justify-content:center;margin-top:14px}
+  .dice{width:72px;height:72px;border-radius:16px;background:var(--card);border:2px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:10px;box-shadow:var(--shadow)}
+  .dice i{border-radius:50%;margin:2px}
+  .dice i.on{background:var(--ink)}
+  .dice.rolling{animation:shake .45s}
+  @keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
+  .rollbtn{border:none;border-radius:999px;padding:14px 28px;font-size:17px;font-weight:700;color:#fff;background:linear-gradient(90deg,var(--pink),var(--blue));box-shadow:var(--shadow)}
+  .rollbtn:disabled{opacity:.45}
+  .msg{text-align:center;min-height:44px;font-size:14px;margin-top:10px;line-height:1.5;padding:0 6px}
+  .hint{text-align:center;font-size:12px;color:var(--muted)}
+  /* Overlays */
+  .overlay{position:fixed;inset:0;background:rgba(30,16,32,.62);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+  .overlay.show{display:flex}
+  .sheet{background:var(--card);color:var(--ink);border-radius:20px;max-width:480px;width:100%;max-height:88vh;overflow:auto;padding:22px 20px;box-shadow:var(--shadow)}
+  .sheet h2{margin:0 0 8px;font-size:21px;text-align:center}
+  .sheet h3{margin:16px 0 6px;font-size:16px}
+  .sheet p,.sheet li{font-size:14px;line-height:1.65}
+  .sheet ul{padding-left:20px;margin:6px 0}
+  .big-emoji{text-align:center;font-size:52px;margin:6px 0}
+  .taskdesc{font-size:16px;line-height:1.7;text-align:center;background:var(--bg);border-radius:12px;padding:14px;margin:12px 0}
+  .rowbtns{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+  .rowbtns button{border-radius:12px;border:none;padding:13px;font-size:16px;font-weight:600}
+  .ok{background:var(--pink);color:#fff}
+  .fail{background:var(--card);color:var(--ink);border:2px solid var(--line)!important}
+  .alt{background:var(--blue);color:#fff}
+  .ghost{background:transparent;color:var(--muted);border:1px solid var(--line)!important}
+  .mission{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;display:flex;gap:8px;align-items:center;justify-content:space-between}
+  .mission .t{font-size:14px;line-height:1.5}
+  .mission.done{opacity:.55;text-decoration:line-through}
+  .mission button{flex:none;border:none;border-radius:999px;background:var(--pink);color:#fff;padding:6px 14px;font-size:13px}
+  .tierbtns{display:flex;gap:8px;margin:10px 0}
+  .tierbtns button{flex:1;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;padding:10px 4px}
+  .tierbtns button.sel{border-color:var(--pink);background:var(--pink-soft)}
+  .punitem{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:11px 12px;margin:6px 0;font-size:14px}
+  textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:15px;font-family:inherit;background:var(--bg);color:var(--ink);min-height:76px}
+  .demandshow{font-size:17px;text-align:center;background:var(--pink-soft);border-radius:12px;padding:14px;margin-top:12px;line-height:1.6;display:none}
+  .legend{display:flex;gap:14px;justify-content:center;font-size:12px;color:var(--muted);margin-top:8px;flex-wrap:wrap}
+  /* 手机端适配：棋盘按屏幕宽度自适应，控件不溢出 */
+  @media (max-width:560px){
+    .wrap{padding:10px 8px 32px}
+    h1{font-size:20px}
+    .sub{font-size:12px;margin-bottom:8px}
+    .topbar{gap:6px;margin-bottom:8px}
+    .btn{padding:7px 12px;font-size:13px}
+    .turnbar{gap:6px}
+    .pcard{padding:8px 10px;border-radius:12px}
+    .pcard .nm{font-size:14px}
+    .boardwrap{padding:4px;border-radius:14px}
+    .board{gap:1px}
+    .cell{border-radius:3px}
+    .cell .lb{display:none}
+    .plane{width:clamp(18px,6vw,26px);height:clamp(18px,6vw,26px);font-size:clamp(11px,3.4vw,15px);border-width:1.5px}
+    .controls{gap:10px;margin-top:10px;flex-wrap:wrap}
+    .dice{width:60px;height:60px;border-radius:14px;padding:8px}
+    .rollbtn{padding:12px 22px;font-size:16px}
+    .msg{font-size:13px;min-height:40px}
+    .overlay{padding:10px}
+    .sheet{padding:18px 14px;border-radius:16px;max-height:92dvh}
+    .big-emoji{font-size:42px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>💕 私密飞行棋 ✈️</h1>
+  <p class="sub">两个人 · 一部手机 · 轮流传着玩</p>
+  <div class="topbar">
+    <button class="btn" id="btnRules">📖 玩法说明</button>
+    <button class="btn" id="btnMissions">🃏 查看我的隐藏任务</button>
+    <button class="btn" id="btnRestart">🔄 重新开始</button>
+  </div>
+
+  <div class="turnbar">
+    <div class="pcard pink" id="card0"><span class="dot p"></span><span class="nm">女生 · 粉色</span><div class="st" id="st0"></div></div>
+    <div class="pcard blue" id="card1"><span class="dot b"></span><span class="nm">男生 · 蓝色</span><div class="st" id="st1"></div></div>
+  </div>
+
+  <div class="boardwrap">
+    <div class="board" id="board"></div>
+    <div class="yard pink" id="yard0"></div>
+    <div class="yard green"></div>
+    <div class="yard yellow"></div>
+    <div class="yard blue" id="yard1"></div>
+    <div id="planes"></div>
+  </div>
+  <div class="legend"><span>⭐ 金边 = 安全区，不会被撞</span><span>格子上的 emoji = 情趣任务格</span></div>
+
+  <div class="controls">
+    <div class="dice" id="dice"></div>
+    <button class="rollbtn" id="btnRoll">🎲 掷骰子</button>
+  </div>
+  <div class="msg" id="msg"></div>
+  <p class="hint">轮到谁就把手机递给谁 · 掷到 6 才能起飞 · 点发光的飞机走棋</p>
+</div>
+
+<!-- 任务卡 -->
+<div class="overlay" id="ovTask">
+  <div class="sheet">
+    <div class="big-emoji" id="taskEmoji"></div>
+    <h2 id="taskName"></h2>
+    <div class="taskdesc" id="taskDesc"></div>
+    <p style="text-align:center;color:var(--muted);font-size:13px">做完点「完成」继续游戏；完不成就要接受惩罚，惩罚由系统从全部惩罚池里随机抽，谁也挑不了。</p>
+    <div class="rowbtns">
+      <button class="ok" id="taskDone">✅ 完成</button>
+      <button class="fail" id="taskFail">😣 完不成，接受惩罚</button>
+    </div>
+  </div>
+</div>
+
+<!-- 随机惩罚 -->
+<div class="overlay" id="ovPunish">
+  <div class="sheet">
+    <h2>🎲 随机惩罚</h2>
+    <p id="punishWho" style="text-align:center"></p>
+    <p style="text-align:center;color:var(--muted);font-size:13px">惩罚由系统从全部惩罚池里随机抽取，轻、中、重都有可能，谁也挑不了，全看运气。</p>
+    <div class="demandshow" id="punishShow" style="display:block"></div>
+    <div class="rowbtns"><button class="alt" id="punishClose">接受惩罚，继续游戏</button></div>
+  </div>
+</div>
+
+<!-- 隐藏任务 -->
+<div class="overlay" id="ovMissionGate">
+  <div class="sheet">
+    <h2>🃏 隐藏任务</h2>
+    <p style="text-align:center" id="missionGateText"></p>
+    <p style="text-align:center;color:var(--muted);font-size:13px">把手机递给当前玩家，对方先别看哦。</p>
+    <div class="rowbtns">
+      <button class="ok" id="missionReveal">我是当前玩家，查看</button>
+      <button class="ghost" id="missionGateClose">取消</button>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="ovMissions">
+  <div class="sheet">
+    <h2 id="missionTitle"></h2>
+    <p style="font-size:13px;color:var(--muted)">偷偷完成，别被对方发现是任务。点「完成」亮出任务并选一个奖励。</p>
+    <div id="missionList"></div>
+    <div class="rowbtns"><button class="alt" id="missionHide">🙈 藏起来</button></div>
+  </div>
+</div>
+
+<!-- 奖励选择 -->
+<div class="overlay" id="ovReward">
+  <div class="sheet">
+    <h2>🎁 任务完成！选一个奖励</h2>
+    <p style="text-align:center" id="rewardText"></p>
+    <div class="rowbtns">
+      <button class="ok" data-reward="extra">🎲 再掷一次</button>
+      <button class="ok" data-reward="revive">✈️ 复活一架在基地的飞机到起点</button>
+      <button class="ok" data-reward="punish">😏 让对方抽一个随机惩罚</button>
+      <button class="ok" data-reward="double">🎲🎲 下一回合掷两个骰子取大的</button>
+    </div>
+  </div>
+</div>
+
+<!-- 交换选择 -->
+<div class="overlay" id="ovSwap">
+  <div class="sheet">
+    <h2>🔄 交换格</h2>
+    <p style="text-align:center">点一架对方的飞机，和你刚落地的飞机交换位置。</p>
+    <div class="rowbtns" id="swapList"></div>
+    <div class="rowbtns"><button class="ghost" id="swapSkip">不交换</button></div>
+  </div>
+</div>
+
+<!-- 胜利 -->
+<div class="overlay" id="ovWin">
+  <div class="sheet">
+    <div class="big-emoji">🏆💕</div>
+    <h2 id="winTitle"></h2>
+    <p style="text-align:center">赢家可以提一个要求，输的人要照做：</p>
+    <textarea id="demandInput" placeholder="比如：今晚的安排由我说了算……"></textarea>
+    <div class="rowbtns"><button class="ok" id="demandShowBtn">说出我的要求</button></div>
+    <div class="demandshow" id="demandShow"></div>
+    <div id="unfinishedBox"></div>
+    <div class="rowbtns"><button class="alt" id="winRestart">🔄 再来一局</button></div>
+  </div>
+</div>
+
+<!-- 规则 -->
+<div class="overlay" id="ovRules">
+  <div class="sheet">
+    <h2>📖 玩法说明</h2>
+    <h3>一、基本玩法</h3>
+    <ul>
+      <li>两个人玩，每人 4 架飞机：粉色是女生，蓝色是男生，轮流掷骰子传手机玩。</li>
+      <li>棋盘一圈 52 格。掷到 <b>6</b> 才能让一架飞机起飞到起点格；掷到 6 可以再掷一次；连续三个 6，第三次作废并换人。</li>
+      <li>点数走几格，顺时针绕一圈后进入自己颜色的终点跑道（5 格），最后一步进终点必须刚好掷到，多了不能走、留在原地等下一轮。</li>
+      <li>落在对方飞机上，把对方撞回基地（被撞的人还要接受一个惩罚，由系统随机抽）。金边安全格和自己颜色的格子不会被撞。</li>
+      <li>先把 4 架飞机全部送到终点的人赢，赢家可以向输家提一个要求。</li>
+    </ul>
+    <h3>二、情趣格子（48 个）</h3>
+    <p>落在带 emoji 的格子上，要完成对应任务；完不成就接受惩罚（见第四部分）。写了「后退」的格子，做完任务后这架飞机要按写的格数后退（退到起点格为止）。</p>
+    <ul id="rulesTiles"></ul>
+    <h3>三、隐藏任务</h3>
+    <p>开局每人随机抽 3 张隐藏任务，只有自己能看（点上方「查看我的隐藏任务」）。偷偷完成，点「完成」亮出来并选一个奖励：再掷一次 / 复活一架在基地的飞机 / 让对方抽一个随机惩罚 / 下一回合掷两个骰子取大的。游戏结束时没完成的任务，每张要接受一次惩罚（系统随机抽）。</p>
+    <ul id="rulesMissions"></ul>
+    <h3>四、惩罚（系统随机抽）</h3>
+    <p>任务完不成、被撞回基地、或游戏结束时有没完成的隐藏任务，都要接受惩罚。惩罚不再由对方挑选轻 / 中 / 重，而是由系统从下面全部惩罚池里随机抽一个，抽中哪个就是哪个。</p>
+    <div id="rulesPunish"></div>
+    <div class="rowbtns"><button class="alt" id="rulesClose">知道啦，开始玩</button></div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+/* ---------- 数据 ---------- */
+var SPECIALS=[
+ {e:"🔥",n:"浅尝格",d:"插进去动几下就要拔出来，动5下就停，停10秒再继续，循环三次"},
+ {e:"🎬",n:"看片格",d:"两个人一起看一部AV，看完之后按照里面的动作做一遍"},
+ {e:"🍑",n:"亲屁股格",d:"亲对方的屁股一下，亲10秒"},
+ {e:"🦶",n:"亲脚格",d:"亲对方的脚一下，亲10秒"},
+ {e:"🍒",n:"亲胸格",d:"亲对方的胸部一下，亲10秒"},
+ {e:"💋",n:"隐私亲吻格",d:"亲吻对方的隐私部位，亲30秒"},
+ {e:"👄",n:"口交格",d:"给对方口交一次，时间由对方定"},
+ {e:"👄",n:"被口格",d:"对方给你口交一次，时间由你定，你只管享受"},
+ {e:"👅",n:"被舔格",d:"被对方舔隐私部位30秒"},
+ {e:"🧎",n:"跪喊格",d:"跪在对方面前，喊对方一个亲密的昵称，喊三遍"},
+ {e:"🔥",n:"壁咚格",d:"把对方壁咚30秒，期间不能笑场，笑了就再加30秒"},
+ {e:"💋",n:"亲吻格",d:"对方指定一个地方亲，脖子、耳后、锁骨、腰都算"},
+ {e:"👗",n:"脱衣格",d:"脱一件衣服，袜子、发圈都算，先脱完三件的人要接受一个大惩罚"},
+ {e:"🔄",n:"交换格",d:"和对方的一架飞机换位置",swap:true},
+ {e:"🎯",n:"指定格",d:"对方指定你做任何一个动作，限时10秒完成"},
+ {e:"👕",n:"互脱格",d:"两个人同时脱对方一件衣服，谁先脱下来谁赢"},
+ {e:"💋",n:"限时亲吻格",d:"两个人亲吻30秒，期间不能分开，分开了就重来"},
+ {e:"🤏",n:"伸手格",d:"男生把手伸进女生裤子里，揉三秒"},
+ {e:"🧎",n:"女上格",d:"女在上、男在下的姿势，保持30秒"},
+ {e:"✋",n:"手帮格",d:"用手帮对方十秒"},
+ {e:"🧎",n:"跪口格",d:"女生跪下来，给对方口交一次，时间由对方定"},
+ {e:"👅",n:"跪舔格",d:"男生跪下来，舔对方的隐私部位，舔30秒"},
+ {e:"📸",n:"私密照片格",d:"拍一张私密照片，只有两个人知道，不能发给别人"},
+ {e:"🎥",n:"亲密视频格",d:"拍一段做爱时的亲密视频，拍完了必须两个人一起欣赏"},
+ {e:"🍒",n:"乳交格",d:"跟对方乳交半分钟"},
+ {e:"📹",n:"脱光视频格",d:"后退六格并脱光（穿情趣内衣）拍视频10秒",back:6},
+ {e:"🧎",n:"跪口10秒格",d:"对方站着，自己跪着帮他口10秒"},
+ {e:"🍑",n:"被亲屁股格",d:"被对方亲屁股一下"},
+ {e:"🦶",n:"被亲脚格",d:"被对方亲脚一下"},
+ {e:"🍒",n:"被亲胸格",d:"被对方亲胸一下"},
+ {e:"💆",n:"被按摩格",d:"被对方按摩1分钟，按哪里由你指定"},
+ {e:"🍆",n:"按摩棒格",d:"被对手用按摩棒按摩阴蒂或菊花30秒"},
+ {e:"👅",n:"指定舔格",d:"指定身上任意位置，让对方舔20秒"},
+ {e:"🍆",n:"高潮格",d:"使用按摩棒将对方弄兴奋，然后把对方弄到高潮"},
+ {e:"👅",n:"全身舔格",d:"从额头直往下舔到脚趾"},
+ {e:"👗",n:"被脱衣格",d:"对方给你脱一件衣服"},
+ {e:"🧎",n:"跪口一分钟格",d:"对方站着，自己跪着帮他口一分钟"},
+ {e:"🪞",n:"镜子格",d:"对着镜子后入一分钟，不许射"},
+ {e:"📹",n:"爱爱视频格",d:"拍一段和对方爱爱的视频"},
+ {e:"💪",n:"被抱转格",d:"对方抱你转一圈"},
+ {e:"👄",n:"吸乳头格",d:"吸吮对方的乳头30秒"},
+ {e:"👄",n:"含住格",d:"用嘴含住对方的蛋蛋或阴蒂半分钟"},
+ {e:"👗",n:"脱光格",d:"后退二格并脱光（穿情趣内衣）",back:2},
+ {e:"👄",n:"口交15秒格",d:"给对方口交15秒"},
+ {e:"🍷",n:"被喂酒格",d:"对方喂你喝一口酒，用嘴喂"},
+ {e:"👅",n:"舔颈胸格",d:"舔对手的脖子到胸30秒"},
+ {e:"🔥",n:"弄硬弄湿格",d:"把对方弄硬或弄湿"},
+ {e:"💋",n:"舌吻格",d:"和对方舌吻10秒"}
+];
+var MISSIONS=[
+ {e:"🔥",n:"浅尝任务",d:"插进去动几下就要拔出来，动5下就停，不能被对方发现是任务"},
+ {e:"🎬",n:"看片任务",d:"两个人一起看一部AV，看完之后按照里面的动作做一遍"},
+ {e:"🍑",n:"亲屁股任务",d:"亲对方的屁股一下，不能被对方发现是任务"},
+ {e:"🦶",n:"亲脚任务",d:"亲对方的脚一下，不能被对方发现是任务"},
+ {e:"🍒",n:"亲胸任务",d:"亲对方的胸部一下，不能被对方发现是任务"},
+ {e:"👄",n:"口交任务",d:"在对方不知情的情况下主动给对方口交一次"},
+ {e:"👄",n:"深喉任务",d:"给对方深喉一次，坚持10秒"},
+ {e:"🧎",n:"跪喊任务",d:"跪在对方面前，喊对方一个亲密的昵称，喊三遍"},
+ {e:"💋",n:"隐私亲吻任务",d:"亲吻对方的隐私部位，不能被对方发现是任务"},
+ {e:"🤫",n:"偷亲",d:"在对方不知情的情况下亲对方三次"},
+ {e:"💬",n:"表白",d:"让对方主动说出“我爱你”"},
+ {e:"🎲",n:"连六",d:"连续三次掷出6"},
+ {e:"✈️",n:"吃子",d:"吃掉对方一架飞机"},
+ {e:"🛡️",n:"安全",d:"连续三次不被对方撞到"},
+ {e:"👗",n:"脱衣",d:"让对方主动脱一件衣服"},
+ {e:"🎭",n:"演技",d:"装作生气30秒，对方哄你才算完成"},
+ {e:"🔄",n:"交换",d:"和对方的一架飞机换位置"},
+ {e:"🎯",n:"指定",d:"让对方做10个俯卧撑"},
+ {e:"🛏️",n:"抱枕",d:"抱着对方30秒，期间对方不能动"},
+ {e:"🤏",n:"伸手任务",d:"男生把手伸进女生裤子里，揉三秒，不能被对方发现是任务"},
+ {e:"🧎",n:"女上任务",d:"女在上、男在下的姿势，保持30秒"},
+ {e:"✋",n:"手帮任务",d:"用手帮对方十秒"},
+ {e:"🧎",n:"跪口任务",d:"女生跪下来，给对方口交一次，时间由对方定"},
+ {e:"👅",n:"跪舔任务",d:"男生跪下来，舔对方的隐私部位，舔30秒"},
+ {e:"📸",n:"私密照片任务",d:"拍一张私密照片，只有两个人知道，不能发给别人"},
+ {e:"🎥",n:"亲密视频任务",d:"拍一段做爱时的亲密视频，拍完了必须两个人一起欣赏"}
+];
+var PUNISH=[
+ ["亲对方一下","做5个深蹲","脱一件衣服"],
+ ["给对方口交一次","跪着喊对方亲密的昵称三遍","亲吻对方隐私部位30秒","亲对方的屁股一下","亲对方的脚一下","亲对方的胸部一下"],
+ ["脱光一件衣服，剩下的游戏全程不穿","给对方口交一次，时间由对方定","两个人一起去洗个澡，洗完再回来继续玩","🔥 浅尝惩罚：插进去动几下就要拔出来，动5下就停，停10秒再继续，循环三次","🎬 看片惩罚：两个人一起看一部AV，看完之后按照里面的动作做一遍，全程照着做","🧎 跪口惩罚：女生跪下来，给对方口交一次，时间由对方定","👅 跪舔惩罚：男生跪下来，舔对方的隐私部位，舔30秒","📸 私密照片惩罚：拍一张私密照片，只有两个人知道，不能发给别人","🎥 亲密视频惩罚：拍一段做爱时的亲密视频，拍完了必须两个人一起欣赏","🤏 伸手惩罚：男生把手伸进女生裤子里，揉三秒","🧎 女上惩罚：女在上、男在下的姿势，保持30秒","✋ 手帮惩罚：用手帮对方十秒"]
+];
+var PNAMES=["女生 · 粉色","男生 · 蓝色"];
+var PCLASS=["p","b"];
+/* 52格环路坐标 (row,col) */
+var LOOP=[[6,1],[6,2],[6,3],[6,4],[6,5],[5,6],[4,6],[3,6],[2,6],[1,6],[0,6],[0,7],[0,8],[1,8],[2,8],[3,8],[4,8],[5,8],[6,9],[6,10],[6,11],[6,12],[6,13],[6,14],[7,14],[8,14],[8,13],[8,12],[8,11],[8,10],[8,9],[9,8],[10,8],[11,8],[12,8],[13,8],[14,8],[14,7],[14,6],[13,6],[12,6],[11,6],[10,6],[9,6],[8,5],[8,4],[8,3],[8,2],[8,1],[8,0],[7,0],[6,0]];
+var START=[0,26];
+var HOME={0:[[7,1],[7,2],[7,3],[7,4],[7,5]],1:[[7,13],[7,12],[7,11],[7,10],[7,9]]};
+var SAFE={0:1,13:1,26:1,39:1};
+/* 特殊格分布：环路下标 -> SPECIALS下标 */
+var TILEIDX=[]; for(var _li=0;_li<52;_li++){ if(_li!==0&&_li!==13&&_li!==26&&_li!==39) TILEIDX.push(_li); }
+var TILEMAP={}; TILEIDX.forEach(function(li,i){ TILEMAP[li]=SPECIALS[i]; });
+var FINISH=57;
+
+/* ---------- 状态 ---------- */
+var S;
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function newGame(){
+  S={cur:0, planes:[[-1,-1,-1,-1],[-1,-1,-1,-1]], dice:0, phase:"roll", sixStreak:0,
+     movable:[], doubleDice:[false,false], missions:[[],[]], pendingAfter:null, lastMoved:null, swapPlane:null, over:false};
+  [0,1].forEach(function(p){ S.missions[p]=shuffle(MISSIONS.map(function(_,i){return i;})).slice(0,3).map(function(i){return {idx:i,done:false};}); });
+}
+newGame();
+
+/* ---------- 棋盘渲染 ---------- */
+var board=document.getElementById("board"), cellEls={};
+function key(r,c){return r+","+c;}
+(function buildBoard(){
+  var loopSet={}, homeSet={};
+  LOOP.forEach(function(rc,i){ loopSet[key(rc[0],rc[1])]=i; });
+  [0,1].forEach(function(p){ HOME[p].forEach(function(rc){ homeSet[key(rc[0],rc[1])]=p; }); });
+  for(var r=0;r<15;r++)for(var c=0;c<15;c++){
+    var d=document.createElement("div"); d.className="cell";
+    var k=key(r,c);
+    if(r>=6&&r<=8&&c>=6&&c<=8){ d.className="cell center"; if(r===7&&c===7)d.textContent="🏁"; }
+    else if(loopSet[k]!==undefined){
+      var li=loopSet[k]; d.className="cell loop";
+      if(li===0)d.classList.add("c-pink"); if(li===13)d.classList.add("c-green");
+      if(li===26)d.classList.add("c-blue"); if(li===39)d.classList.add("c-yellow");
+      if(SAFE[li])d.classList.add("safe");
+      var sp=TILEMAP[li];
+      if(sp){ d.innerHTML='<span class="em">'+sp.e+'</span><span class="lb">'+sp.n.replace("格","")+'</span>'; }
+      else if(li===0||li===26){ d.innerHTML='<span class="em">🚀</span>'; }
+    }
+    else if(homeSet[k]!==undefined){ d.className="cell "+(homeSet[k]===0?"home-pink":"home-blue"); }
+    board.appendChild(d); cellEls[k]=d;
+  }
+  [0,1].forEach(function(p){
+    var yard=document.getElementById("yard"+p);
+    for(var i=0;i<4;i++){ var s=document.createElement("div"); s.className="slot"; yard.appendChild(s); }
+  });
+})();
+
+var planesEl=document.getElementById("planes");
+var planeEls=[[],[]];
+[0,1].forEach(function(p){ for(var i=0;i<4;i++){
+  var el=document.createElement("div"); el.className="plane "+PCLASS[p]; el.textContent="✈️"; el.dataset.p=p; el.dataset.i=i;
+  el.addEventListener("click",function(ev){
+    var t=ev.currentTarget;
+    onPlaneTap(parseInt(t.dataset.p,10), parseInt(t.dataset.i,10));
+  });
+  planesEl.appendChild(el); planeEls[p].push(el);
+}});
+
+function loopIndexOf(p,prog){ return (START[p]+prog)%52; }
+function posOf(p,i){
+  var prog=S.planes[p][i], wrap=document.querySelector(".boardwrap");
+  var W=wrap.clientWidth, cell=W/15;
+  if(prog===-1){
+    /* 基地槽位：粉左上、蓝右下 */
+    var cols=2, slot=i, sx=(slot%2), sy=Math.floor(slot/2);
+    var baseX = p===0 ? W*0.065 : W*0.665, baseY = p===0 ? W*0.065 : W*0.665;
+    return {x: baseX + (sx+0.5)*(W*0.27/2)+W*0.0 + (sx? W*0.135:0)*0 + (0.5+sx)* (W*0.40*0.5) - W*0.20 + W*0.20, y:0}; /* replaced below */
+  }
+  return null;
+}
+/* 更可靠的定位：用格子元素的位置 */
+function placePlanes(){
+  var wrap=document.querySelector(".boardwrap");
+  [0,1].forEach(function(p){ S.planes[p].forEach(function(prog,i){
+    var el=planeEls[p][i]; el.classList.toggle("done",prog===FINISH);
+    var target=null;
+    if(prog===-1){
+      var yard=document.getElementById("yard"+p), slot=yard.children[i];
+      target=slot;
+    } else if(prog===FINISH){
+      target=cellEls[key(7,7)];
+    } else if(prog<=51){
+      var li=loopIndexOf(p,prog), rc=LOOP[li]; target=cellEls[key(rc[0],rc[1])];
+    } else {
+      var rc2=HOME[p][prog-52]; target=cellEls[key(rc2[0],rc2[1])];
+    }
+    if(!target) return;
+    var wr=wrap.getBoundingClientRect(), tr=target.getBoundingClientRect();
+    /* 同格多架飞机时错开 */
+    var stack=0,total=0;
+    [0,1].forEach(function(pp){ S.planes[pp].forEach(function(pg,j){ if(pg!==-1&&pg===prog&&pp===p){} }); });
+    var same=[];
+    [0,1].forEach(function(pp){ S.planes[pp].forEach(function(pg,j){ if(pg===prog&&!(prog===-1)&&planeCellKey(pp,pg)===planeCellKey(p,prog)) same.push(pp+":"+j); }); });
+    var idx=same.indexOf(p+":"+i); total=same.length;
+    var off=(total>1)? (idx-(total-1)/2)*9 : 0;
+    el.style.left=(tr.left-wr.left+tr.width/2+off)+"px";
+    el.style.top=(tr.top-wr.top+tr.height/2+off*0.6)+"px";
+    var movable = S.phase==="move" && S.cur===p && S.movable.indexOf(i)>=0;
+    el.classList.toggle("movable",movable);
+  });});
+}
+function planeCellKey(p,prog){
+  if(prog===FINISH)return "fin"; if(prog<=51)return "L"+loopIndexOf(p,prog); return "H"+p+"-"+prog;
+}
+window.addEventListener("resize",placePlanes);
+
+/* ---------- UI ---------- */
+var msgEl=document.getElementById("msg"), diceEl=document.getElementById("dice"), rollBtn=document.getElementById("btnRoll");
+var PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+function drawDice(v){ diceEl.innerHTML=""; for(var i=0;i<9;i++){ var s=document.createElement("i"); if(v&&PIPS[v].indexOf(i)>=0)s.className="on"; diceEl.appendChild(s);} }
+drawDice(6);
+function setMsg(t){ msgEl.innerHTML=t; }
+function refresh(){
+  [0,1].forEach(function(p){
+    document.getElementById("card"+p).classList.toggle("active",S.cur===p&&!S.over);
+    var done=S.planes[p].filter(function(x){return x===FINISH;}).length;
+    var out=S.planes[p].filter(function(x){return x>=0&&x<FINISH;}).length;
+    document.getElementById("st"+p).textContent="已到终点 "+done+" / 4 · 在场上 "+out+" 架";
+  });
+  rollBtn.disabled = S.phase!=="roll"||S.over;
+  rollBtn.textContent = S.phase==="roll" ? ("🎲 "+(S.cur===0?"女生":"男生")+"掷骰子") : "🎲 掷骰子";
+  placePlanes();
+}
+
+/* ---------- 流程 ---------- */
+function endTurn(){
+  S.cur=1-S.cur; S.sixStreak=0; S.phase="roll"; S.movable=[];
+  setMsg("轮到 <b>"+PNAMES[S.cur]+"</b>，把手机递过去，点「掷骰子」。");
+  refresh();
+}
+function afterMoveCheck(extra){
+  if(S.planes[S.cur].every(function(x){return x===FINISH;})){ winGame(); return; }
+  if(extra){ S.phase="roll"; setMsg("掷到 6，再掷一次！"); refresh(); }
+  else endTurn();
+}
+rollBtn.addEventListener("click",function(){
+  if(S.phase!=="roll"||S.over)return;
+  var p=S.cur;
+  var useDouble=S.doubleDice[p];
+  var v1=Math.floor(Math.random()*6)+1, v=Math.floor(Math.random()*6)+1;
+  var val = useDouble? Math.max(v1,v): v1;
+  if(useDouble){ S.doubleDice[p]=false; }
+  diceEl.classList.add("rolling");
+  setTimeout(function(){ diceEl.classList.remove("rolling"); drawDice(val); doRoll(val,useDouble,v1,v); },380);
+  drawDice(0);
+});
+function doRoll(val,useDouble,v1,v2){
+  var p=S.cur; S.dice=val;
+  if(val===6){ S.sixStreak++; } else S.sixStreak=0;
+  if(S.sixStreak>=3){
+    setMsg("😅 连续三个 6！第三次作废，换人。"); S.sixStreak=0; S.phase="roll";
+    setTimeout(endTurn,900); refresh(); return;
+  }
+  if(useDouble) setMsg("两个骰子 "+v1+" 和 "+v2+"，取大的 <b>"+val+"</b>。");
+  /* 可移动飞机 */
+  var mov=[];
+  S.planes[p].forEach(function(prog,i){
+    if(prog===FINISH)return;
+    if(prog===-1){ if(val===6)mov.push(i); }
+    else if(prog+val<=FINISH)mov.push(i);
+  });
+  S.movable=mov;
+  if(!mov.length){
+    setMsg(PNAMES[p]+" 掷到 <b>"+val+"</b>，没有能走的飞机，换人。");
+    S.phase="wait"; refresh();
+    setTimeout(function(){ if(val===6){S.phase="roll";setMsg("掷到 6，再掷一次！");refresh();} else endTurn(); },1000);
+    return;
+  }
+  S.phase="move";
+  setMsg(PNAMES[p]+" 掷到 <b>"+val+"</b>，点一架发光的飞机"+(val===6?"（可起飞 ✈️）":"")+"。");
+  refresh();
+}
+function onPlaneTap(p,i){
+  if(S.phase!=="move"||S.cur!==p||S.movable.indexOf(i)<0)return;
+  var val=S.dice, prog=S.planes[p][i], wasSix=(val===6);
+  S.phase="anim"; S.movable=[]; refresh();
+  if(prog===-1){
+    S.planes[p][i]=0; S.lastMoved={p:p,i:i};
+    refresh();
+    setTimeout(function(){ landCheck(p,i,wasSix); },260);
+    return;
+  }
+  var target=prog+val, step=prog;
+  var timer=setInterval(function(){
+    step++; S.planes[p][i]=step; placePlanes();
+    if(step>=target){ clearInterval(timer); S.lastMoved={p:p,i:i}; setTimeout(function(){ landCheck(p,i,wasSix); },200); }
+  },170);
+}
+function landCheck(p,i,wasSix){
+  var prog=S.planes[p][i];
+  /* 撞机 */
+  var captured=false;
+  if(prog<=51){
+    var li=loopIndexOf(p,prog), opp=1-p;
+    if(!SAFE[li]){
+      S.planes[opp].forEach(function(op,j){ if(op>=0&&op<=51&&loopIndexOf(opp,op)===li){ S.planes[opp][j]=-1; captured=true; } });
+    }
+  }
+  if(captured){
+    setMsg("💥 撞到了！对方的飞机被撞回基地，被撞的人接受一个随机惩罚。");
+    refresh();
+    openPunish(1-p,"被撞回基地的人",function(){ afterLandTile(p,i,wasSix); });
+    return;
+  }
+  afterLandTile(p,i,wasSix);
+}
+function afterLandTile(p,i,wasSix){
+  var prog=S.planes[p][i];
+  if(prog<=51){
+    var sp=TILEMAP[loopIndexOf(p,prog)];
+    if(sp){ openTask(sp,p,i,wasSix); refresh(); return; }
+  }
+  if(prog===FINISH) setMsg("🎉 一架飞机到终点啦！");
+  afterMoveCheck(wasSix);
+}
+/* ---------- 任务卡 ---------- */
+var curTask=null;
+function openTask(sp,p,i,wasSix){
+  curTask={sp:sp,p:p,i:i,wasSix:wasSix};
+  document.getElementById("taskEmoji").textContent=sp.e;
+  document.getElementById("taskName").textContent=sp.n;
+  document.getElementById("taskDesc").textContent=sp.d;
+  show("ovTask");
+}
+document.getElementById("taskDone").addEventListener("click",function(){
+  hide("ovTask"); var t=curTask; curTask=null;
+  if(t.sp.swap){ openSwap(t); return; }
+  if(t.sp.back){ applyBack(t); return; }
+  afterMoveCheck(t.wasSix);
+});
+function applyBack(t){
+  var prog=S.planes[t.p][t.i];
+  S.planes[t.p][t.i]=Math.max(0,prog-t.sp.back);
+  setMsg("📹 任务完成，这架飞机按格子要求后退 "+t.sp.back+" 格。");
+  refresh();
+  setTimeout(function(){ afterMoveCheck(t.wasSix); },400);
+}
+document.getElementById("taskFail").addEventListener("click",function(){
+  hide("ovTask"); var t=curTask; curTask=null;
+  openPunish(t.p,PNAMES[t.p],function(){ afterMoveCheck(t.wasSix); });
+});
+/* 交换 */
+function openSwap(t){
+  var opp=1-t.p, list=document.getElementById("swapList"); list.innerHTML="";
+  var any=false;
+  S.planes[opp].forEach(function(op,j){
+    if(op>=0&&op<=51){ any=true;
+      var b=document.createElement("button"); b.className="alt"; b.textContent="交换对方第 "+(j+1)+" 架飞机";
+      b.addEventListener("click",function(){
+        /* 把对方飞机的环路位置换算成己方进度，反之亦然 */
+        var myProg=S.planes[t.p][t.i], opProg=S.planes[opp][j];
+        var myLi=loopIndexOf(t.p,myProg), opLi=loopIndexOf(opp,opProg);
+        S.planes[t.p][t.i]=(opLi-START[t.p]+52)%52;
+        S.planes[opp][j]=(myLi-START[opp]+52)%52;
+        hide("ovSwap"); setMsg("🔄 两架飞机交换了位置！"); refresh();
+        afterMoveCheck(t.wasSix);
+      });
+      list.appendChild(b);
+    }
+  });
+  if(!any){ setMsg("对方没有在场上的飞机可以交换。"); afterMoveCheck(t.wasSix); return; }
+  S.swapCtx=t; show("ovSwap");
+}
+document.getElementById("swapSkip").addEventListener("click",function(){
+  hide("ovSwap"); var t=S.swapCtx; afterMoveCheck(t.wasSix);
+});
+/* ---------- 惩罚（系统随机抽） ---------- */
+var TIER_NAMES=["轻惩罚","中惩罚","重惩罚"];
+var PUNISH_POOL=[];
+PUNISH.forEach(function(tier,ti){ tier.forEach(function(txt){ PUNISH_POOL.push({tier:TIER_NAMES[ti],text:txt}); }); });
+var punishCb=null;
+function openPunish(targetPlayer,whoText,cb){
+  punishCb=cb;
+  var pick=PUNISH_POOL[Math.floor(Math.random()*PUNISH_POOL.length)];
+  document.getElementById("punishWho").innerHTML="接受惩罚的是 <b>"+whoText+"</b>：";
+  var s=document.getElementById("punishShow");
+  s.innerHTML="🎲 你抽中了【<b>"+pick.tier+"</b>】<br><b style='font-size:19px'>"+pick.text+"</b><br>做完再继续哦 💕";
+  show("ovPunish");
+}
+document.getElementById("punishClose").addEventListener("click",function(){
+  hide("ovPunish"); var cb=punishCb; punishCb=null; if(cb)cb();
+});
+/* ---------- 隐藏任务 ---------- */
+function show(id){document.getElementById(id).classList.add("show");}
+function hide(id){document.getElementById(id).classList.remove("show");}
+document.getElementById("btnMissions").addEventListener("click",function(){
+  document.getElementById("missionGateText").innerHTML="现在轮到 <b>"+PNAMES[S.cur]+"</b>，这是 TA 的隐藏任务。";
+  show("ovMissionGate");
+});
+document.getElementById("missionGateClose").addEventListener("click",function(){hide("ovMissionGate");});
+document.getElementById("missionReveal").addEventListener("click",function(){
+  hide("ovMissionGate");
+  document.getElementById("missionTitle").textContent="🃏 "+PNAMES[S.cur]+" 的隐藏任务";
+  var list=document.getElementById("missionList"); list.innerHTML="";
+  S.missions[S.cur].forEach(function(m,mi){
+    var md=MISSIONS[m.idx];
+    var row=document.createElement("div"); row.className="mission"+(m.done?" done":"");
+    row.innerHTML='<span class="t">'+md.e+" <b>"+md.n+"</b>："+md.d+"</span>";
+    if(!m.done){
+      var b=document.createElement("button"); b.textContent="完成";
+      b.addEventListener("click",function(){
+        m.done=true; hide("ovMissions");
+        document.getElementById("rewardText").innerHTML=PNAMES[S.cur]+" 完成了隐藏任务「"+md.e+" "+md.n+"」！";
+        S.rewardFor=S.cur; show("ovReward");
+      });
+      row.appendChild(b);
+    } else {
+      var s=document.createElement("span"); s.textContent="✔ 已完成"; row.appendChild(s);
+    }
+    list.appendChild(row);
+  });
+  show("ovMissions");
+});
+document.getElementById("missionHide").addEventListener("click",function(){hide("ovMissions");});
+document.querySelectorAll("[data-reward]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var kind=b.dataset.reward, p=S.rewardFor; hide("ovReward");
+    if(kind==="extra"){
+      if(S.cur===p&&!S.over){ S.phase="roll"; setMsg(PNAMES[p]+" 用奖励再掷一次！"); }
+      else setMsg(PNAMES[p]+" 的奖励：等轮到 TA 时可再掷一次（已记下，本回合先继续）。");
+      if(S.cur===p){ /* 直接给当前玩家额外一掷 */ }
+      refresh();
+    } else if(kind==="revive"){
+      var idx=S.planes[p].indexOf(-1);
+      if(idx>=0){ S.planes[p][idx]=0; setMsg("✈️ "+PNAMES[p]+" 的一架飞机复活到起点格！"); }
+      else setMsg(PNAMES[p]+" 基地里没有飞机可复活，奖励保留为再掷一次。");
+      refresh();
+    } else if(kind==="punish"){
+      openPunish(1-p,PNAMES[1-p]+"（随机惩罚）",function(){ refresh(); });
+    } else if(kind==="double"){
+      S.doubleDice[p]=true; setMsg(PNAMES[p]+" 下一回合掷两个骰子取大的那个 🎲🎲"); refresh();
+    }
+  });
+});
+/* ---------- 胜利 ---------- */
+function winGame(){
+  S.over=true; S.phase="over"; refresh();
+  var w=S.cur, loser=1-w;
+  document.getElementById("winTitle").textContent="🎉 "+PNAMES[w]+" 赢啦！";
+  var un=[];
+  [0,1].forEach(function(p){ S.missions[p].forEach(function(m){ if(!m.done)un.push({p:p,m:MISSIONS[m.idx]}); }); });
+  var box=document.getElementById("unfinishedBox");
+  if(un.length){
+    var html="<h3>📌 没完成的隐藏任务（每张接受一次惩罚，由系统随机抽）</h3><ul>";
+    un.forEach(function(u){ html+="<li>"+PNAMES[u.p]+"：「"+u.m.e+" "+u.m.n+"」— "+u.m.d+"</li>"; });
+    html+="</ul>";
+    box.innerHTML=html+'<div class="rowbtns"><button class="ok" id="unfPunish">为未完成任务抽惩罚</button></div>';
+    setTimeout(function(){
+      var btn=document.getElementById("unfPunish");
+      if(btn)btn.addEventListener("click",function(){ hide("ovWin"); openPunish(loser,"有未完成任务的人",function(){ show("ovWin"); }); });
+    },50);
+  } else box.innerHTML="<p style='text-align:center'>🎉 双方隐藏任务全部完成，太厉害了！</p>";
+  show("ovWin");
+}
+document.getElementById("demandShowBtn").addEventListener("click",function(){
+  var v=document.getElementById("demandInput").value.trim()||"今晚的安排，由赢家说了算 💕";
+  var s=document.getElementById("demandShow"); s.style.display="block";
+  s.innerHTML="赢家的要求是：<br><b>"+v.replace(/</g,"&lt;")+"</b><br>输的人要照做哦 😏";
+});
+document.getElementById("winRestart").addEventListener("click",function(){ hide("ovWin"); restart(); });
+/* ---------- 规则 & 重开 ---------- */
+(function fillRules(){
+  var t=document.getElementById("rulesTiles");
+  SPECIALS.forEach(function(s,i){ var li=document.createElement("li"); li.textContent=(i+1)+". "+s.e+" "+s.n+"："+s.d; t.appendChild(li); });
+  var m=document.getElementById("rulesMissions");
+  MISSIONS.forEach(function(s,i){ var li=document.createElement("li"); li.textContent=(i+1)+". "+s.e+" "+s.n+"："+s.d; m.appendChild(li); });
+  var names=["轻惩罚","中惩罚","重惩罚"], box=document.getElementById("rulesPunish");
+  PUNISH.forEach(function(tier,i){ var p=document.createElement("p"); p.innerHTML="<b>"+names[i]+"：</b>"+tier.join(" / "); box.appendChild(p); });
+})();
+document.getElementById("btnRules").addEventListener("click",function(){show("ovRules");});
+document.getElementById("rulesClose").addEventListener("click",function(){hide("ovRules");});
+function restart(){
+  newGame(); drawDice(6);
+  document.getElementById("demandInput").value="";
+  document.getElementById("demandShow").style.display="none";
+  setMsg("新局开始！每人已抽好 3 张隐藏任务。轮到 <b>女生 · 粉色</b> 先掷骰子，掷到 6 才能起飞。");
+  refresh();
+}
+document.getElementById("btnRestart").addEventListener("click",restart);
+setMsg("轮到 <b>女生 · 粉色</b> 先手：点「掷骰子」，掷到 6 才能起飞。开局每人有 3 张隐藏任务，记得偷偷看。");
+refresh();
+setTimeout(placePlanes,60);
+})();
+</script>
+</body>
+</html>

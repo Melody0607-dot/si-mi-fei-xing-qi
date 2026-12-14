@@ -3,162 +3,330 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
+<meta name="color-scheme" content="dark" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet" />
 <link rel="icon" href="data:," />
-<title>私密飞行棋</title>
+<title>情侣飞行棋</title>
 <style>
   :root{
-    --bg:#fff7f9; --bg2:#eef5ff; --card:#ffffff; --ink:#2b2130; --muted:#7a6b7d;
-    --pink:#e7548a; --pink-soft:#ffd9e7; --pink-deep:#c22e68;
-    --blue:#3a7bd5; --blue-soft:#d3e6ff; --blue-deep:#245fa8;
-    --line:#ecdde6; --gold:#e9a13b; --shadow:0 10px 30px rgba(90,40,80,.14);
-  }
-  @media (prefers-color-scheme: dark){
-    :root{ --bg:#1d1622; --bg2:#141c2b; --card:#2a2133; --ink:#f6eef3; --muted:#b8a6ba;
-      --line:#463650; --pink-soft:#5a2c44; --blue-soft:#27436b; --shadow:0 10px 30px rgba(0,0,0,.4); }
+    --bg:#070405; --ink:#fdeef4; --muted:#c99aab;
+    --pink:#ff5c97; --pink-soft:#3d1626; --pink-deep:#d6336c; --pink-light:#ffd6e4;
+    --blue:#2a2a30; --blue-soft:#17171c; --blue-deep:#101014;
+    --line:#5c2b40; --gold:#ff7fab; --gold-soft:rgba(255,127,171,.55);
+    --shadow:0 18px 44px rgba(0,0,0,.65);
+    --serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
   }
   *{box-sizing:border-box}
   html,body{width:100%;overflow-x:hidden}
-  body{margin:0;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:linear-gradient(160deg,var(--bg),var(--bg2));color:var(--ink);min-height:100vh;-webkit-text-size-adjust:100%}
+  body{margin:0;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);min-height:100vh;-webkit-text-size-adjust:100%;
+    background:
+      radial-gradient(1.5px 1.5px at 12% 8%,rgba(255,182,204,.9),transparent 60%),
+      radial-gradient(1px 1px at 84% 14%,rgba(255,182,204,.8),transparent 60%),
+      radial-gradient(1.5px 1.5px at 70% 42%,rgba(255,140,180,.55),transparent 60%),
+      radial-gradient(1px 1px at 22% 66%,rgba(255,182,204,.6),transparent 60%),
+      radial-gradient(1.5px 1.5px at 90% 78%,rgba(255,140,180,.6),transparent 60%),
+      radial-gradient(1px 1px at 8% 90%,rgba(255,182,204,.7),transparent 60%),
+      radial-gradient(120% 55% at 50% -8%,#3d1224 0%,rgba(61,18,36,0) 55%),
+      radial-gradient(90% 45% at 50% 112%,#2a0e1c 0%,rgba(42,14,28,0) 60%),
+      repeating-linear-gradient(45deg,rgba(255,92,151,.025) 0 1px,transparent 1px 14px),
+      linear-gradient(170deg,#12080e,var(--bg) 55%,#040203);
+    background-attachment:fixed}
+  .bg-rose{position:fixed;font-size:120px;line-height:1;opacity:.16;filter:blur(1px) saturate(1.2);pointer-events:none;z-index:0}
+  .bg-rose.tl{left:-38px;top:64px;transform:rotate(24deg)}
+  .bg-rose.br{right:-40px;bottom:30px;transform:rotate(-18deg)}
+  .bg-rose.tr{right:-30px;top:38%;font-size:76px;opacity:.1}
   button{font-family:inherit;cursor:pointer;min-height:44px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-  .wrap{max-width:820px;margin:0 auto;padding:14px 12px 40px}
-  h1{font-size:24px;margin:4px 0 2px;text-align:center;letter-spacing:1px}
-  .sub{text-align:center;color:var(--muted);font-size:13px;margin:0 0 12px}
-  .topbar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
-  .btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;font-size:14px;box-shadow:var(--shadow)}
-  .btn:active{transform:scale(.97)}
-  .turnbar{display:flex;gap:8px;margin-bottom:10px}
-  .pcard{flex:1;border-radius:14px;padding:10px 12px;background:var(--card);border:2px solid var(--line);transition:.2s}
-  .pcard .nm{font-weight:700;font-size:16px}
-  .pcard .st{font-size:12px;color:var(--muted);margin-top:2px}
-  .pcard.pink.active{border-color:var(--pink);background:var(--pink-soft)}
-  .pcard.blue.active{border-color:var(--blue);background:var(--blue-soft)}
-  .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:middle}
-  .dot.p{background:var(--pink)} .dot.b{background:var(--blue)}
-  /* Board */
-  .boardwrap{position:relative;width:100%;max-width:720px;margin:0 auto;aspect-ratio:1/1;background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:8px}
-  #planes{position:absolute;inset:0;pointer-events:none}
+  .wrap{position:relative;z-index:1;max-width:600px;margin:0 auto;padding:14px 12px 40px}
+  /* ---------- 标题区（照效果图） ---------- */
+  header{position:relative;text-align:center;padding:4px 52px 2px}
+  .iconbtn{position:absolute;top:8px;width:42px;height:42px;min-height:42px;border-radius:50%;border:1px solid var(--gold-soft);
+    background:radial-gradient(circle at 35% 30%,#2b1420,#120a0f);color:#ffb3c9;font-size:18px;
+    box-shadow:0 0 14px rgba(255,92,151,.28),inset 0 1px 0 rgba(255,214,228,.25)}
+  .iconbtn:active{transform:scale(.94)}
+  .iconbtn.left{left:0;font-size:24px;line-height:1}
+  .iconbtn.r1{right:50px}.iconbtn.r2{right:0}
+  .iconbtn.playing{color:#fff;background:radial-gradient(circle at 35% 30%,#ff8fb5,#d6336c);box-shadow:0 0 20px rgba(255,92,151,.65)}
+  .title-heart{color:#ff8fb5;font-size:19px;line-height:1;text-shadow:0 0 12px rgba(255,92,151,.9);margin-bottom:-4px}
+  h1{font-family:var(--serif);font-weight:900;font-size:clamp(34px,9.5vw,52px);margin:0;text-align:center;letter-spacing:6px;text-indent:6px;line-height:1.15;
+    background:linear-gradient(180deg,#fff5f8 8%,#ffd6e4 42%,#ff8fb5 78%,#ff5c97);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 14px rgba(255,92,151,.45)) drop-shadow(0 2px 3px rgba(0,0,0,.7))}
+  .couple-line{display:flex;align-items:center;gap:12px;justify-content:center;margin:5px auto 3px;max-width:380px;
+    font-family:var(--serif);letter-spacing:7px;text-indent:7px;font-size:13px;color:#f3c3d4}
+  .couple-line span{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold-soft))}
+  .couple-line span:last-child{background:linear-gradient(90deg,var(--gold-soft),transparent)}
+  .sub{text-align:center;color:#e5b7c8;font-size:13px;letter-spacing:4px;text-indent:4px;margin:2px 0 14px;font-family:var(--serif)}
+  /* ---------- 玩家卡片 ---------- */
+  .pcard{display:flex;align-items:center;gap:12px;border-radius:20px;padding:10px 14px 10px 10px;margin-bottom:12px;
+    background:linear-gradient(160deg,rgba(43,20,32,.92),rgba(18,10,15,.94));border:1px solid var(--gold-soft);
+    box-shadow:0 0 18px rgba(255,92,151,.16),inset 0 1px 0 rgba(255,214,228,.14),var(--shadow);transition:.25s}
+  .pcard.active{border-color:#ff8fb5;box-shadow:0 0 0 1px rgba(255,143,181,.5),0 0 28px rgba(255,92,151,.42),inset 0 1px 0 rgba(255,214,228,.2),var(--shadow)}
+  .avatar{position:relative;flex:none;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    border:2px solid #ff8fb5;box-shadow:0 0 16px rgba(255,92,151,.55),inset 0 0 0 3px rgba(0,0,0,.45)}
+  .avatar.girl{background:radial-gradient(circle at 35% 28%,#ffb3c9,#ff5c97 58%,#a61e4d)}
+  .avatar.boy{background:radial-gradient(circle at 35% 28%,#4a4a54,#17171c 62%,#000)}
+  .av-face{font-family:var(--serif);font-size:30px;font-weight:900;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.55)}
+  .av-badge{position:absolute;top:-9px;right:-5px;font-size:17px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
+  .av-sex{position:absolute;bottom:-4px;right:-3px;width:20px;height:20px;border-radius:50%;background:#1d1018;border:1px solid #ff8fb5;
+    color:#ffb3c9;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .pinfo{flex:1;min-width:0}
+  .pcard .nm{font-family:var(--serif);font-weight:900;font-size:19px;letter-spacing:2px;color:#fff0f5}
+  .pcard .nm .heart{color:var(--pink);font-size:15px;text-shadow:0 0 8px rgba(255,92,151,.8)}
+  .pcard .nm .gender{font-family:inherit;font-size:11px;font-weight:400;letter-spacing:1px;color:var(--muted);margin-left:6px}
+  .pbar{position:relative;height:7px;border-radius:99px;background:rgba(255,182,204,.16);margin:7px 16px 5px 0;box-shadow:inset 0 1px 3px rgba(0,0,0,.6)}
+  .pbar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ff8fb5,#ff5c97,#d6336c);
+    box-shadow:0 0 10px rgba(255,92,151,.75);transition:width .5s}
+  .pbar-plane{position:absolute;right:-18px;top:50%;transform:translateY(-52%) rotate(90deg);font-size:13px;color:#ffb3c9}
+  .pcard .st{font-size:12px;color:var(--muted);letter-spacing:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pstate{flex:none;border-radius:999px;padding:8px 14px;font-size:13px;letter-spacing:1px;color:#ffd6e4;
+    background:linear-gradient(160deg,#571f38,#33101f);border:1px solid rgba(255,143,181,.5);box-shadow:inset 0 1px 0 rgba(255,214,228,.25)}
+  .pcard.active .pstate{background:linear-gradient(160deg,#ff8fb5,#d6336c);color:#fff;font-weight:800;box-shadow:0 0 16px rgba(255,92,151,.6)}
+  /* ---------- 棋盘 ---------- */
+  .boardwrap{position:relative;width:100%;margin:0 auto 12px;aspect-ratio:1/1;border-radius:24px;padding:9px;
+    background:linear-gradient(160deg,#22121c,#0c070a 72%);
+    border:1.5px solid rgba(255,143,181,.75);
+    box-shadow:0 0 0 1px rgba(0,0,0,.7),0 0 30px rgba(255,92,151,.32),inset 0 0 24px rgba(255,92,151,.1),var(--shadow)}
+  #planes{position:absolute;inset:0;pointer-events:none;z-index:6}
   #planes .plane{pointer-events:auto}
   .board{position:relative;width:100%;height:100%;display:grid;grid-template-columns:repeat(15,1fr);grid-template-rows:repeat(15,1fr);gap:2px}
-  .cell{border-radius:4px;background:#f4eef2;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden}
-  @media (prefers-color-scheme: dark){ .cell{background:#3a3045} }
-  .cell.loop{background:#fdfbf7;border:1px solid #e7dce4}
-  @media (prefers-color-scheme: dark){ .cell.loop{background:#332a40;border-color:#4a3c58} }
-  .cell .em{font-size:clamp(10px,3.4vw,20px);line-height:1.05}
-  .cell .lb{font-size:clamp(6px,1.9vw,11px);line-height:1.15;color:var(--muted);white-space:nowrap}
-  .cell.safe{outline:2px solid var(--gold);outline-offset:-2px}
-  .cell.c-pink{background:var(--pink-soft)} .cell.c-blue{background:var(--blue-soft)}
-  .cell.c-green{background:#d9efdc} .cell.c-yellow{background:#fbeecb}
-  .cell.home-pink{background:var(--pink);opacity:.75} .cell.home-blue{background:var(--blue);opacity:.75}
-  .cell.center{background:linear-gradient(135deg,var(--pink-soft) 50%,var(--blue-soft) 50%);font-size:clamp(10px,3vw,18px)}
-  .yard{position:absolute;border-radius:12px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;place-items:center;padding:9%}
-  .yard.pink{left:0;top:0;width:40%;height:40%;background:var(--pink-soft);border:2px solid var(--pink)}
-  .yard.blue{right:0;bottom:0;width:40%;height:40%;background:var(--blue-soft);border:2px solid var(--blue)}
-  .yard.green{right:0;top:0;width:40%;height:40%;background:#e2f1e4;border:2px dashed #9dc4a4}
-  .yard.yellow{left:0;bottom:0;width:40%;height:40%;background:#fdf3d3;border:2px dashed #dcc37e}
-  @media (prefers-color-scheme: dark){ .yard.green{background:#26382a}.yard.yellow{background:#3d3520} }
-  .slot{width:72%;height:72%;border-radius:50%;background:rgba(255,255,255,.75);display:flex;align-items:center;justify-content:center}
-  @media (prefers-color-scheme: dark){ .slot{background:rgba(0,0,0,.25)} }
-  .plane{width:clamp(20px,6.4vw,40px);height:clamp(20px,6.4vw,40px);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:clamp(12px,3.8vw,22px);color:#fff;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);position:absolute;z-index:5;transform:translate(-50%,-50%);transition:left .16s,top .16s}
-  .plane.p{background:var(--pink)} .plane.b{background:var(--blue)}
-  .plane.movable{animation:pulse 0.8s infinite;cursor:pointer;z-index:8}
-  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(233,161,59,.75)}50%{box-shadow:0 0 0 7px rgba(233,161,59,0)}}
-  @media (prefers-reduced-motion: reduce){ .plane.movable{animation:none;outline:3px solid var(--gold)} }
-  .plane.done{opacity:.45}
-  /* Controls */
+  .cell{border-radius:4px;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden}
+  .cell.loop{border:1px solid rgba(255,143,181,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+  .cell.cyc0{background:linear-gradient(155deg,#e0447c,#a61e4d)}
+  .cell.cyc1{background:linear-gradient(155deg,#26222a,#0d0b10)}
+  .cell.cyc2{background:linear-gradient(155deg,#ffe3ec,#ffb3c9)}
+  .cell.cyc3{background:linear-gradient(155deg,#ff8fb5,#e0447c)}
+  .cell .em{font-size:clamp(10px,3.6vw,20px);line-height:1.05;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))}
+  .cell .lb{font-size:clamp(6px,1.9vw,10px);line-height:1.15;color:#ffe9f1;white-space:nowrap;font-weight:700;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+  .cell.cyc2 .lb{color:#8e1e46;text-shadow:none}
+  .cell.safe{outline:2px solid #ffd6e4;outline-offset:-2px;box-shadow:0 0 10px rgba(255,143,181,.75)}
+  .cell.c-pink{background:linear-gradient(155deg,#ff8fb5,#d6336c)} .cell.c-blue{background:linear-gradient(155deg,#3a3a44,#101014)}
+  .cell.c-green{background:linear-gradient(155deg,#571f38,#33101f)} .cell.c-yellow{background:linear-gradient(155deg,#6e2745,#451830)}
+  .cell.home-pink{background:linear-gradient(155deg,#ff8fb5,#d6336c)}
+  .cell.home-blue{background:linear-gradient(155deg,#33333d,#0c0c10)}
+  .cell.center{background:transparent}
+  .cell .arrow{color:#fff;font-weight:900;font-size:clamp(11px,3.2vw,18px);line-height:1;text-shadow:0 0 7px rgba(255,92,151,.9),0 1px 3px rgba(0,0,0,.6)}
+  .cell.home-blue .arrow{color:#ff8fb5}
+  /* 阵营区 */
+  .yard{position:absolute;width:40%;height:40%;border-radius:18px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;place-items:center;padding:7% 7% 11%}
+  .yard.pink{left:0;top:0;background:radial-gradient(130% 130% at 30% 22%,#e85d8f,#a61e4d 72%);border:1.5px solid #ffb3c9;
+    box-shadow:inset 0 0 0 3px rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.35),0 0 20px rgba(255,92,151,.4)}
+  .yard.blue{right:0;bottom:0;background:radial-gradient(130% 130% at 70% 78%,#33333d,#0a0a0e 75%);border:1.5px solid rgba(255,143,181,.8);
+    box-shadow:inset 0 0 0 3px rgba(0,0,0,.5),0 0 20px rgba(255,92,151,.28)}
+  .yard.decor{border:1.5px solid rgba(255,143,181,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+  .yard.decor.tr{right:0;top:0;background:radial-gradient(130% 130% at 70% 22%,#2b2b34,#09090d 75%);box-shadow:inset 0 0 26px rgba(255,92,151,.16)}
+  .yard.decor.bl{left:0;bottom:0;background:radial-gradient(130% 130% at 30% 78%,#571f38,#220b17 78%);box-shadow:inset 0 0 26px rgba(255,92,151,.22)}
+  .decor-heart{font-size:clamp(34px,10vw,58px);line-height:1;background:linear-gradient(180deg,#ffd6e4,#ff5c97 70%,#a61e4d);
+    -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 12px rgba(255,92,151,.65))}
+  .decor-txt{font-family:var(--serif);letter-spacing:5px;text-indent:5px;font-size:clamp(10px,2.8vw,14px);color:#f3c3d4}
+  .decor-sub{font-size:clamp(8px,2.2vw,10px);letter-spacing:3px;color:var(--muted)}
+  .yard-label{position:absolute;left:50%;bottom:3.5%;transform:translateX(-50%);white-space:nowrap;font-family:var(--serif);
+    font-size:clamp(10px,2.9vw,14px);letter-spacing:3px;padding:2px 12px;border-radius:999px}
+  .yard.pink .yard-label{color:#fff;background:rgba(92,10,40,.55);border:1px solid rgba(255,214,228,.6)}
+  .yard.blue .yard-label{color:#ffd6e4;background:rgba(0,0,0,.6);border:1px solid rgba(255,143,181,.65)}
+  .slot{width:78%;height:78%;border-radius:50%;background:radial-gradient(circle at 40% 32%,#2e2a33,#0a090c 72%);
+    border:2px solid rgba(255,143,181,.85);box-shadow:0 0 12px rgba(255,92,151,.4),inset 0 2px 6px rgba(0,0,0,.8)}
+  .yard.blue .slot{border-color:rgba(255,143,181,.7)}
+  /* 飞机棋子（SVG 喷气机） */
+  .plane{width:clamp(30px,8.6vw,52px);height:clamp(30px,8.6vw,52px);position:absolute;z-index:5;transform:translate(-50%,-50%);
+    transition:left .16s,top .16s;filter:drop-shadow(0 4px 6px rgba(0,0,0,.7))}
+  .plane svg{width:100%;height:100%;display:block}
+  .plane.p svg path{fill:url(#pinkGrad);stroke:#ffd6e4;stroke-width:2.5}
+  .plane.b svg path{fill:url(#blackGrad);stroke:#ff8fb5;stroke-width:2.5}
+  .plane.movable{animation:planePulse .8s infinite;cursor:pointer;z-index:8}
+  @keyframes planePulse{0%,100%{filter:drop-shadow(0 0 3px rgba(255,143,181,.9))}50%{filter:drop-shadow(0 0 14px rgba(255,92,151,1))}}
+  @media (prefers-reduced-motion: reduce){ .plane.movable{animation:none;outline:3px solid #ffd6e4;border-radius:50%} }
+  .plane.done{filter:drop-shadow(0 0 10px rgba(255,214,228,.95))}
+  /* 执行者角标 */
+  .cell .who{position:absolute;top:1px;right:1px;font-size:9px;line-height:1.25;padding:0 3px;border-radius:999px;color:#fff;font-weight:800;z-index:2;box-shadow:0 1px 3px rgba(0,0,0,.55)}
+  .cell .who.girl{background:#a61e4d} .cell .who.boy{background:#101014;border:1px solid #ff8fb5} .cell .who.both{background:#6d4c9e}
+  /* 中央终点徽章 */
+  .finishbadge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:25.5%;aspect-ratio:1/1;border-radius:50%;z-index:4;pointer-events:none;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 50% 38%,#3d1626,#170b12 72%);
+    border:2px solid #ff8fb5;box-shadow:0 0 0 3px rgba(7,4,5,.9),0 0 0 4.5px rgba(255,143,181,.65),0 0 30px rgba(255,92,151,.55),0 12px 28px rgba(0,0,0,.7);
+    animation:finishGlow 1.9s ease-in-out infinite}
+  .finishbadge::before{content:"";position:absolute;inset:-13%;z-index:-1;transform:rotate(45deg);border-radius:12%;
+    background:linear-gradient(145deg,rgba(214,51,108,.5),rgba(92,10,40,.65));border:1.5px solid rgba(255,143,181,.75);
+    box-shadow:0 0 24px rgba(255,92,151,.4)}
+  .fb-crown{color:#ffd6e4;font-size:clamp(13px,3.8vw,22px);line-height:1;text-shadow:0 0 10px rgba(255,92,151,.95)}
+  .fb-finish{font-family:var(--serif);font-size:clamp(8px,2.4vw,13px);letter-spacing:4px;text-indent:4px;color:#f3c3d4;line-height:1.25}
+  .fb-heart{font-size:clamp(30px,9vw,54px);line-height:1.02;
+    background:linear-gradient(160deg,#fff0f5 5%,#ffb3c9 30%,#ff5c97 58%,#c2255c 92%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 12px rgba(255,92,151,.85)) drop-shadow(0 3px 4px rgba(0,0,0,.6))}
+  .fb-title{font-family:var(--serif);font-size:clamp(14px,4.4vw,25px);font-weight:900;color:#fff0f5;letter-spacing:6px;text-indent:6px;line-height:1.15;text-shadow:0 0 12px rgba(255,92,151,.8)}
+  .fb-sub{font-size:clamp(6px,1.8vw,9px);letter-spacing:3px;text-indent:3px;color:#e5b7c8}
+  @keyframes finishGlow{0%,100%{box-shadow:0 0 0 3px rgba(7,4,5,.9),0 0 0 4.5px rgba(255,143,181,.65),0 0 26px rgba(255,92,151,.5),0 12px 28px rgba(0,0,0,.7)}
+    50%{box-shadow:0 0 0 3px rgba(7,4,5,.9),0 0 0 5.5px rgba(255,182,204,.9),0 0 42px rgba(255,92,151,.85),0 12px 30px rgba(0,0,0,.7)}}
+  @media (prefers-reduced-motion: reduce){ .finishbadge{animation:none} }
+  .legend{display:flex;gap:6px 14px;justify-content:center;font-size:12px;color:var(--muted);margin:2px 0 4px;flex-wrap:wrap;text-align:center}
+  .legend b{color:#ff9ec0}
+  /* ---------- 底部控件 ---------- */
   .controls{display:flex;align-items:center;gap:12px;justify-content:center;margin-top:14px}
-  .dice{width:72px;height:72px;border-radius:16px;background:var(--card);border:2px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:10px;box-shadow:var(--shadow)}
-  .dice i{border-radius:50%;margin:2px}
-  .dice i.on{background:var(--ink)}
+  .dicebox{flex:none;text-align:center}
+  .dice{position:relative;width:82px;height:82px;border-radius:19px;transform:rotate(-7deg);
+    background:linear-gradient(150deg,#33333d,#0a0a0e 68%);border:1.5px solid rgba(255,143,181,.7);
+    display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:11px;
+    box-shadow:0 16px 30px rgba(0,0,0,.7),0 0 24px rgba(255,92,151,.4),inset 0 2px 0 rgba(255,214,228,.3)}
+  .dice::after{content:"";position:absolute;left:-16%;right:-16%;bottom:-13px;height:26px;border:1.5px solid rgba(255,143,181,.55);
+    border-top:none;border-radius:50%;transform:rotate(7deg);pointer-events:none}
+  .dice i{border-radius:50%;margin:2.5px}
+  .dice i.on{background:radial-gradient(circle at 38% 32%,#ffd6e4,#ff5c97 72%);box-shadow:0 0 9px rgba(255,92,151,.9)}
   .dice.rolling{animation:shake .45s}
-  @keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
-  .rollbtn{border:none;border-radius:999px;padding:14px 28px;font-size:17px;font-weight:700;color:#fff;background:linear-gradient(90deg,var(--pink),var(--blue));box-shadow:var(--shadow)}
-  .rollbtn:disabled{opacity:.45}
-  .msg{text-align:center;min-height:44px;font-size:14px;margin-top:10px;line-height:1.5;padding:0 6px}
-  .hint{text-align:center;font-size:12px;color:var(--muted)}
-  /* Overlays */
-  .overlay{position:fixed;inset:0;background:rgba(30,16,32,.62);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+  @keyframes shake{0%,100%{transform:rotate(-7deg)}25%{transform:rotate(-17deg) translateY(-4px)}75%{transform:rotate(3deg) translateY(-2px)}}
+  .lastdice{margin-top:17px;font-size:12.5px;color:#e5b7c8;letter-spacing:2px;font-family:var(--serif)}
+  .rollbtn{flex:1;max-width:330px;border:1.5px solid #ffb3c9;border-radius:999px;padding:13px 18px;color:#fff;
+    display:flex;align-items:center;justify-content:center;gap:13px;
+    background:linear-gradient(165deg,#ff9ec0,#ff5c97 48%,#d6336c 88%);
+    box-shadow:0 14px 32px rgba(0,0,0,.6),0 0 30px rgba(255,92,151,.55),inset 0 2px 0 rgba(255,240,245,.85),inset 0 -3px 0 rgba(92,10,40,.45);
+    transition:filter .2s}
+  .rollbtn:hover{filter:brightness(1.07)}
+  .rollbtn:active{transform:scale(.97)}
+  .rollbtn:disabled{opacity:.72}
+  .roll-dice{font-size:34px;line-height:1;color:#fff0f5;text-shadow:0 2px 6px rgba(92,10,40,.7)}
+  .roll-text{display:flex;flex-direction:column;align-items:center;line-height:1.12}
+  #rollLabel{font-family:var(--serif);font-size:27px;font-weight:900;letter-spacing:5px;text-indent:5px;text-shadow:0 2px 6px rgba(92,10,40,.55)}
+  #rollSub{font-size:9.5px;letter-spacing:3.5px;text-indent:3.5px;color:#ffe3ec}
+  .sidebtns{flex:none;display:flex;flex-direction:column;gap:9px}
+  .sidebtn{width:58px;min-height:58px;border-radius:50%;border:1.5px solid rgba(255,143,181,.7);color:#ffd6e4;
+    background:radial-gradient(circle at 35% 28%,#3d1626,#140a10 75%);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+    box-shadow:0 0 16px rgba(255,92,151,.32),inset 0 1px 0 rgba(255,214,228,.25)}
+  .sidebtn span{font-size:19px;line-height:1.1}
+  .sidebtn small{font-size:8.5px;letter-spacing:0;color:#e5b7c8;white-space:nowrap}
+  .sidebtn:active{transform:scale(.94)}
+  .msg{text-align:center;min-height:44px;font-size:14px;margin-top:13px;line-height:1.65;padding:0 6px;color:#f3dbe4}
+  .msg b{color:#ff9ec0}
+  .hint{text-align:center;font-size:12px;color:var(--muted);letter-spacing:1px;line-height:1.7}
+  /* ---------- 弹窗 ---------- */
+  .overlay{position:fixed;inset:0;background:rgba(5,3,6,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
   .overlay.show{display:flex}
-  .sheet{background:var(--card);color:var(--ink);border-radius:20px;max-width:480px;width:100%;max-height:88vh;overflow:auto;padding:22px 20px;box-shadow:var(--shadow)}
-  .sheet h2{margin:0 0 8px;font-size:21px;text-align:center}
-  .sheet h3{margin:16px 0 6px;font-size:16px}
+  .sheet{background:linear-gradient(165deg,#2b1420,#120a0f 74%);color:var(--ink);border:1.5px solid rgba(255,143,181,.65);border-radius:22px;
+    max-width:480px;width:100%;max-height:88vh;overflow:auto;padding:24px 20px;box-shadow:0 0 30px rgba(255,92,151,.3),var(--shadow)}
+  .sheet h2{font-family:var(--serif);margin:0 0 8px;font-size:22px;letter-spacing:2px;text-align:center;color:#ffd6e4}
+  .sheet h3{font-family:var(--serif);margin:16px 0 6px;font-size:16px;letter-spacing:1px;color:#ffb3c9}
   .sheet p,.sheet li{font-size:14px;line-height:1.65}
   .sheet ul{padding-left:20px;margin:6px 0}
-  .big-emoji{text-align:center;font-size:52px;margin:6px 0}
-  .taskdesc{font-size:16px;line-height:1.7;text-align:center;background:var(--bg);border-radius:12px;padding:14px;margin:12px 0}
+  .big-emoji{text-align:center;font-size:52px;margin:6px 0;filter:drop-shadow(0 4px 12px rgba(255,92,151,.5))}
+  .taskdesc{font-size:16px;line-height:1.7;text-align:center;background:rgba(0,0,0,.32);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+  .who-banner{display:block;text-align:center;font-size:17px;font-weight:800;letter-spacing:1px;border-radius:12px;padding:10px 12px;margin:10px 0;color:#fff;border:1px solid rgba(255,182,204,.35)}
+  .who-banner.girl{background:linear-gradient(120deg,var(--pink),var(--pink-deep))}
+  .who-banner.boy{background:linear-gradient(120deg,#3a3a44,#101014)}
+  .who-banner.both{background:linear-gradient(90deg,var(--pink-deep),#6d4c9e,#26222a)}
+  .mission-who{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:#6d4c9e;border-radius:999px;padding:1px 8px;margin-right:5px;vertical-align:1px}
   .rowbtns{display:flex;flex-direction:column;gap:10px;margin-top:14px}
-  .rowbtns button{border-radius:12px;border:none;padding:13px;font-size:16px;font-weight:600}
-  .ok{background:var(--pink);color:#fff}
-  .fail{background:var(--card);color:var(--ink);border:2px solid var(--line)!important}
-  .alt{background:var(--blue);color:#fff}
+  .rowbtns button{border-radius:999px;border:none;padding:13px;font-size:16px;font-weight:700;letter-spacing:1px}
+  .ok{background:linear-gradient(160deg,#ff8fb5,#d6336c);color:#fff;box-shadow:0 0 18px rgba(255,92,151,.4)}
+  .fail{background:rgba(29,18,25,.85);color:var(--ink);border:1px solid var(--line)!important}
+  .alt{background:linear-gradient(160deg,#3a3a44,#101014);color:#ffd6e4;border:1px solid rgba(255,143,181,.6)!important}
   .ghost{background:transparent;color:var(--muted);border:1px solid var(--line)!important}
-  .mission{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;display:flex;gap:8px;align-items:center;justify-content:space-between}
+  .mission{border:1px solid var(--line);background:rgba(0,0,0,.24);border-radius:14px;padding:10px 12px;margin:8px 0;display:flex;gap:8px;align-items:center;justify-content:space-between}
   .mission .t{font-size:14px;line-height:1.5}
-  .mission.done{opacity:.55;text-decoration:line-through}
-  .mission button{flex:none;border:none;border-radius:999px;background:var(--pink);color:#fff;padding:6px 14px;font-size:13px}
-  .tierbtns{display:flex;gap:8px;margin:10px 0}
-  .tierbtns button{flex:1;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;padding:10px 4px}
-  .tierbtns button.sel{border-color:var(--pink);background:var(--pink-soft)}
-  .punitem{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:11px 12px;margin:6px 0;font-size:14px}
-  textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:15px;font-family:inherit;background:var(--bg);color:var(--ink);min-height:76px}
-  .demandshow{font-size:17px;text-align:center;background:var(--pink-soft);border-radius:12px;padding:14px;margin-top:12px;line-height:1.6;display:none}
-  .legend{display:flex;gap:14px;justify-content:center;font-size:12px;color:var(--muted);margin-top:8px;flex-wrap:wrap}
-  /* 手机端适配：棋盘按屏幕宽度自适应，控件不溢出 */
+  .mission.done{opacity:.5;text-decoration:line-through}
+  .mission button{flex:none;border:none;border-radius:999px;background:linear-gradient(120deg,var(--pink),var(--pink-deep));color:#fff;padding:6px 14px;font-size:13px}
+  textarea{width:100%;border:1px solid var(--line);border-radius:14px;padding:12px;font-size:15px;font-family:inherit;background:rgba(0,0,0,.32);color:var(--ink);min-height:76px}
+  textarea::placeholder{color:#9a7d8b}
+  .demandshow{font-size:17px;text-align:center;background:var(--pink-soft);border:1px solid var(--gold-soft);border-radius:14px;padding:14px;margin-top:12px;line-height:1.6;display:none}
   @media (max-width:560px){
-    .wrap{padding:10px 8px 32px}
-    h1{font-size:20px}
-    .sub{font-size:12px;margin-bottom:8px}
-    .topbar{gap:6px;margin-bottom:8px}
-    .btn{padding:7px 12px;font-size:13px}
-    .turnbar{gap:6px}
-    .pcard{padding:8px 10px;border-radius:12px}
-    .pcard .nm{font-size:14px}
-    .boardwrap{padding:4px;border-radius:14px}
-    .board{gap:1px}
+    .wrap{padding:10px 8px 34px}
+    header{padding:2px 86px 0}
+    h1{font-size:29px;letter-spacing:2px;text-indent:2px}
+    .couple-line{letter-spacing:4px;text-indent:4px;font-size:11px}
+    .iconbtn{width:38px;height:38px;min-height:38px;font-size:16px}
+    .iconbtn.r1{right:44px}
+    .pcard{padding:8px 10px 8px 8px;gap:9px;border-radius:17px;margin-bottom:10px}
+    .avatar{width:52px;height:52px}.av-face{font-size:25px}
+    .pcard .nm{font-size:16.5px;letter-spacing:1px}
+    .pcard .nm .gender{display:none}
+    .pstate{padding:7px 10px;font-size:12px}
+    .boardwrap{padding:5px;border-radius:19px;margin-bottom:10px}
+    .board{gap:1.5px}
     .cell{border-radius:3px}
     .cell .lb{display:none}
-    .plane{width:clamp(18px,6vw,26px);height:clamp(18px,6vw,26px);font-size:clamp(11px,3.4vw,15px);border-width:1.5px}
-    .controls{gap:10px;margin-top:10px;flex-wrap:wrap}
-    .dice{width:60px;height:60px;border-radius:14px;padding:8px}
-    .rollbtn{padding:12px 22px;font-size:16px}
+    .cell .who{font-size:8px;padding:0 2px;top:0;right:0}
+    .plane{width:clamp(28px,8.8vw,38px);height:clamp(28px,8.8vw,38px)}
+    .controls{gap:9px;margin-top:11px}
+    .dice{width:66px;height:66px;border-radius:15px;padding:9px}
+    .lastdice{margin-top:15px;font-size:11.5px}
+    .rollbtn{padding:11px 12px;gap:9px}
+    .roll-dice{font-size:27px}
+    #rollLabel{font-size:22px;letter-spacing:4px}
+    .sidebtn{width:52px;min-height:52px}
     .msg{font-size:13px;min-height:40px}
     .overlay{padding:10px}
-    .sheet{padding:18px 14px;border-radius:16px;max-height:92dvh}
+    .sheet{padding:18px 14px;border-radius:18px;max-height:92dvh}
     .big-emoji{font-size:42px}
   }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="pinkGrad" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ffd6e4"/><stop offset=".45" stop-color="#ff5c97"/><stop offset="1" stop-color="#a61e4d"/>
+</linearGradient>
+<linearGradient id="blackGrad" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#55555f"/><stop offset=".45" stop-color="#1c1c22"/><stop offset="1" stop-color="#000000"/>
+</linearGradient>
+</defs></svg>
+<span class="bg-rose tl" aria-hidden="true">🌹</span>
+<span class="bg-rose tr" aria-hidden="true">🌹</span>
+<span class="bg-rose br" aria-hidden="true">🌹</span>
 <div class="wrap">
-  <h1>💕 私密飞行棋 ✈️</h1>
-  <p class="sub">两个人 · 一部手机 · 轮流传着玩</p>
-  <div class="topbar">
-    <button class="btn" id="btnRules">📖 玩法说明</button>
-    <button class="btn" id="btnMissions">🃏 查看我的隐藏任务</button>
-    <button class="btn" id="btnRestart">🔄 重新开始</button>
-  </div>
+  <header>
+    <button class="iconbtn left" id="btnBack" aria-label="玩法说明" title="玩法说明">‹</button>
+    <div class="title-heart" aria-hidden="true">♡</div>
+    <h1>情侣飞行棋</h1>
+    <div class="couple-line"><span></span>COUPLE LUDO<span></span></div>
+    <p class="sub">与你一起 · 飞向终点</p>
+    <button class="iconbtn r1" id="btnMusic" aria-label="背景音乐开关" title="背景音乐">♪</button>
+    <button class="iconbtn r2" id="btnRules" aria-label="玩法说明" title="玩法说明">☰</button>
+  </header>
 
-  <div class="turnbar">
-    <div class="pcard pink" id="card0"><span class="dot p"></span><span class="nm">女生 · 粉色</span><div class="st" id="st0"></div></div>
-    <div class="pcard blue" id="card1"><span class="dot b"></span><span class="nm">男生 · 蓝色</span><div class="st" id="st1"></div></div>
+  <div class="pcard blue" id="card1">
+    <div class="avatar boy"><span class="av-face">♂</span><span class="av-badge">♛</span><span class="av-sex">♂</span></div>
+    <div class="pinfo">
+      <div class="nm">黑夜小熊 <span class="heart">♥</span><span class="gender">男生 · 黑色阵营</span></div>
+      <div class="pbar"><i id="bar1"></i><span class="pbar-plane">✈</span></div>
+      <div class="st" id="st1"></div>
+    </div>
+    <div class="pstate" id="state1">思考中…</div>
   </div>
 
   <div class="boardwrap">
     <div class="board" id="board"></div>
-    <div class="yard pink" id="yard0"></div>
-    <div class="yard green"></div>
-    <div class="yard yellow"></div>
-    <div class="yard blue" id="yard1"></div>
+    <div class="yard pink" id="yard0"><span class="yard-label">✈ 粉色阵营</span></div>
+    <div class="yard decor tr" aria-hidden="true"><span class="decor-heart">♥</span><span class="decor-txt">LOVE</span><span class="decor-sub">✦ 与你一起 ✦</span></div>
+    <div class="yard decor bl" aria-hidden="true"><span class="decor-heart">♥</span><span class="decor-txt">FLY</span><span class="decor-sub">✦ 飞向终点 ✦</span></div>
+    <div class="yard blue" id="yard1"><span class="yard-label">♥ 黑色阵营</span></div>
+    <div class="finishbadge" aria-label="终点"><span class="fb-crown">♛</span><span class="fb-finish">FINISH</span><span class="fb-heart">♥</span><span class="fb-title">终点</span><span class="fb-sub">LOVE WINS</span></div>
     <div id="planes"></div>
   </div>
-  <div class="legend"><span>⭐ 金边 = 安全区，不会被撞</span><span>格子上的 emoji = 情趣任务格</span></div>
+  <div class="legend"><span>♥ 中央徽章 = <b>终点</b></span><span>粉 / 黑箭头格 = 终点跑道，顺着箭头进终点</span><span>格子右上角 <b>♀ = 女生做</b> · <b>♂ = 男生做</b> · <b>双 = 双方一起</b></span><span>发光描边格 = 安全区，不会被撞</span></div>
+
+  <div class="pcard pink" id="card0">
+    <div class="avatar girl"><span class="av-face">♀</span><span class="av-badge">🎀</span><span class="av-sex">♀</span></div>
+    <div class="pinfo">
+      <div class="nm">粉粉小鹿 <span class="heart">♥</span><span class="gender">女生 · 粉色阵营</span></div>
+      <div class="pbar"><i id="bar0"></i><span class="pbar-plane">✈</span></div>
+      <div class="st" id="st0"></div>
+    </div>
+    <div class="pstate" id="state0">轮到你啦 ♡</div>
+  </div>
 
   <div class="controls">
-    <div class="dice" id="dice"></div>
-    <button class="rollbtn" id="btnRoll">🎲 掷骰子</button>
+    <div class="dicebox">
+      <div class="dice" id="dice"></div>
+      <div class="lastdice" id="lastDice">上次：— 点</div>
+    </div>
+    <button class="rollbtn" id="btnRoll"><span class="roll-dice" aria-hidden="true">⚄</span><span class="roll-text"><span id="rollLabel">掷骰子</span><small id="rollSub">ROLL THE DICE</small></span></button>
+    <div class="sidebtns">
+      <button class="sidebtn" id="btnMissions"><span aria-hidden="true">🃏</span><small>隐藏任务</small></button>
+      <button class="sidebtn" id="btnRestart"><span aria-hidden="true">↻</span><small>重新开始</small></button>
+    </div>
   </div>
   <div class="msg" id="msg"></div>
-  <p class="hint">轮到谁就把手机递给谁 · 掷到 6 才能起飞 · 点发光的飞机走棋</p>
+  <p class="hint">轮到谁就把手机递给谁 · 掷到 6 起飞，连续没掷到 6 有保底、概率越来越高 · 点发光的飞机走棋</p>
 </div>
 
 <!-- 任务卡 -->
@@ -166,6 +334,7 @@
   <div class="sheet">
     <div class="big-emoji" id="taskEmoji"></div>
     <h2 id="taskName"></h2>
+    <div class="who-banner" id="taskWho"></div>
     <div class="taskdesc" id="taskDesc"></div>
     <p style="text-align:center;color:var(--muted);font-size:13px">做完点「完成」继续游戏；完不成就要接受惩罚，惩罚由系统从全部惩罚池里随机抽，谁也挑不了。</p>
     <div class="rowbtns">
@@ -180,7 +349,7 @@
   <div class="sheet">
     <h2>🎲 随机惩罚</h2>
     <p id="punishWho" style="text-align:center"></p>
-    <p style="text-align:center;color:var(--muted);font-size:13px">惩罚由系统从全部惩罚池里随机抽取，轻、中、重都有可能，谁也挑不了，全看运气。</p>
+    <p style="text-align:center;color:var(--muted);font-size:13px">惩罚由系统从全部惩罚池里随机抽取（语言 / 服务 / 感官 / 角色 / 道具等都有），一局之内抽过的不重复，谁也挑不了。身体不舒服或实在不愿意的动作可以喊停，换抽一次。</p>
     <div class="demandshow" id="punishShow" style="display:block"></div>
     <div class="rowbtns"><button class="alt" id="punishClose">接受惩罚，继续游戏</button></div>
   </div>
@@ -201,7 +370,7 @@
 <div class="overlay" id="ovMissions">
   <div class="sheet">
     <h2 id="missionTitle"></h2>
-    <p style="font-size:13px;color:var(--muted)">偷偷完成，别被对方发现是任务。点「完成」亮出任务并选一个奖励。</p>
+    <p style="font-size:13px;color:var(--muted)">找个自然的时机偷偷完成，别提前告诉对方这是任务。写「你」= 你（任务主人）执行，「对方」= 另一半。点「完成」亮出任务并选一个奖励。</p>
     <div id="missionList"></div>
     <div class="rowbtns"><button class="alt" id="missionHide">🙈 藏起来</button></div>
   </div>
@@ -251,20 +420,20 @@
     <h2>📖 玩法说明</h2>
     <h3>一、基本玩法</h3>
     <ul>
-      <li>两个人玩，每人 4 架飞机：粉色是女生，蓝色是男生，轮流掷骰子传手机玩。</li>
-      <li>棋盘一圈 52 格。掷到 <b>6</b> 才能让一架飞机起飞到起点格；掷到 6 可以再掷一次；连续三个 6，第三次作废并换人。</li>
-      <li>点数走几格，顺时针绕一圈后进入自己颜色的终点跑道（5 格），最后一步进终点必须刚好掷到，多了不能走、留在原地等下一轮。</li>
-      <li>落在对方飞机上，把对方撞回基地（被撞的人还要接受一个惩罚，由系统随机抽）。金边安全格和自己颜色的格子不会被撞。</li>
+      <li>两个人玩，每人 4 架飞机：粉色是女生，黑色是男生，轮流掷骰子传手机玩。</li>
+      <li>棋盘一圈 52 格。掷到 <b>6</b> 才能让一架飞机起飞到起点格；掷到 6 可以再掷一次；连续三个 6，第三次作废并换人。<b>保底机制：</b>连续没掷到 6 时，下一次掷到 6 的概率会往上提——连错 1 次约 25%、2 次约 35%、3 次约 45%、4 次约 60%、连错 5 次下一次必出 6，不会半天出不了门。</li>
+      <li><b>终点在棋盘正中央的圆形徽章（写着「FINISH ♥ 终点」）。</b>点数走几格，顺时针绕一圈后进入自己颜色的终点跑道（带箭头的 5 格：女生走粉色箭头、男生走黑色箭头，顺着箭头方向走），最后一步进粉色终点必须刚好掷到，多了不能走、留在原地等下一轮。进入跑道时系统会提示还差几格。</li>
+      <li>落在对方飞机上，把对方撞回基地（被撞的人还要接受一个惩罚，由系统随机抽）。发光描边的安全格和自己颜色的格子不会被撞。</li>
       <li>先把 4 架飞机全部送到终点的人赢，赢家可以向输家提一个要求。</li>
     </ul>
     <h3>二、情趣格子（48 个）</h3>
-    <p>落在带 emoji 的格子上，要完成对应任务；完不成就接受惩罚（见第四部分）。写了「后退」的格子，做完任务后这架飞机要按写的格数后退（退到起点格为止）。</p>
+    <p>落在带 emoji 的格子上，要完成对应任务；完不成就接受惩罚（见第四部分）。<b>每格右上角有执行者角标：♀ 粉色 = 女生做，♂ 黑色 = 男生做，「双」紫色 = 双方一起做</b>——不管谁的飞机落在格子上，都按角标定的人执行，任务卡上也会大字写明执行者。写了「后退」的格子，做完任务后落地的这架飞机要按写的格数后退（退到起点格为止）。</p>
     <ul id="rulesTiles"></ul>
     <h3>三、隐藏任务</h3>
-    <p>开局每人随机抽 3 张隐藏任务，只有自己能看（点上方「查看我的隐藏任务」）。偷偷完成，点「完成」亮出来并选一个奖励：再掷一次 / 复活一架在基地的飞机 / 让对方抽一个随机惩罚 / 下一回合掷两个骰子取大的。游戏结束时没完成的任务，每张要接受一次惩罚（系统随机抽）。</p>
+    <p>开局每人随机抽 3 张隐藏任务，只有自己能看（点底部右侧「隐藏任务」按钮）。隐藏任务是<b>更刺激的亲密任务</b>（口交、道具、角色支配、感官玩法都有），和棋盘格子不重复——格子上已经换成了别的玩法。完成时找个自然的时机偷偷做，<b>不要提前告诉对方这是任务</b>，每张都标了类型，写「你」就是任务主人执行、写「对方」就是另一半。偷偷完成，点「完成」亮出来并选一个奖励：再掷一次 / 复活一架在基地的飞机 / 让对方抽一个随机惩罚 / 下一回合掷两个骰子取大的。游戏结束时没完成的任务，每张要接受一次惩罚（系统随机抽）。</p>
     <ul id="rulesMissions"></ul>
     <h3>四、惩罚（系统随机抽）</h3>
-    <p>任务完不成、被撞回基地、或游戏结束时有没完成的隐藏任务，都要接受惩罚。惩罚不再由对方挑选轻 / 中 / 重，而是由系统从下面全部惩罚池里随机抽一个，抽中哪个就是哪个。</p>
+    <p>任务完不成、被撞回基地、或游戏结束时有没完成的隐藏任务，都要接受惩罚。惩罚由系统从下面全部惩罚池（共 36 个，分语言 / 服务 / 动作 / 感官 / 角色 / 道具 / 亲密等类型）里随机抽一个，<b>一局之内抽过的不重复</b>，抽完一轮才重新洗牌。每条都写明了是受罚者做还是对方做，抽中时还会按女生 / 男生把名字写清楚。</p>
     <div id="rulesPunish"></div>
     <div class="rowbtns"><button class="alt" id="rulesClose">知道啦，开始玩</button></div>
   </div>
@@ -275,90 +444,125 @@
 "use strict";
 /* ---------- 数据 ---------- */
 var SPECIALS=[
- {e:"🔥",n:"浅尝格",d:"插进去动几下就要拔出来，动5下就停，停10秒再继续，循环三次"},
- {e:"🎬",n:"看片格",d:"两个人一起看一部AV，看完之后按照里面的动作做一遍"},
- {e:"🍑",n:"亲屁股格",d:"亲对方的屁股一下，亲10秒"},
- {e:"🦶",n:"亲脚格",d:"亲对方的脚一下，亲10秒"},
- {e:"🍒",n:"亲胸格",d:"亲对方的胸部一下，亲10秒"},
- {e:"💋",n:"隐私亲吻格",d:"亲吻对方的隐私部位，亲30秒"},
- {e:"👄",n:"口交格",d:"给对方口交一次，时间由对方定"},
- {e:"👄",n:"被口格",d:"对方给你口交一次，时间由你定，你只管享受"},
- {e:"👅",n:"被舔格",d:"被对方舔隐私部位30秒"},
- {e:"🧎",n:"跪喊格",d:"跪在对方面前，喊对方一个亲密的昵称，喊三遍"},
- {e:"🔥",n:"壁咚格",d:"把对方壁咚30秒，期间不能笑场，笑了就再加30秒"},
- {e:"💋",n:"亲吻格",d:"对方指定一个地方亲，脖子、耳后、锁骨、腰都算"},
- {e:"👗",n:"脱衣格",d:"脱一件衣服，袜子、发圈都算，先脱完三件的人要接受一个大惩罚"},
- {e:"🔄",n:"交换格",d:"和对方的一架飞机换位置",swap:true},
- {e:"🎯",n:"指定格",d:"对方指定你做任何一个动作，限时10秒完成"},
- {e:"👕",n:"互脱格",d:"两个人同时脱对方一件衣服，谁先脱下来谁赢"},
- {e:"💋",n:"限时亲吻格",d:"两个人亲吻30秒，期间不能分开，分开了就重来"},
- {e:"🤏",n:"伸手格",d:"男生把手伸进女生裤子里，揉三秒"},
- {e:"🧎",n:"女上格",d:"女在上、男在下的姿势，保持30秒"},
- {e:"✋",n:"手帮格",d:"用手帮对方十秒"},
- {e:"🧎",n:"跪口格",d:"女生跪下来，给对方口交一次，时间由对方定"},
- {e:"👅",n:"跪舔格",d:"男生跪下来，舔对方的隐私部位，舔30秒"},
- {e:"📸",n:"私密照片格",d:"拍一张私密照片，只有两个人知道，不能发给别人"},
- {e:"🎥",n:"亲密视频格",d:"拍一段做爱时的亲密视频，拍完了必须两个人一起欣赏"},
- {e:"🍒",n:"乳交格",d:"跟对方乳交半分钟"},
- {e:"📹",n:"脱光视频格",d:"后退六格并脱光（穿情趣内衣）拍视频10秒",back:6},
- {e:"🧎",n:"跪口10秒格",d:"对方站着，自己跪着帮他口10秒"},
- {e:"🍑",n:"被亲屁股格",d:"被对方亲屁股一下"},
- {e:"🦶",n:"被亲脚格",d:"被对方亲脚一下"},
- {e:"🍒",n:"被亲胸格",d:"被对方亲胸一下"},
- {e:"💆",n:"被按摩格",d:"被对方按摩1分钟，按哪里由你指定"},
- {e:"🍆",n:"按摩棒格",d:"被对手用按摩棒按摩阴蒂或菊花30秒"},
- {e:"👅",n:"指定舔格",d:"指定身上任意位置，让对方舔20秒"},
- {e:"🍆",n:"高潮格",d:"使用按摩棒将对方弄兴奋，然后把对方弄到高潮"},
- {e:"👅",n:"全身舔格",d:"从额头直往下舔到脚趾"},
- {e:"👗",n:"被脱衣格",d:"对方给你脱一件衣服"},
- {e:"🧎",n:"跪口一分钟格",d:"对方站着，自己跪着帮他口一分钟"},
- {e:"🪞",n:"镜子格",d:"对着镜子后入一分钟，不许射"},
- {e:"📹",n:"爱爱视频格",d:"拍一段和对方爱爱的视频"},
- {e:"💪",n:"被抱转格",d:"对方抱你转一圈"},
- {e:"👄",n:"吸乳头格",d:"吸吮对方的乳头30秒"},
- {e:"👄",n:"含住格",d:"用嘴含住对方的蛋蛋或阴蒂半分钟"},
- {e:"👗",n:"脱光格",d:"后退二格并脱光（穿情趣内衣）",back:2},
- {e:"👄",n:"口交15秒格",d:"给对方口交15秒"},
- {e:"🍷",n:"被喂酒格",d:"对方喂你喝一口酒，用嘴喂"},
- {e:"👅",n:"舔颈胸格",d:"舔对手的脖子到胸30秒"},
- {e:"🔥",n:"弄硬弄湿格",d:"把对方弄硬或弄湿"},
- {e:"💋",n:"舌吻格",d:"和对方舌吻10秒"}
+ {e:"💃",n:"贴身慢舞格",w:"both",d:"双方一起：抱紧对方贴身慢摇 30 秒，额头贴着额头，不许松手"},
+ {e:"🎬",n:"表白台词格",w:"both",d:"双方一起：轮流用偶像剧台词向对方表白一句，谁笑场谁重来"},
+ {e:"🍑",n:"亲屁股格",w:"girl",d:"女生亲男生的屁股，亲 10 秒"},
+ {e:"🦶",n:"亲脚格",w:"boy",d:"男生亲女生的脚，亲 10 秒"},
+ {e:"🍒",n:"亲胸格",w:"boy",d:"男生亲女生的胸部，亲 10 秒"},
+ {e:"💋",n:"喉结格",w:"girl",d:"女生亲男生的下巴到喉结，慢慢亲 10 秒"},
+ {e:"👂",n:"咬耳格",w:"girl",d:"女生轻咬男生的耳垂，再贴着耳朵吹气 10 秒"},
+ {e:"💋",n:"托脸亲格",w:"boy",d:"男生双手捧住女生的脸，依次亲额头、鼻尖、嘴唇各一下"},
+ {e:"👅",n:"被舔格",w:"boy",d:"男生舔女生的隐私部位 30 秒"},
+ {e:"🧎",n:"跪喊格",w:"girl",d:"女生跪在男生面前，喊男生一个亲密的昵称，喊三遍"},
+ {e:"🔥",n:"靠墙对视格",w:"boy",d:"男生把女生轻轻靠在墙上，鼻尖贴着鼻尖对视 20 秒，期间不许亲，忍不住就输"},
+ {e:"💋",n:"亲吻格",w:"girl",d:"男生指定一个地方（脖子、耳后、锁骨、腰都算），女生亲那里"},
+ {e:"👗",n:"脱衣格",w:"girl",d:"女生脱一件衣服，袜子、发圈都算"},
+ {e:"🔄",n:"交换格",w:"both",d:"双方一起：落地的人选对方的一架飞机，和自己刚落地的飞机交换位置"},
+ {e:"🎯",n:"指定格",w:"boy",d:"女生指定一个动作，男生要在 10 秒内完成"},
+ {e:"👕",n:"互脱格",w:"both",d:"双方一起：两个人同时脱对方一件衣服，谁先脱下来谁赢"},
+ {e:"💋",n:"限时亲吻格",w:"both",d:"双方一起：两个人亲吻 30 秒，期间不能分开，分开了就重来"},
+ {e:"🤏",n:"身后抱格",w:"boy",d:"男生从身后抱住女生，下巴搁在女生肩上，抱 20 秒"},
+ {e:"🧎",n:"坐腿格",w:"both",d:"双方一起：女生面对面坐在男生腿上，抱紧保持 30 秒"},
+ {e:"✋",n:"摸胸肌格",w:"girl",d:"女生摸男生的胸肌和腹肌 20 秒，男生不许躲"},
+ {e:"🧎",n:"跪姿仰头格",w:"girl",d:"女生跪坐着仰头看男生，说一句最撩的话，男生摸摸她的头才能起来"},
+ {e:"🧎",n:"跪姿亲腿格",w:"boy",d:"男生跪下来，亲女生的小腿一路亲到膝盖"},
+ {e:"📸",n:"亲密自拍格",w:"both",d:"双方一起：摆一个最亲密的姿势，拍一张两个人的自拍"},
+ {e:"🎥",n:"情话视频格",w:"both",d:"双方一起：对着镜头录 10 秒情话，说给对方听"},
+ {e:"🍒",n:"贴胸抱格",w:"girl",d:"女生上身贴紧男生的胸口抱 20 秒，感受彼此的心跳"},
+ {e:"👗",n:"换装格",w:"girl",d:"女生换上男生的一件衣服，摆姿势给男生看 10 秒；落地的这架飞机后退六格",back:6},
+ {e:"💋",n:"亲手背格",w:"girl",d:"女生亲男生的手背，再沿着手腕慢慢亲上去"},
+ {e:"🍑",n:"被亲屁股格",w:"boy",d:"男生亲女生的屁股一下"},
+ {e:"🦶",n:"被亲脚格",w:"girl",d:"女生亲男生的脚一下"},
+ {e:"🍒",n:"被亲胸格",w:"girl",d:"女生亲男生的胸一下"},
+ {e:"💆",n:"被按摩格",w:"boy",d:"男生给女生按摩 1 分钟，按哪里由女生指定"},
+ {e:"💆",n:"腰窝格",w:"boy",d:"男生给女生按摩腰和腰窝 1 分钟"},
+ {e:"👅",n:"指定舔格",w:"girl",d:"男生指定身上任意位置，女生舔那里 20 秒"},
+ {e:"🔥",n:"升温格",w:"boy",d:"男生隔着衣服亲吻抚摸女生，直到女生主动喊停或喊想要为止"},
+ {e:"👅",n:"舔手指格",w:"girl",d:"女生含住男生的一根手指，慢慢舔 20 秒"},
+ {e:"👗",n:"被脱衣格",w:"boy",d:"男生给女生脱一件衣服"},
+ {e:"🧎",n:"跪坐按摩格",w:"girl",d:"女生跪坐着给男生按摩大腿 1 分钟"},
+ {e:"🪞",n:"镜前抱格",w:"both",d:"双方一起：站在镜子前，男生从后面抱住女生，两个人看着镜子里的对方，男生亲女生脸颊 30 秒"},
+ {e:"🎤",n:"合唱格",w:"both",d:"双方一起：合唱一句情歌，唱的时候要看着对方的眼睛"},
+ {e:"💪",n:"被抱转格",w:"boy",d:"男生抱起女生转一圈"},
+ {e:"👄",n:"吸乳头格",w:"boy",d:"男生吸吮女生的乳头 30 秒"},
+ {e:"👄",n:"咬唇格",w:"girl",d:"女生轻咬男生的下唇 5 秒，再亲一下放开"},
+ {e:"👗",n:"露腰格",w:"girl",d:"女生撩起上衣露出腰，转一圈给男生看；落地的这架飞机后退二格",back:2},
+ {e:"👄",n:"亲手腕格",w:"boy",d:"男生亲女生手腕内侧 10 秒，亲的时候看着女生的眼睛"},
+ {e:"🍷",n:"亲手喂格",w:"boy",d:"男生亲手喂女生喝一口酒或水，喂完亲一下"},
+ {e:"👅",n:"舔锁骨格",w:"girl",d:"女生舔男生的锁骨，舔 20 秒"},
+ {e:"💓",n:"心跳格",w:"both",d:"双方一起：轮流贴在对方胸口听心跳，谁的心跳更快谁输，输的人亲对方一下"},
+ {e:"💋",n:"舌吻格",w:"both",d:"双方一起：两个人舌吻 10 秒"}
 ];
 var MISSIONS=[
- {e:"🔥",n:"浅尝任务",d:"插进去动几下就要拔出来，动5下就停，不能被对方发现是任务"},
- {e:"🎬",n:"看片任务",d:"两个人一起看一部AV，看完之后按照里面的动作做一遍"},
- {e:"🍑",n:"亲屁股任务",d:"亲对方的屁股一下，不能被对方发现是任务"},
- {e:"🦶",n:"亲脚任务",d:"亲对方的脚一下，不能被对方发现是任务"},
- {e:"🍒",n:"亲胸任务",d:"亲对方的胸部一下，不能被对方发现是任务"},
- {e:"👄",n:"口交任务",d:"在对方不知情的情况下主动给对方口交一次"},
- {e:"👄",n:"深喉任务",d:"给对方深喉一次，坚持10秒"},
- {e:"🧎",n:"跪喊任务",d:"跪在对方面前，喊对方一个亲密的昵称，喊三遍"},
- {e:"💋",n:"隐私亲吻任务",d:"亲吻对方的隐私部位，不能被对方发现是任务"},
- {e:"🤫",n:"偷亲",d:"在对方不知情的情况下亲对方三次"},
- {e:"💬",n:"表白",d:"让对方主动说出“我爱你”"},
- {e:"🎲",n:"连六",d:"连续三次掷出6"},
- {e:"✈️",n:"吃子",d:"吃掉对方一架飞机"},
- {e:"🛡️",n:"安全",d:"连续三次不被对方撞到"},
- {e:"👗",n:"脱衣",d:"让对方主动脱一件衣服"},
- {e:"🎭",n:"演技",d:"装作生气30秒，对方哄你才算完成"},
- {e:"🔄",n:"交换",d:"和对方的一架飞机换位置"},
- {e:"🎯",n:"指定",d:"让对方做10个俯卧撑"},
- {e:"🛏️",n:"抱枕",d:"抱着对方30秒，期间对方不能动"},
- {e:"🤏",n:"伸手任务",d:"男生把手伸进女生裤子里，揉三秒，不能被对方发现是任务"},
- {e:"🧎",n:"女上任务",d:"女在上、男在下的姿势，保持30秒"},
- {e:"✋",n:"手帮任务",d:"用手帮对方十秒"},
- {e:"🧎",n:"跪口任务",d:"女生跪下来，给对方口交一次，时间由对方定"},
- {e:"👅",n:"跪舔任务",d:"男生跪下来，舔对方的隐私部位，舔30秒"},
- {e:"📸",n:"私密照片任务",d:"拍一张私密照片，只有两个人知道，不能发给别人"},
- {e:"🎥",n:"亲密视频任务",d:"拍一段做爱时的亲密视频，拍完了必须两个人一起欣赏"}
+ {e:"👄",n:"偷袭口交",c:"偷袭亲密",d:"你（任务主人）找个自然的时机，主动给对方口交 1 分钟，对方喊停才停；不能提前说这是任务"},
+ {e:"🧎",n:"跪下伺候",c:"角色支配",d:"你跪在对方面前，用嘴伺候对方 2 分钟，期间抬头看着对方"},
+ {e:"🍒",n:"胸前攻势",c:"秘密挑逗",d:"你脱掉上衣，用胸口贴着对方的敏感部位慢慢蹭 1 分钟，不许对方伸手碰你"},
+ {e:"👅",n:"全身巡游",c:"偷袭亲密",d:"你从对方的脖子一路亲、舔到大腿内侧，慢慢来，至少 1 分钟"},
+ {e:"🔥",n:"浅尝辄止",c:"秘密挑逗",d:"你主导节奏：和对方进入状态动 5 下就停 10 秒，循环三次，不许对方加速"},
+ {e:"🪞",n:"镜前play",c:"偷袭亲密",d:"你拉对方到镜子前，以后入的姿势做 1 分钟，两个人都要看着镜子里的对方"},
+ {e:"🎥",n:"私密影像",c:"秘密挑逗",d:"你说服对方拍一张私密照片或一段亲密视频，拍完两个人一起欣赏；拍之前说好只留给两个人看，任何一方说删就立刻删"},
+ {e:"👗",n:"脱衣秀",c:"秘密挑逗",d:"你当着对方的面一件一件脱到只剩内衣（或换上情趣内衣），慢慢脱至少 30 秒，不许对方碰你"},
+ {e:"🍆",n:"道具攻势",c:"感官道具",d:"你用按摩棒逗对方的敏感部位 2 分钟，忽快忽慢，对方求饶或喊停才停"},
+ {e:"💦",n:"弄到求饶",c:"偷袭亲密",d:"你用手或嘴把对方弄硬 / 弄湿，并持续到对方主动求你继续或停下为止"},
+ {e:"🤏",n:"伸手偷袭",c:"偷袭亲密",d:"你趁对方掷骰子或看棋盘不注意，把手伸进对方裤子里揉 30 秒"},
+ {e:"🔄",n:"互相口",c:"偷袭亲密",d:"你提议并和对方以 69 的姿势互相口 1 分钟"},
+ {e:"🧊",n:"冰火两重天",c:"感官道具",d:"你含一口冰水或冰块，再去亲吻、舔对方的敏感部位 30 秒"},
+ {e:"🙈",n:"蒙眼任你摆布",c:"感官道具",d:"你蒙住对方的眼睛，亲吻抚摸对方全身敏感处 2 分钟，让对方猜你下一步碰哪里"},
+ {e:"👑",n:"主人命令",c:"角色支配",d:"你以主人的语气命令对方做三件亲密小事（比如脱一件衣服、跪下、喊你的亲密昵称），对方照做算完成"},
+ {e:"🐱",n:"小猫伺候",c:"角色支配",d:"你学小猫爬到对方身边，蹭对方、舔对方的手指和脖子，伺候 1 分钟"},
+ {e:"💋",n:"种草莓",c:"秘密挑逗",d:"你在对方的脖子或锁骨上留一个吻痕，对方不许躲"},
+ {e:"🍷",n:"嘴对嘴喂",c:"秘密挑逗",d:"你用嘴喂对方喝酒或喝水，连续喂三口，不许洒出来"},
+ {e:"💃",n:"膝上舞",c:"秘密挑逗",d:"你坐到对方腿上贴身扭动 30 秒，不许对方伸手扶你"},
+ {e:"👂",n:"耳边脏话",c:"秘密挑逗",d:"你贴着对方的耳朵说一句最露骨的dirty talk，让对方脸红或有反应，对方承认算完成"},
+ {e:"✋",n:"手活挑战",c:"偷袭亲密",d:"你用手帮对方 1 分钟，快慢节奏由对方指挥，你必须照做"},
+ {e:"👅",n:"舔耳颈",c:"偷袭亲密",d:"你舔对方的耳后到脖子再到锁骨 30 秒，中间轻轻咬一口"},
+ {e:"🔥",n:"壁咚强吻",c:"偷袭亲密",d:"你把对方壁咚，强吻并抚摸对方 30 秒，对方推不开你算完成"},
+ {e:"🎬",n:"看片照做",c:"秘密挑逗",d:"你找一段AV片段拉对方一起看，看完照着里面的一个动作做一遍"},
+ {e:"🛏️",n:"姿势解锁",c:"偷袭亲密",d:"你主动选一个平时少用的姿势，由你主导和对方做 1 分钟"},
+ {e:"💓",n:"高潮任务",c:"偷袭亲密",d:"你用手、嘴或道具把对方弄到高潮，或弄到接近高潮、主动求饶为止；对方喊停立刻停"}
 ];
 var PUNISH=[
- ["亲对方一下","做5个深蹲","脱一件衣服"],
- ["给对方口交一次","跪着喊对方亲密的昵称三遍","亲吻对方隐私部位30秒","亲对方的屁股一下","亲对方的脚一下","亲对方的胸部一下"],
- ["脱光一件衣服，剩下的游戏全程不穿","给对方口交一次，时间由对方定","两个人一起去洗个澡，洗完再回来继续玩","🔥 浅尝惩罚：插进去动几下就要拔出来，动5下就停，停10秒再继续，循环三次","🎬 看片惩罚：两个人一起看一部AV，看完之后按照里面的动作做一遍，全程照着做","🧎 跪口惩罚：女生跪下来，给对方口交一次，时间由对方定","👅 跪舔惩罚：男生跪下来，舔对方的隐私部位，舔30秒","📸 私密照片惩罚：拍一张私密照片，只有两个人知道，不能发给别人","🎥 亲密视频惩罚：拍一段做爱时的亲密视频，拍完了必须两个人一起欣赏","🤏 伸手惩罚：男生把手伸进女生裤子里，揉三秒","🧎 女上惩罚：女在上、男在下的姿势，保持30秒","✋ 手帮惩罚：用手帮对方十秒"]
+ {t:"轻惩罚",c:"语言类",x:"me",d:"{me}对{you}说一句最撩的情话，{you}不满意就换一句重说"},
+ {t:"轻惩罚",c:"服务类",x:"me",d:"{me}给{you}按摩肩膀 1 分钟"},
+ {t:"轻惩罚",c:"服务类",x:"me",d:"{me}喂{you}吃一口零食或喝一口水"},
+ {t:"轻惩罚",c:"角色类",x:"me",d:"{me}学小猫叫三声，再蹭{you}一下"},
+ {t:"轻惩罚",c:"动作类",x:"me",d:"{me}做 10 个深蹲，每蹲一次喊一遍{you}的亲密昵称"},
+ {t:"轻惩罚",c:"语言类",x:"me",d:"{me}给{you}唱一句情歌，跑调也要唱完"},
+ {t:"轻惩罚",c:"感官类",x:"both",d:"{me}闭上眼睛，{you}在{me}手心写一个字，{me}猜对了才算结束，猜错再写一个"},
+ {t:"轻惩罚",c:"服务类",x:"me",d:"{me}帮{you}整理头发和衣服，整理到{you}满意为止"},
+ {t:"轻惩罚",c:"语言类",x:"me",d:"{me}说出{you}身上三个最性感的部位，并说明理由"},
+ {t:"轻惩罚",c:"动作类",x:"me",d:"{me}抱住{you} 30 秒，期间不许松手"},
+ {t:"轻惩罚",c:"服务类",x:"me",d:"{me}给{you}捶腿 1 分钟"},
+ {t:"轻惩罚",c:"角色类",x:"me",d:"{me}用撒娇的语气求{you}原谅自己，直到{you}点头说好"},
+ {t:"中惩罚",c:"动作类",x:"me",d:"{me}脱一件衣服，交给{you}保管到本局结束"},
+ {t:"中惩罚",c:"亲密类",x:"me",d:"{me}隔着衣服摸{you} 30 秒，摸哪里由{you}指定"},
+ {t:"中惩罚",c:"亲密类",x:"me",d:"{me}依次亲{you}的耳后、脖子和锁骨，每处停留 5 秒"},
+ {t:"中惩罚",c:"服务类",x:"me",d:"{me}跪坐着给{you}按摩脚和腿 2 分钟"},
+ {t:"中惩罚",c:"感官类",x:"both",d:"{me}闭上眼睛，{you}用手指或冰块轻碰{me}任意部位，{me}要猜出碰的是哪里，猜错再来一次"},
+ {t:"中惩罚",c:"角色类",x:"me",d:"{me}扮演服务生，用恭敬的称呼伺候{you}喝水、吃东西，持续 2 分钟"},
+ {t:"中惩罚",c:"动作类",x:"me",d:"{me}给{you}跳一段 30 秒的贴身舞"},
+ {t:"中惩罚",c:"感官类",x:"me",d:"{me}用嘴叼着一口吃的喂给{you}，不许用手帮忙"},
+ {t:"中惩罚",c:"语言类",x:"me",d:"{me}说出一个最想和{you}尝试的姿势，并摆出预备动作给{you}看"},
+ {t:"中惩罚",c:"亲密类",x:"you",d:"{you}在{me}身上任意位置亲一口或轻轻咬一口，{me}不许躲"},
+ {t:"中惩罚",c:"服务类",x:"me",d:"{me}帮{you}脱一件衣服，并整整齐齐叠好放在一边"},
+ {t:"中惩罚",c:"语言类",x:"me",d:"{me}贴着{you}的耳朵说一句最撩的话，{you}脸红或有反应才算过关"},
+ {t:"重惩罚",c:"亲密类",x:"me",d:"{me}给{you}口交一次，时间由{you}定"},
+ {t:"重惩罚",c:"亲密类",x:"me",d:"{me}用手帮{you}，直到{you}喊停为止"},
+ {t:"重惩罚",c:"动作类",x:"me",d:"{me}脱到只剩内衣，保持到自己下一个回合结束才能穿回去"},
+ {t:"重惩罚",c:"道具类",x:"you",d:"{you}用按摩棒逗{me}的敏感部位 1 分钟，{me}不许躲"},
+ {t:"重惩罚",c:"角色类",x:"me",d:"{me}跪着伺候{you}，{you}下三个指令，{me}必须照做"},
+ {t:"重惩罚",c:"亲密类",x:"both",d:"{me}主动选一个姿势和{you}做 1 分钟，什么时候停由{you}决定"},
+ {t:"重惩罚",c:"道具类",x:"you",d:"{me}蒙上眼睛（愿意的话再绑住手），1 分钟内任由{you}逗弄，喊停立刻停"},
+ {t:"重惩罚",c:"服务类",x:"me",d:"{me}给{you}做全身按摩 3 分钟，包括敏感部位"},
+ {t:"重惩罚",c:"道具类",x:"me",d:"{me}穿上{you}指定的情趣内衣，让{you}拍一张照片（只留给两个人看）"},
+ {t:"重惩罚",c:"语言类",x:"me",d:"{me}学{you}指定的角色语气，喊三句让{you}心跳加速的话"},
+ {t:"重惩罚",c:"角色类",x:"you",d:"接下来 10 分钟{me}听{you}的安排，{you}可以下三个指令"},
+ {t:"重惩罚",c:"亲密类",x:"me",d:"{me}主动把{you}弄硬 / 弄湿，{you}没反应就不许停"}
 ];
-var PNAMES=["女生 · 粉色","男生 · 蓝色"];
+var PNAMES=["粉粉小鹿 · 女生","黑夜小熊 · 男生"];
 var PCLASS=["p","b"];
+var WHO_LABEL={girl:"👧 执行者：女生（粉色）",boy:"👦 执行者：男生（黑色）",both:"👫 执行者：双方一起"};
+var SHORT_NAME=["女生","男生"];
 /* 52格环路坐标 (row,col) */
 var LOOP=[[6,1],[6,2],[6,3],[6,4],[6,5],[5,6],[4,6],[3,6],[2,6],[1,6],[0,6],[0,7],[0,8],[1,8],[2,8],[3,8],[4,8],[5,8],[6,9],[6,10],[6,11],[6,12],[6,13],[6,14],[7,14],[8,14],[8,13],[8,12],[8,11],[8,10],[8,9],[9,8],[10,8],[11,8],[12,8],[13,8],[14,8],[14,7],[14,6],[13,6],[12,6],[11,6],[10,6],[9,6],[8,5],[8,4],[8,3],[8,2],[8,1],[8,0],[7,0],[6,0]];
 var START=[0,26];
@@ -373,8 +577,8 @@ var FINISH=57;
 var S;
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function newGame(){
-  S={cur:0, planes:[[-1,-1,-1,-1],[-1,-1,-1,-1]], dice:0, phase:"roll", sixStreak:0,
-     movable:[], doubleDice:[false,false], missions:[[],[]], pendingAfter:null, lastMoved:null, swapPlane:null, over:false};
+  S={cur:0, planes:[[-1,-1,-1,-1],[-1,-1,-1,-1]], dice:0, phase:"roll", sixStreak:0, noSix:[0,0], punishBag:[], lastPunish:-1,
+     movable:[], turn:1, doubleDice:[false,false], missions:[[],[]], pendingAfter:null, lastMoved:null, swapPlane:null, over:false};
   [0,1].forEach(function(p){ S.missions[p]=shuffle(MISSIONS.map(function(_,i){return i;})).slice(0,3).map(function(i){return {idx:i,done:false};}); });
 }
 newGame();
@@ -396,10 +600,11 @@ function key(r,c){return r+","+c;}
       if(li===26)d.classList.add("c-blue"); if(li===39)d.classList.add("c-yellow");
       if(SAFE[li])d.classList.add("safe");
       var sp=TILEMAP[li];
-      if(sp){ d.innerHTML='<span class="em">'+sp.e+'</span><span class="lb">'+sp.n.replace("格","")+'</span>'; }
-      else if(li===0||li===26){ d.innerHTML='<span class="em">🚀</span>'; }
+      if(sp){ d.classList.add("cyc"+(li%4)); var wb=sp.w==="girl"?"♀":(sp.w==="boy"?"♂":"双");
+        d.innerHTML='<span class="em">'+sp.e+'</span><span class="lb">'+sp.n.replace("格","")+'</span><span class="who '+sp.w+'">'+wb+'</span>'; }
+      else if(li===0||li===26){ d.innerHTML='<span class="em">🚀</span><span class="lb">'+(li===0?"女生起点":"男生起点")+'</span>'; }
     }
-    else if(homeSet[k]!==undefined){ d.className="cell "+(homeSet[k]===0?"home-pink":"home-blue"); }
+    else if(homeSet[k]!==undefined){ d.className="cell "+(homeSet[k]===0?"home-pink":"home-blue"); d.innerHTML='<span class="arrow">'+(homeSet[k]===0?"→":"←")+"</span>"; }
     board.appendChild(d); cellEls[k]=d;
   }
   [0,1].forEach(function(p){
@@ -411,7 +616,7 @@ function key(r,c){return r+","+c;}
 var planesEl=document.getElementById("planes");
 var planeEls=[[],[]];
 [0,1].forEach(function(p){ for(var i=0;i<4;i++){
-  var el=document.createElement("div"); el.className="plane "+PCLASS[p]; el.textContent="✈️"; el.dataset.p=p; el.dataset.i=i;
+  var el=document.createElement("div"); el.className="plane "+PCLASS[p]; el.innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 3 C55 16 58 29 58 43 L89 69 L89 80 L58 69 L58 83 L71 93 L71 99 L50 93 L29 99 L29 93 L42 83 L42 69 L11 80 L11 69 L42 43 C42 29 45 16 50 3 Z"/></svg>'; el.dataset.p=p; el.dataset.i=i;
   el.addEventListener("click",function(ev){
     var t=ev.currentTarget;
     onPlaneTap(parseInt(t.dataset.p,10), parseInt(t.dataset.i,10));
@@ -438,7 +643,7 @@ function placePlanes(){
     var el=planeEls[p][i]; el.classList.toggle("done",prog===FINISH);
     var target=null;
     if(prog===-1){
-      var yard=document.getElementById("yard"+p), slot=yard.children[i];
+      var yard=document.getElementById("yard"+p), slot=yard.querySelectorAll(".slot")[i];
       target=slot;
     } else if(prog===FINISH){
       target=cellEls[key(7,7)];
@@ -478,29 +683,44 @@ function refresh(){
     document.getElementById("card"+p).classList.toggle("active",S.cur===p&&!S.over);
     var done=S.planes[p].filter(function(x){return x===FINISH;}).length;
     var out=S.planes[p].filter(function(x){return x>=0&&x<FINISH;}).length;
-    document.getElementById("st"+p).textContent="已到终点 "+done+" / 4 · 在场上 "+out+" 架";
+    var prog=S.planes[p].reduce(function(a,x){return a+Math.max(0,x);},0);
+    document.getElementById("bar"+p).style.width=Math.round(prog/(FINISH*4)*100)+"%";
+    document.getElementById("state"+p).textContent = S.over ? (done===4?"🏆 赢啦":"本局结束") : (S.cur===p?"轮到你啦 ♡":"思考中… ✈");
+    document.getElementById("st"+p).textContent="第"+S.turn+"回合 · 终点"+done+"/4 · 场上"+out+"架"+(S.noSix[p]?" · 连"+S.noSix[p]+"次没6，保底↑":"");
   });
   rollBtn.disabled = S.phase!=="roll"||S.over;
-  rollBtn.textContent = S.phase==="roll" ? ("🎲 "+(S.cur===0?"女生":"男生")+"掷骰子") : "🎲 掷骰子";
+  document.getElementById("rollLabel").textContent="掷骰子";
+  document.getElementById("rollSub").textContent = S.over ? "GAME OVER" : ((S.cur===0?"轮到女生 · ":"轮到男生 · ")+"ROLL THE DICE");
   placePlanes();
 }
 
 /* ---------- 流程 ---------- */
-function endTurn(){
-  S.cur=1-S.cur; S.sixStreak=0; S.phase="roll"; S.movable=[];
-  setMsg("轮到 <b>"+PNAMES[S.cur]+"</b>，把手机递过去，点「掷骰子」。");
+function pityText(p){
+  var st=S.noSix[p]; if(!st)return "";
+  var pct=[0,25,35,45,60,100][Math.min(st,5)];
+  return "（保底中：已连续 "+st+" 次没掷到 6，这次掷到 6 的概率约 "+pct+"%"+(pct===100?"，必出 6":"")+"）";
+}
+function endTurn(note){
+  S.cur=1-S.cur; S.turn++; S.sixStreak=0; S.phase="roll"; S.movable=[];
+  setMsg((note?note+"<br>":"")+"轮到 <b>"+PNAMES[S.cur]+"</b>，把手机递过去，点「掷骰子」。<br>"+pityText(S.cur));
   refresh();
 }
-function afterMoveCheck(extra){
+function afterMoveCheck(extra,note){
   if(S.planes[S.cur].every(function(x){return x===FINISH;})){ winGame(); return; }
-  if(extra){ S.phase="roll"; setMsg("掷到 6，再掷一次！"); refresh(); }
-  else endTurn();
+  if(extra){ S.phase="roll"; setMsg((note?note+"<br>":"")+"掷到 6，再掷一次！"); refresh(); }
+  else endTurn(note);
+}
+function rollDie(p){
+  var st=S.noSix[p];
+  var p6 = st===0 ? 1/6 : [0,25,35,45,60,100][Math.min(st,5)]/100;
+  if(Math.random()<p6) return 6;
+  return Math.floor(Math.random()*5)+1;
 }
 rollBtn.addEventListener("click",function(){
   if(S.phase!=="roll"||S.over)return;
   var p=S.cur;
   var useDouble=S.doubleDice[p];
-  var v1=Math.floor(Math.random()*6)+1, v=Math.floor(Math.random()*6)+1;
+  var v1=rollDie(p), v=rollDie(p);
   var val = useDouble? Math.max(v1,v): v1;
   if(useDouble){ S.doubleDice[p]=false; }
   diceEl.classList.add("rolling");
@@ -509,6 +729,8 @@ rollBtn.addEventListener("click",function(){
 });
 function doRoll(val,useDouble,v1,v2){
   var p=S.cur; S.dice=val;
+  document.getElementById("lastDice").textContent="上次："+val+" 点";
+  if(val===6) S.noSix[p]=0; else S.noSix[p]++;
   if(val===6){ S.sixStreak++; } else S.sixStreak=0;
   if(S.sixStreak>=3){
     setMsg("😅 连续三个 6！第三次作废，换人。"); S.sixStreak=0; S.phase="roll";
@@ -573,8 +795,14 @@ function afterLandTile(p,i,wasSix){
     var sp=TILEMAP[loopIndexOf(p,prog)];
     if(sp){ openTask(sp,p,i,wasSix); refresh(); return; }
   }
-  if(prog===FINISH) setMsg("🎉 一架飞机到终点啦！");
-  afterMoveCheck(wasSix);
+  var note="";
+  if(prog===FINISH){
+    var left=S.planes[p].filter(function(x){return x!==FINISH;}).length;
+    note="🎉 "+SHORT_NAME[p]+"的一架飞机进终点啦！还差 "+left+" 架。";
+  } else if(prog>=52){
+    note="🏁 "+SHORT_NAME[p]+"的飞机进入终点跑道！还差 "+(FINISH-prog)+" 格到终点，进终点必须刚好掷到 "+(FINISH-prog)+"。";
+  }
+  afterMoveCheck(wasSix,note);
 }
 /* ---------- 任务卡 ---------- */
 var curTask=null;
@@ -583,6 +811,9 @@ function openTask(sp,p,i,wasSix){
   document.getElementById("taskEmoji").textContent=sp.e;
   document.getElementById("taskName").textContent=sp.n;
   document.getElementById("taskDesc").textContent=sp.d;
+  var tw=document.getElementById("taskWho");
+  tw.className="who-banner "+sp.w;
+  tw.textContent=WHO_LABEL[sp.w]+"（不管谁落地，都按这个人执行）";
   show("ovTask");
 }
 document.getElementById("taskDone").addEventListener("click",function(){
@@ -628,16 +859,31 @@ document.getElementById("swapSkip").addEventListener("click",function(){
   hide("ovSwap"); var t=S.swapCtx; afterMoveCheck(t.wasSix);
 });
 /* ---------- 惩罚（系统随机抽） ---------- */
-var TIER_NAMES=["轻惩罚","中惩罚","重惩罚"];
-var PUNISH_POOL=[];
-PUNISH.forEach(function(tier,ti){ tier.forEach(function(txt){ PUNISH_POOL.push({tier:TIER_NAMES[ti],text:txt}); }); });
 var punishCb=null;
+function drawPunish(){
+  if(!S.punishBag.length){
+    S.punishBag=shuffle(PUNISH.map(function(_,i){return i;}));
+    if(S.punishBag.length>1&&S.punishBag[S.punishBag.length-1]===S.lastPunish){
+      var t=S.punishBag[0]; S.punishBag[0]=S.punishBag[S.punishBag.length-1]; S.punishBag[S.punishBag.length-1]=t;
+    }
+  }
+  var idx=S.punishBag.pop(); S.lastPunish=idx;
+  return PUNISH[idx];
+}
 function openPunish(targetPlayer,whoText,cb){
   punishCb=cb;
-  var pick=PUNISH_POOL[Math.floor(Math.random()*PUNISH_POOL.length)];
+  var pick=drawPunish();
+  var meName=SHORT_NAME[targetPlayer], youName=SHORT_NAME[1-targetPlayer];
+  var execName = pick.x==="you" ? youName+"（对方执行，受罚者承受）"
+               : pick.x==="both" ? "双方一起（受罚者："+meName+"）"
+               : meName+"（受罚者本人执行）";
+  var execClass = pick.x==="both" ? "both" : ((pick.x==="you"?(1-targetPlayer):targetPlayer)===0?"girl":"boy");
+  var text=pick.d.split("{me}").join(meName).split("{you}").join(youName);
   document.getElementById("punishWho").innerHTML="接受惩罚的是 <b>"+whoText+"</b>：";
   var s=document.getElementById("punishShow");
-  s.innerHTML="🎲 你抽中了【<b>"+pick.tier+"</b>】<br><b style='font-size:19px'>"+pick.text+"</b><br>做完再继续哦 💕";
+  s.innerHTML="🎲 抽中了【<b>"+pick.t+" · "+pick.c+"</b>】"
+    +"<span class='who-banner "+execClass+"'>执行者："+execName+"</span>"
+    +"<b style='font-size:19px'>"+text+"</b><br>做完再继续哦 💕";
   show("ovPunish");
 }
 document.getElementById("punishClose").addEventListener("click",function(){
@@ -658,7 +904,7 @@ document.getElementById("missionReveal").addEventListener("click",function(){
   S.missions[S.cur].forEach(function(m,mi){
     var md=MISSIONS[m.idx];
     var row=document.createElement("div"); row.className="mission"+(m.done?" done":"");
-    row.innerHTML='<span class="t">'+md.e+" <b>"+md.n+"</b>："+md.d+"</span>";
+    row.innerHTML='<span class="t"><span class="mission-who">'+md.c+'</span>'+md.e+" <b>"+md.n+"</b>："+md.d+"</span>";
     if(!m.done){
       var b=document.createElement("button"); b.textContent="完成";
       b.addEventListener("click",function(){
@@ -710,7 +956,15 @@ function winGame(){
     box.innerHTML=html+'<div class="rowbtns"><button class="ok" id="unfPunish">为未完成任务抽惩罚</button></div>';
     setTimeout(function(){
       var btn=document.getElementById("unfPunish");
-      if(btn)btn.addEventListener("click",function(){ hide("ovWin"); openPunish(loser,"有未完成任务的人",function(){ show("ovWin"); }); });
+      if(btn)btn.addEventListener("click",function(){
+        hide("ovWin");
+        var queue=un.slice();
+        (function next(){
+          if(!queue.length){ show("ovWin"); return; }
+          var u=queue.shift();
+          openPunish(u.p,PNAMES[u.p]+"（未完成「"+u.m.n+"」）",next);
+        })();
+      });
     },50);
   } else box.innerHTML="<p style='text-align:center'>🎉 双方隐藏任务全部完成，太厉害了！</p>";
   show("ovWin");
@@ -724,23 +978,51 @@ document.getElementById("winRestart").addEventListener("click",function(){ hide(
 /* ---------- 规则 & 重开 ---------- */
 (function fillRules(){
   var t=document.getElementById("rulesTiles");
-  SPECIALS.forEach(function(s,i){ var li=document.createElement("li"); li.textContent=(i+1)+". "+s.e+" "+s.n+"："+s.d; t.appendChild(li); });
+  SPECIALS.forEach(function(s,i){ var li=document.createElement("li"); li.textContent=(i+1)+". "+s.e+" "+s.n+"【"+WHO_LABEL[s.w].replace("执行者：","")+"】："+s.d; t.appendChild(li); });
   var m=document.getElementById("rulesMissions");
-  MISSIONS.forEach(function(s,i){ var li=document.createElement("li"); li.textContent=(i+1)+". "+s.e+" "+s.n+"："+s.d; m.appendChild(li); });
-  var names=["轻惩罚","中惩罚","重惩罚"], box=document.getElementById("rulesPunish");
-  PUNISH.forEach(function(tier,i){ var p=document.createElement("p"); p.innerHTML="<b>"+names[i]+"：</b>"+tier.join(" / "); box.appendChild(p); });
+  MISSIONS.forEach(function(s,i){ var li=document.createElement("li"); li.textContent=(i+1)+". "+s.e+" "+s.n+"【"+s.c+"】："+s.d; m.appendChild(li); });
+  var box=document.getElementById("rulesPunish");
+  ["轻惩罚","中惩罚","重惩罚"].forEach(function(tier){
+    var items=PUNISH.filter(function(x){return x.t===tier;}).map(function(x){
+      return "【"+x.c+"】"+x.d.split("{me}").join("受罚者").split("{you}").join("对方");
+    });
+    var p=document.createElement("p"); p.innerHTML="<b>"+tier+"（"+items.length+" 个）：</b>"+items.join(" / "); box.appendChild(p);
+  });
 })();
 document.getElementById("btnRules").addEventListener("click",function(){show("ovRules");});
 document.getElementById("rulesClose").addEventListener("click",function(){hide("ovRules");});
 function restart(){
-  newGame(); drawDice(6);
+  newGame(); drawDice(6); document.getElementById("lastDice").textContent="上次：— 点";
   document.getElementById("demandInput").value="";
   document.getElementById("demandShow").style.display="none";
-  setMsg("新局开始！每人已抽好 3 张隐藏任务。轮到 <b>女生 · 粉色</b> 先掷骰子，掷到 6 才能起飞。");
+  setMsg("新局开始！每人已抽好 3 张隐藏任务。轮到 <b>粉粉小鹿 · 女生</b> 先掷骰子，掷到 6 起飞（连错有保底）。格子角标 ♀ 女生做 · ♂ 男生做 · 双 双方一起，终点是中央 ♥ FINISH 徽章。");
   refresh();
 }
 document.getElementById("btnRestart").addEventListener("click",restart);
-setMsg("轮到 <b>女生 · 粉色</b> 先手：点「掷骰子」，掷到 6 才能起飞。开局每人有 3 张隐藏任务，记得偷偷看。");
+
+/* 顶部按钮：返回=玩法说明；♪=柔和背景音乐开关 */
+document.getElementById("btnBack").addEventListener("click",function(){show("ovRules");});
+(function(){
+  var ctx=null,timer=null,step=0;
+  var notes=[523.25,587.33,659.25,783.99,659.25,587.33,440,587.33];
+  document.getElementById("btnMusic").addEventListener("click",function(){
+    var btn=this;
+    if(timer){ clearInterval(timer); timer=null; btn.classList.remove("playing"); return; }
+    if(!ctx){ var AC=window.AudioContext||window.webkitAudioContext; if(!AC)return; ctx=new AC(); }
+    if(ctx.state==="suspended")ctx.resume();
+    btn.classList.add("playing");
+    function tone(){
+      var o=ctx.createOscillator(),g=ctx.createGain();
+      o.type="sine"; o.frequency.value=notes[step%notes.length]; step++;
+      g.gain.setValueAtTime(0.0001,ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.05,ctx.currentTime+0.08);
+      g.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+1.1);
+      o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime+1.15);
+    }
+    tone(); timer=setInterval(tone,1150);
+  });
+})();
+setMsg("轮到 <b>粉粉小鹿 · 女生</b> 先手：点「掷骰子」，掷到 6 起飞（连续没掷到 6 有保底）。格子角标 ♀ 女生做 · ♂ 男生做 · 双 双方一起；终点是中央 ♥ FINISH 徽章。开局每人有 3 张隐藏任务，记得偷偷看。");
 refresh();
 setTimeout(placePlanes,60);
 })();

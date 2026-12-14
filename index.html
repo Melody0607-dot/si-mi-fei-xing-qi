@@ -96,7 +96,7 @@
   .cell.cyc1{background:linear-gradient(155deg,#26222a,#0d0b10)}
   .cell.cyc2{background:linear-gradient(155deg,#ffe3ec,#ffb3c9)}
   .cell.cyc3{background:linear-gradient(155deg,#ff8fb5,#e0447c)}
-  .cell .em{font-size:clamp(12px,4.4vw,24px);line-height:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))}
+  .cell .em{font-size:clamp(12px,4.4vw,24px);line-height:1}
   .cell.safe{outline:2px solid #ffd6e4;outline-offset:-2px;box-shadow:0 0 10px rgba(255,143,181,.75)}
   .cell.c-pink{background:linear-gradient(155deg,#ff8fb5,#d6336c)} .cell.c-blue{background:linear-gradient(155deg,#3a3a44,#101014)}
   .cell.c-green{background:linear-gradient(155deg,#571f38,#33101f)} .cell.c-yellow{background:linear-gradient(155deg,#6e2745,#451830)}
@@ -135,9 +135,6 @@
   @keyframes planePulse{0%,100%{filter:drop-shadow(0 0 3px rgba(255,143,181,.9))}50%{filter:drop-shadow(0 0 14px rgba(255,92,151,1))}}
   @media (prefers-reduced-motion: reduce){ .plane.movable{animation:none;outline:3px solid #ffd6e4;border-radius:50%} }
   .plane.done{filter:drop-shadow(0 0 10px rgba(255,214,228,.95))}
-  /* 执行者角标 */
-  .cell .who{position:absolute;top:1px;right:1px;font-size:9px;line-height:1.25;padding:0 3px;border-radius:999px;color:#fff;font-weight:800;z-index:2;box-shadow:0 1px 3px rgba(0,0,0,.55)}
-  .cell .who.girl{background:#a61e4d} .cell .who.boy{background:#101014;border:1px solid #ff8fb5} .cell .who.both{background:#6d4c9e}
   /* 中央终点徽章 */
   .finishbadge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:25.5%;aspect-ratio:1/1;border-radius:50%;z-index:4;pointer-events:none;
     display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -241,7 +238,6 @@
     .boardwrap{padding:5px;border-radius:19px;margin-bottom:10px}
     .board{gap:1.5px}
     .cell{border-radius:3px}
-    .cell .who{font-size:8px;padding:0 2px;top:0;right:0}
     .plane{width:clamp(28px,8.8vw,38px);height:clamp(28px,8.8vw,38px)}
     .controls{gap:9px;margin-top:11px}
     .dice{width:66px;height:66px;border-radius:15px;padding:9px}
@@ -283,13 +279,12 @@
   .pbar i{border-radius:0}
   .pbar-plane{display:none}
   .pstate{padding:6px 11px;font-size:12px}
-  /* 棋盘：占满可用宽度，成为页面主体；格子只留图案+执行者角标，任务文字落格弹窗才揭晓 */
+  /* 棋盘：占满可用宽度，成为页面主体；格子只留图案，任务文字和执行者落格弹窗才揭晓 */
   .boardwrap{container-type:inline-size;align-self:center;flex:none;width:100%;margin:0 auto 6px;
     padding:3px;border-radius:18px}
   .board{grid-template-columns:repeat(15,minmax(0,1fr));grid-template-rows:repeat(15,minmax(0,1fr));gap:1.5px}
   .cell{min-width:0;min-height:0;border-radius:min(6px,1.1cqw)}
-  .cell .em{font-size:min(30px,5.5cqw);line-height:1}
-  .cell .who{font-size:clamp(8px,2.7cqw,12px);padding:0 3.5px;top:1px;right:1px}
+  .cell .em{font-size:min(26px,4.9cqw);line-height:1.1}
   .cell .arrow{font-size:min(24px,5.2cqw)}
   .plane{width:min(54px,11cqw);height:min(54px,11cqw)}
   .yard-label{font-size:clamp(10px,3.4cqw,15px)}
@@ -502,7 +497,7 @@
 <div class="overlay" id="ovRules">
   <div class="sheet">
     <h2>📖 玩法说明</h2>
-    <p style="text-align:center">♥ 中央徽章 = 终点 · 箭头格 = 终点跑道 · 格子右上角 <b>♀ = 女生做</b>、<b>♂ = 男生做</b>、<b>双 = 双方一起</b> · 发光描边格 = 安全区，不会被撞。轮到谁就把手机递给谁，点发光的飞机走棋。</p>
+    <p style="text-align:center">♥ 中央徽章 = 终点 · 箭头格 = 终点跑道 · 发光描边格 = 安全区，不会被撞。格子上只有图案、不写任务也不标谁做，落上去弹出任务卡才知道做什么、谁来做。轮到谁就把手机递给谁，点发光的飞机走棋。</p>
     <h3>一、基本玩法</h3>
     <ul>
       <li>两个人玩，每人 4 架飞机：粉色是女生，黑色是男生，轮流掷骰子传手机玩。</li>
@@ -512,7 +507,7 @@
       <li>先把 4 架飞机全部送到终点的人赢，赢家可以向输家提一个要求。</li>
     </ul>
     <h3>二、情趣格子（48 个）</h3>
-    <p>落在带 emoji 的格子上，要完成对应任务；完不成就接受惩罚（见第四部分）。<b>每格右上角有执行者角标：♀ 粉色 = 女生做，♂ 黑色 = 男生做，「双」紫色 = 双方一起做</b>——不管谁的飞机落在格子上，都按角标定的人执行，任务卡上也会大字写明执行者。写了「后退」的格子，做完任务后落地的这架飞机要按写的格数后退（退到起点格为止）。</p>
+    <p>棋盘格子只保留图案，不写任务也不标执行者，保留神秘感：落在格子上会弹出任务卡，要完成对应任务；完不成就接受惩罚（见第四部分）。<b>任务卡上会大字写明执行者</b>——不管谁的飞机落在格子上，都按任务卡定的人执行（女生做 / 男生做 / 双方一起）。写了「后退」的格子，做完任务后落地的这架飞机要按写的格数后退（退到起点格为止）。</p>
     <ul id="rulesTiles"></ul>
     <h3>三、隐藏任务</h3>
     <p>开局每人随机抽 3 张隐藏任务，只有自己能看（点底部右侧「隐藏任务」按钮）。隐藏任务是<b>更刺激的亲密任务</b>（口交、道具、角色支配、感官玩法都有），和棋盘格子不重复——格子上已经换成了别的玩法。完成时找个自然的时机偷偷做，<b>不要提前告诉对方这是任务</b>，每张都标了类型，写「你」就是任务主人执行、写「对方」就是另一半。偷偷完成，点「完成」亮出来并选一个奖励：再掷一次 / 复活一架在基地的飞机 / 让对方抽一个随机惩罚 / 下一回合掷两个骰子取大的。游戏结束时没完成的任务，每张要接受一次惩罚（系统随机抽）。</p>
@@ -678,16 +673,15 @@ function key(r,c){return r+","+c;}
   for(var r=0;r<15;r++)for(var c=0;c<15;c++){
     var d=document.createElement("div"); d.className="cell";
     var k=key(r,c);
-    if(r>=6&&r<=8&&c>=6&&c<=8){ d.className="cell center"; if(r===7&&c===7)d.textContent="🏁"; }
+    if(r>=6&&r<=8&&c>=6&&c<=8){ d.className="cell center"; }
     else if(loopSet[k]!==undefined){
       var li=loopSet[k]; d.className="cell loop";
       if(li===0)d.classList.add("c-pink"); if(li===13)d.classList.add("c-green");
       if(li===26)d.classList.add("c-blue"); if(li===39)d.classList.add("c-yellow");
       if(SAFE[li])d.classList.add("safe");
-      var sp=TILEMAP[li];
-      if(sp){ d.classList.add("cyc"+(li%4)); var wb=sp.w==="girl"?"♀":(sp.w==="boy"?"♂":"双");
-        d.innerHTML='<span class="em">'+sp.e+'</span><span class="who '+sp.w+'">'+wb+'</span>'; }
-      else if(li===0||li===26){ d.innerHTML='<span class="em">🚀</span><span class="who '+(li===0?"girl":"boy")+'">'+(li===0?"♀":"♂")+'</span>'; }
+      /* 格子只留图案：无任务文字、无男女角标，任务和执行者落格弹窗才揭晓 */
+      if(TILEMAP[li]){ d.classList.add("cyc"+(li%4)); d.innerHTML='<span class="em" aria-hidden="true">'+TILEMAP[li].e+"</span>"; }
+      if(li===0||li===26)d.innerHTML='<span class="em" aria-hidden="true">🚀</span>';
     }
     else if(homeSet[k]!==undefined){ d.className="cell "+(homeSet[k]===0?"home-pink":"home-blue"); d.innerHTML='<span class="arrow">'+(homeSet[k]===0?"→":"←")+"</span>"; }
     board.appendChild(d); cellEls[k]=d;

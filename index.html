@@ -96,9 +96,7 @@
   .cell.cyc1{background:linear-gradient(155deg,#26222a,#0d0b10)}
   .cell.cyc2{background:linear-gradient(155deg,#ffe3ec,#ffb3c9)}
   .cell.cyc3{background:linear-gradient(155deg,#ff8fb5,#e0447c)}
-  .cell .em{font-size:clamp(10px,3.6vw,20px);line-height:1.05;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))}
-  .cell .lb{font-size:clamp(6px,1.9vw,10px);line-height:1.15;color:#ffe9f1;white-space:nowrap;font-weight:700;text-shadow:0 1px 2px rgba(0,0,0,.5)}
-  .cell.cyc2 .lb{color:#8e1e46;text-shadow:none}
+  .cell .em{font-size:clamp(12px,4.4vw,24px);line-height:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))}
   .cell.safe{outline:2px solid #ffd6e4;outline-offset:-2px;box-shadow:0 0 10px rgba(255,143,181,.75)}
   .cell.c-pink{background:linear-gradient(155deg,#ff8fb5,#d6336c)} .cell.c-blue{background:linear-gradient(155deg,#3a3a44,#101014)}
   .cell.c-green{background:linear-gradient(155deg,#571f38,#33101f)} .cell.c-yellow{background:linear-gradient(155deg,#6e2745,#451830)}
@@ -243,7 +241,6 @@
     .boardwrap{padding:5px;border-radius:19px;margin-bottom:10px}
     .board{gap:1.5px}
     .cell{border-radius:3px}
-    .cell .lb{display:none}
     .cell .who{font-size:8px;padding:0 2px;top:0;right:0}
     .plane{width:clamp(28px,8.8vw,38px);height:clamp(28px,8.8vw,38px)}
     .controls{gap:9px;margin-top:11px}
@@ -257,6 +254,94 @@
     .overlay{padding:10px}
     .sheet{padding:18px 14px;border-radius:18px;max-height:92dvh}
     .big-emoji{font-size:42px}
+  }
+  /* ---------- 大棋盘布局：棋盘占满宽度，标题/玩家卡压薄，骰子区底部常驻 ---------- */
+  :root{--safe-b:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  .wrap{max-width:640px;min-height:100dvh;display:flex;flex-direction:column;
+    padding:6px 3px calc(138px + var(--safe-b))}
+  .wrap::before,.wrap::after{content:"";flex:1 1 0;min-height:0}
+  header,.pcard{flex:none;width:100%}
+  /* 标题区：小标题 + 一行副标题，顶部按钮缩小 */
+  header{padding:0 80px;margin-bottom:7px}
+  .title-heart,.couple-line{display:none}
+  h1{font-size:26px;letter-spacing:5px;text-indent:5px;line-height:1.2}
+  .sub{font-size:10.5px;letter-spacing:2.5px;text-indent:2.5px;margin:1px 0 0}
+  .iconbtn{top:3px;width:34px;height:34px;min-height:34px;font-size:15px}
+  .iconbtn.left{left:2px;font-size:20px}
+  .iconbtn.r1{right:42px}.iconbtn.r2{right:2px}
+  /* 玩家卡：一行薄卡，进度条贴在卡片底边 */
+  .pcard{position:relative;overflow:hidden;padding:5px 10px 8px 6px;margin-bottom:6px;gap:9px;border-radius:16px}
+  .avatar{width:38px;height:38px;border-width:1.5px}
+  .av-face{font-size:19px}
+  .av-badge{font-size:13px;top:-7px;right:-4px}
+  .av-sex{width:16px;height:16px;font-size:10px;bottom:-3px;right:-2px}
+  .pcard .nm{font-size:15px;letter-spacing:1px;line-height:1.25}
+  .pcard .nm .heart{font-size:12px}
+  .pcard .nm .gender{font-size:10px;margin-left:4px}
+  .pcard .st{font-size:11px;line-height:1.3}
+  .pbar{position:absolute;left:0;right:0;bottom:0;height:3px;margin:0;border-radius:0;background:rgba(255,182,204,.14)}
+  .pbar i{border-radius:0}
+  .pbar-plane{display:none}
+  .pstate{padding:6px 11px;font-size:12px}
+  /* 棋盘：占满可用宽度，成为页面主体；格子只留图案+执行者角标，任务文字落格弹窗才揭晓 */
+  .boardwrap{container-type:inline-size;align-self:center;flex:none;width:100%;margin:0 auto 6px;
+    padding:3px;border-radius:18px}
+  .board{grid-template-columns:repeat(15,minmax(0,1fr));grid-template-rows:repeat(15,minmax(0,1fr));gap:1.5px}
+  .cell{min-width:0;min-height:0;border-radius:min(6px,1.1cqw)}
+  .cell .em{font-size:min(30px,5.5cqw);line-height:1}
+  .cell .who{font-size:clamp(8px,2.7cqw,12px);padding:0 3.5px;top:1px;right:1px}
+  .cell .arrow{font-size:min(24px,5.2cqw)}
+  .plane{width:min(54px,11cqw);height:min(54px,11cqw)}
+  .yard-label{font-size:clamp(10px,3.4cqw,15px)}
+  .decor-heart{font-size:clamp(30px,11cqw,60px)}
+  .decor-txt{font-size:clamp(10px,3.4cqw,15px)}
+  .decor-sub{font-size:clamp(8px,2.6cqw,11px)}
+  /* 中央徽章约等于中央 3×3 格，无外扩衬底，不压住周围格子 */
+  .finishbadge{width:19.8%;border-width:1.5px;
+    box-shadow:0 0 0 2px rgba(7,4,5,.9),0 0 0 3px rgba(255,143,181,.65),0 0 22px rgba(255,92,151,.5),0 10px 24px rgba(0,0,0,.7)}
+  .finishbadge::before{display:none}
+  @keyframes finishGlow{0%,100%{box-shadow:0 0 0 2px rgba(7,4,5,.9),0 0 0 3px rgba(255,143,181,.65),0 0 20px rgba(255,92,151,.45),0 10px 24px rgba(0,0,0,.7)}
+    50%{box-shadow:0 0 0 2px rgba(7,4,5,.9),0 0 0 3.5px rgba(255,182,204,.9),0 0 32px rgba(255,92,151,.8),0 10px 26px rgba(0,0,0,.7)}}
+  .fb-crown{font-size:3.2cqw}
+  .fb-finish{font-size:2.5cqw;letter-spacing:.8cqw;text-indent:.8cqw}
+  .fb-heart{font-size:7.6cqw;line-height:.95}
+  .fb-title{font-size:4.4cqw;letter-spacing:1.1cqw;text-indent:1.1cqw}
+  .fb-sub{display:none}
+  /* 底部常驻栏：提示 + 骰子 + 掷骰按钮，始终可见不用滚动找 */
+  .dock{position:fixed;left:0;right:0;bottom:0;z-index:40;
+    background:linear-gradient(180deg,rgba(20,9,16,.78),rgba(10,5,9,.95) 32%);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-top:1px solid rgba(255,143,181,.45);box-shadow:0 -12px 32px rgba(0,0,0,.55);
+    padding:6px 8px calc(8px + var(--safe-b))}
+  .dock-inner{max-width:640px;margin:0 auto}
+  .msg{min-height:30px;max-height:56px;overflow:hidden;margin:0 0 5px;padding:0 4px;
+    font-size:12.5px;line-height:1.4}
+  .controls{margin-top:0;gap:9px}
+  .dice{width:50px;height:50px;padding:8px;border-radius:13px}
+  .dice::after{display:none}
+  .dice i{margin:2px}
+  .lastdice{margin-top:3px;font-size:10px;letter-spacing:1px}
+  .rollbtn{max-width:none;padding:8px 12px;gap:9px}
+  .roll-dice{font-size:26px}
+  #rollLabel{font-size:23px;letter-spacing:4px;text-indent:4px}
+  #rollSub{font-size:8.5px;white-space:nowrap}
+  .sidebtns{flex-direction:row;gap:8px}
+  .sidebtn{width:50px;min-height:50px}
+  .sidebtn span{font-size:18px}
+  .sidebtn small{font-size:8px}
+  @media (max-width:560px){
+    .wrap{padding:5px 2px calc(134px + var(--safe-b))}
+    header{padding:0 76px}
+    h1{font-size:24px;letter-spacing:4px;text-indent:4px}
+    .pcard .nm .gender{display:none}
+    .pstate{padding:6px 9px;font-size:11.5px}
+    .controls{gap:7px}
+    .dice{width:48px;height:48px}
+    .rollbtn{padding:8px 8px;gap:7px}
+    .roll-dice{font-size:23px}
+    #rollLabel{font-size:21px}
+    .sidebtn{width:47px;min-height:47px}
+    .msg{font-size:12px}
   }
 </style>
 </head>
@@ -278,7 +363,7 @@
     <div class="title-heart" aria-hidden="true">♡</div>
     <h1>情侣飞行棋</h1>
     <div class="couple-line"><span></span>COUPLE LUDO<span></span></div>
-    <p class="sub">与你一起 · 飞向终点</p>
+    <p class="sub">COUPLE LUDO · 与你一起飞向终点</p>
     <button class="iconbtn r1" id="btnMusic" aria-label="背景音乐开关" title="背景音乐">♪</button>
     <button class="iconbtn r2" id="btnRules" aria-label="玩法说明" title="玩法说明">☰</button>
   </header>
@@ -302,8 +387,6 @@
     <div class="finishbadge" aria-label="终点"><span class="fb-crown">♛</span><span class="fb-finish">FINISH</span><span class="fb-heart">♥</span><span class="fb-title">终点</span><span class="fb-sub">LOVE WINS</span></div>
     <div id="planes"></div>
   </div>
-  <div class="legend"><span>♥ 中央徽章 = <b>终点</b></span><span>粉 / 黑箭头格 = 终点跑道，顺着箭头进终点</span><span>格子右上角 <b>♀ = 女生做</b> · <b>♂ = 男生做</b> · <b>双 = 双方一起</b></span><span>发光描边格 = 安全区，不会被撞</span></div>
-
   <div class="pcard pink" id="card0">
     <div class="avatar girl"><span class="av-face">♀</span><span class="av-badge">🎀</span><span class="av-sex">♀</span></div>
     <div class="pinfo">
@@ -314,6 +397,9 @@
     <div class="pstate" id="state0">轮到你啦 ♡</div>
   </div>
 
+</div>
+<div class="dock"><div class="dock-inner">
+  <div class="msg" id="msg"></div>
   <div class="controls">
     <div class="dicebox">
       <div class="dice" id="dice"></div>
@@ -325,9 +411,7 @@
       <button class="sidebtn" id="btnRestart"><span aria-hidden="true">↻</span><small>重新开始</small></button>
     </div>
   </div>
-  <div class="msg" id="msg"></div>
-  <p class="hint">轮到谁就把手机递给谁 · 掷到 6 起飞，连续没掷到 6 有保底、概率越来越高 · 点发光的飞机走棋</p>
-</div>
+</div></div>
 
 <!-- 任务卡 -->
 <div class="overlay" id="ovTask">
@@ -418,6 +502,7 @@
 <div class="overlay" id="ovRules">
   <div class="sheet">
     <h2>📖 玩法说明</h2>
+    <p style="text-align:center">♥ 中央徽章 = 终点 · 箭头格 = 终点跑道 · 格子右上角 <b>♀ = 女生做</b>、<b>♂ = 男生做</b>、<b>双 = 双方一起</b> · 发光描边格 = 安全区，不会被撞。轮到谁就把手机递给谁，点发光的飞机走棋。</p>
     <h3>一、基本玩法</h3>
     <ul>
       <li>两个人玩，每人 4 架飞机：粉色是女生，黑色是男生，轮流掷骰子传手机玩。</li>
@@ -601,8 +686,8 @@ function key(r,c){return r+","+c;}
       if(SAFE[li])d.classList.add("safe");
       var sp=TILEMAP[li];
       if(sp){ d.classList.add("cyc"+(li%4)); var wb=sp.w==="girl"?"♀":(sp.w==="boy"?"♂":"双");
-        d.innerHTML='<span class="em">'+sp.e+'</span><span class="lb">'+sp.n.replace("格","")+'</span><span class="who '+sp.w+'">'+wb+'</span>'; }
-      else if(li===0||li===26){ d.innerHTML='<span class="em">🚀</span><span class="lb">'+(li===0?"女生起点":"男生起点")+'</span>'; }
+        d.innerHTML='<span class="em">'+sp.e+'</span><span class="who '+sp.w+'">'+wb+'</span>'; }
+      else if(li===0||li===26){ d.innerHTML='<span class="em">🚀</span><span class="who '+(li===0?"girl":"boy")+'">'+(li===0?"♀":"♂")+'</span>'; }
     }
     else if(homeSet[k]!==undefined){ d.className="cell "+(homeSet[k]===0?"home-pink":"home-blue"); d.innerHTML='<span class="arrow">'+(homeSet[k]===0?"→":"←")+"</span>"; }
     board.appendChild(d); cellEls[k]=d;
@@ -671,6 +756,8 @@ function planeCellKey(p,prog){
   if(prog===FINISH)return "fin"; if(prog<=51)return "L"+loopIndexOf(p,prog); return "H"+p+"-"+prog;
 }
 window.addEventListener("resize",placePlanes);
+window.addEventListener("load",placePlanes);
+if(window.ResizeObserver){ new ResizeObserver(placePlanes).observe(document.querySelector(".boardwrap")); }
 
 /* ---------- UI ---------- */
 var msgEl=document.getElementById("msg"), diceEl=document.getElementById("dice"), rollBtn=document.getElementById("btnRoll");
@@ -690,7 +777,7 @@ function refresh(){
   });
   rollBtn.disabled = S.phase!=="roll"||S.over;
   document.getElementById("rollLabel").textContent="掷骰子";
-  document.getElementById("rollSub").textContent = S.over ? "GAME OVER" : ((S.cur===0?"轮到女生 · ":"轮到男生 · ")+"ROLL THE DICE");
+  document.getElementById("rollSub").textContent = S.over ? "GAME OVER" : ((S.cur===0?"轮到女生 · ":"轮到男生 · ")+"ROLL");
   placePlanes();
 }
 
@@ -995,7 +1082,7 @@ function restart(){
   newGame(); drawDice(6); document.getElementById("lastDice").textContent="上次：— 点";
   document.getElementById("demandInput").value="";
   document.getElementById("demandShow").style.display="none";
-  setMsg("新局开始！每人已抽好 3 张隐藏任务。轮到 <b>粉粉小鹿 · 女生</b> 先掷骰子，掷到 6 起飞（连错有保底）。格子角标 ♀ 女生做 · ♂ 男生做 · 双 双方一起，终点是中央 ♥ FINISH 徽章。");
+  setMsg("新局开始！轮到 <b>粉粉小鹿 · 女生</b> 先掷，掷到 6 起飞（连错有保底），隐藏任务记得偷偷看。");
   refresh();
 }
 document.getElementById("btnRestart").addEventListener("click",restart);
@@ -1022,7 +1109,7 @@ document.getElementById("btnBack").addEventListener("click",function(){show("ovR
     tone(); timer=setInterval(tone,1150);
   });
 })();
-setMsg("轮到 <b>粉粉小鹿 · 女生</b> 先手：点「掷骰子」，掷到 6 起飞（连续没掷到 6 有保底）。格子角标 ♀ 女生做 · ♂ 男生做 · 双 双方一起；终点是中央 ♥ FINISH 徽章。开局每人有 3 张隐藏任务，记得偷偷看。");
+setMsg("轮到 <b>粉粉小鹿 · 女生</b> 先手：点「掷骰子」，掷到 6 起飞（连错有保底），隐藏任务记得偷偷看。");
 refresh();
 setTimeout(placePlanes,60);
 })();

@@ -233,7 +233,7 @@
     .pcard{padding:8px 10px 8px 8px;gap:9px;border-radius:17px;margin-bottom:10px}
     .avatar{width:52px;height:52px}.av-face{font-size:25px}
     .pcard .nm{font-size:16.5px;letter-spacing:1px}
-    .pcard .nm .gender{display:none}
+    .pcard .nm .gender{display:inline}
     .pstate{padding:7px 10px;font-size:12px}
     .boardwrap{padding:5px;border-radius:19px;margin-bottom:10px}
     .board{gap:1.5px}
@@ -328,7 +328,7 @@
     .wrap{padding:5px 2px calc(134px + var(--safe-b))}
     header{padding:0 76px}
     h1{font-size:24px;letter-spacing:4px;text-indent:4px}
-    .pcard .nm .gender{display:none}
+    .pcard .nm .gender{display:inline}
     .pstate{padding:6px 9px;font-size:11.5px}
     .controls{gap:7px}
     .dice{width:48px;height:48px}
@@ -338,6 +338,42 @@
     .sidebtn{width:47px;min-height:47px}
     .msg{font-size:12px}
   }
+
+  /* ===== 同意机制 / 开局设置 / 隐私 / 商店包装 ===== */
+  .agebadge{display:inline-block;border:1.5px solid #ff5c97;color:#ffd6e4;border-radius:8px;padding:2px 10px;font-weight:900;letter-spacing:1px;font-size:13px;background:rgba(214,51,108,.25)}
+  .consent-note{text-align:center;color:#ffb3c9;font-size:13px;line-height:1.6;margin:8px 0 0}
+  .rowbtns button.skip{background:rgba(29,18,25,.9);color:#ffd6e4;border:1px solid rgba(255,143,181,.65)!important}
+  .setup-sec{border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;background:rgba(0,0,0,.24)}
+  .setup-sec h3{margin-top:0}
+  .optrow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+  .opt{border-radius:999px;border:1px solid var(--line);background:rgba(29,18,25,.85);color:var(--ink);padding:9px 14px;font-size:14px}
+  .opt.on{background:linear-gradient(160deg,#ff8fb5,#d6336c);color:#fff;font-weight:800;border-color:#ffb3c9}
+  .opt.ban.on{background:#571f38;color:#ffd6e4;text-decoration:line-through}
+  .nameinput{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:15px;font-family:inherit;background:rgba(0,0,0,.32);color:var(--ink);margin:6px 0}
+  .swatches{display:flex;gap:9px;margin:8px 0}
+  .sw{width:40px;height:40px;min-height:40px;border-radius:50%;border:2px solid rgba(255,255,255,.35);padding:0}
+  .sw.on{border-color:#fff;box-shadow:0 0 0 3px rgba(255,92,151,.7)}
+  .confirmbtn{width:100%;border-radius:14px;border:1px solid var(--line);background:rgba(29,18,25,.85);color:var(--ink);padding:13px;font-size:15px;margin:6px 0;text-align:left}
+  .confirmbtn.on{border-color:#ff8fb5;background:rgba(87,31,56,.85);color:#fff;font-weight:800}
+  .preview-item{font-size:13.5px;line-height:1.6;color:#f3dbe4;margin:6px 0}
+  .preview-item b{color:#ff9ec0}
+  #ovMask{background:#000;z-index:90}
+  #ovMask .sheet{background:#050505;text-align:center}
+  .holdbtn{width:100%;border-radius:999px;border:1.5px solid #ff8fb5;background:linear-gradient(160deg,#3d1626,#140a10);color:#ffd6e4;padding:18px;font-size:17px;font-weight:800;user-select:none;-webkit-user-select:none;touch-action:none}
+  .store-copy{white-space:pre-wrap;font-size:13px;line-height:1.7;background:rgba(0,0,0,.32);border:1px solid var(--line);border-radius:14px;padding:13px;max-height:46vh;overflow:auto}
+  .pright{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+  .skippill{border-radius:999px;padding:3px 10px;font-size:11px;letter-spacing:1px;color:#ffd6e4;
+    background:rgba(87,31,56,.75);border:1px solid rgba(255,143,181,.55);white-space:nowrap}
+  .skippill b{color:#fff;font-size:12.5px}
+  .skippill.empty{opacity:.55;color:var(--muted)}
+  .yard{transition:box-shadow .25s}
+  .yard{padding-bottom:15%}
+  .yard-label{display:flex;flex-direction:column;align-items:center;line-height:1.3;padding:3px 13px;border-radius:14px;letter-spacing:2px}
+  .yard-label small{font-size:.84em;letter-spacing:1px;opacity:.95}
+  .yard.active{box-shadow:0 0 0 3px #fff,0 0 38px rgba(255,92,151,.95),inset 0 0 0 3px rgba(0,0,0,.18);z-index:3}
+  .yard.active .yard-label{background:#fff;color:#a61e4d;border-color:#fff;font-weight:900}
+  .rowbtns button:disabled{opacity:.45;cursor:not-allowed}
+  .langbtn{position:absolute;top:3px;left:42px;min-height:34px;border-radius:999px;border:1px solid var(--gold-soft);background:radial-gradient(circle at 35% 30%,#2b1420,#120a0f);color:#ffb3c9;font-size:12px;padding:0 11px}
 </style>
 </head>
 <body>
@@ -358,38 +394,38 @@
     <div class="title-heart" aria-hidden="true">♡</div>
     <h1>情侣飞行棋</h1>
     <div class="couple-line"><span></span>COUPLE LUDO<span></span></div>
-    <p class="sub">COUPLE LUDO · 与你一起飞向终点</p>
-    <button class="iconbtn r1" id="btnMusic" aria-label="背景音乐开关" title="背景音乐">♪</button>
+    <p class="sub">COUPLE LUDO · 18+ 成人情侣游戏 · 与你一起飞向终点</p>
+    <button class="langbtn" id="btnLang">EN</button><button class="iconbtn r1" id="btnMusic" aria-label="背景音乐开关" title="背景音乐">♪</button>
     <button class="iconbtn r2" id="btnRules" aria-label="玩法说明" title="玩法说明">☰</button>
   </header>
 
-  <div class="pcard blue" id="card1">
-    <div class="avatar boy"><span class="av-face">♂</span><span class="av-badge">♛</span><span class="av-sex">♂</span></div>
+  <div class="pcard pink" id="card0">
+    <div class="avatar girl" id="avatar0"><span class="av-face" id="face0">♀</span><span class="av-badge">🎀</span></div>
     <div class="pinfo">
-      <div class="nm">黑夜小熊 <span class="heart">♥</span><span class="gender">男生 · 黑色阵营</span></div>
-      <div class="pbar"><i id="bar1"></i><span class="pbar-plane">✈</span></div>
-      <div class="st" id="st1"></div>
+      <div class="nm"><span id="name0">女生</span> <span class="heart">♥</span><span class="gender" id="camp0">粉色阵营</span></div>
+      <div class="pbar"><i id="bar0"></i><span class="pbar-plane">✈</span></div>
+      <div class="st" id="st0"></div>
     </div>
-    <div class="pstate" id="state1">思考中…</div>
+    <div class="pright"><div class="pstate" id="state0">轮到你啦 ♡</div><div class="skippill" id="skip0">跳过剩 <b>3</b>/3 次</div></div>
   </div>
 
   <div class="boardwrap">
     <div class="board" id="board"></div>
-    <div class="yard pink" id="yard0"><span class="yard-label">✈ 粉色阵营</span></div>
+    <div class="yard pink" id="yard0"><span class="yard-label" id="yardLabel0"><b>♀ 女生基地</b><small>粉色阵营</small></span></div>
     <div class="yard decor tr" aria-hidden="true"><span class="decor-heart">♥</span><span class="decor-txt">LOVE</span><span class="decor-sub">✦ 与你一起 ✦</span></div>
     <div class="yard decor bl" aria-hidden="true"><span class="decor-heart">♥</span><span class="decor-txt">FLY</span><span class="decor-sub">✦ 飞向终点 ✦</span></div>
-    <div class="yard blue" id="yard1"><span class="yard-label">♥ 黑色阵营</span></div>
+    <div class="yard blue" id="yard1"><span class="yard-label" id="yardLabel1"><b>♂ 男生基地</b><small>黑色阵营</small></span></div>
     <div class="finishbadge" aria-label="终点"><span class="fb-crown">♛</span><span class="fb-finish">FINISH</span><span class="fb-heart">♥</span><span class="fb-title">终点</span><span class="fb-sub">LOVE WINS</span></div>
     <div id="planes"></div>
   </div>
-  <div class="pcard pink" id="card0">
-    <div class="avatar girl"><span class="av-face">♀</span><span class="av-badge">🎀</span><span class="av-sex">♀</span></div>
+  <div class="pcard blue" id="card1">
+    <div class="avatar boy" id="avatar1"><span class="av-face" id="face1">♂</span><span class="av-badge">♛</span></div>
     <div class="pinfo">
-      <div class="nm">粉粉小鹿 <span class="heart">♥</span><span class="gender">女生 · 粉色阵营</span></div>
-      <div class="pbar"><i id="bar0"></i><span class="pbar-plane">✈</span></div>
-      <div class="st" id="st0"></div>
+      <div class="nm"><span id="name1">男生</span> <span class="heart">♥</span><span class="gender" id="camp1">黑色阵营</span></div>
+      <div class="pbar"><i id="bar1"></i><span class="pbar-plane">✈</span></div>
+      <div class="st" id="st1"></div>
     </div>
-    <div class="pstate" id="state0">轮到你啦 ♡</div>
+    <div class="pright"><div class="pstate" id="state1">思考中…</div><div class="skippill" id="skip1">跳过剩 <b>3</b>/3 次</div></div>
   </div>
 
 </div>
@@ -415,10 +451,10 @@
     <h2 id="taskName"></h2>
     <div class="who-banner" id="taskWho"></div>
     <div class="taskdesc" id="taskDesc"></div>
-    <p style="text-align:center;color:var(--muted);font-size:13px">做完点「完成」继续游戏；完不成就要接受惩罚，惩罚由系统从全部惩罚池里随机抽，谁也挑不了。</p>
+    <p class="consent-note" id="taskNote">每人一局最多跳过 3 次，跳过后抽一个惩罚代替。</p>
     <div class="rowbtns">
       <button class="ok" id="taskDone">✅ 完成</button>
-      <button class="fail" id="taskFail">😣 完不成，接受惩罚</button>
+      <button class="skip" id="taskSkip">⏭ 跳过（抽惩罚代替）</button>
     </div>
   </div>
 </div>
@@ -426,11 +462,12 @@
 <!-- 随机惩罚 -->
 <div class="overlay" id="ovPunish">
   <div class="sheet">
-    <h2>🎲 随机惩罚</h2>
+    <h2 id="punishTitle">🎲 跳过惩罚</h2>
     <p id="punishWho" style="text-align:center"></p>
-    <p style="text-align:center;color:var(--muted);font-size:13px">惩罚由系统从全部惩罚池里随机抽取（语言 / 服务 / 感官 / 角色 / 道具等都有），一局之内抽过的不重复，谁也挑不了。身体不舒服或实在不愿意的动作可以喊停，换抽一次。</p>
     <div class="demandshow" id="punishShow" style="display:block"></div>
-    <div class="rowbtns"><button class="alt" id="punishClose">接受惩罚，继续游戏</button></div>
+    <div class="rowbtns">
+      <button class="ok" id="punishClose">✅ 完成惩罚，继续游戏</button>
+    </div>
   </div>
 </div>
 
@@ -439,9 +476,9 @@
   <div class="sheet">
     <h2>🃏 隐藏任务</h2>
     <p style="text-align:center" id="missionGateText"></p>
-    <p style="text-align:center;color:var(--muted);font-size:13px">把手机递给当前玩家，对方先别看哦。</p>
+    <p style="text-align:center;color:var(--muted);font-size:13px">把手机递给当前玩家，对方先别看。按住下方按钮才显示，松手立刻遮挡。</p>
     <div class="rowbtns">
-      <button class="ok" id="missionReveal">我是当前玩家，查看</button>
+      <button class="holdbtn" id="missionReveal">👆 按住查看（松手遮挡）</button>
       <button class="ghost" id="missionGateClose">取消</button>
     </div>
   </div>
@@ -449,7 +486,7 @@
 <div class="overlay" id="ovMissions">
   <div class="sheet">
     <h2 id="missionTitle"></h2>
-    <p style="font-size:13px;color:var(--muted)">找个自然的时机偷偷完成，别提前告诉对方这是任务。写「你」= 你（任务主人）执行，「对方」= 另一半。点「完成」亮出任务并选一个奖励。</p>
+    <p style="font-size:13px;color:var(--muted)">这是给你的私密灵感卡，不是必须完成的任务：愿意时找个自然时机做，不愿意就跳过或换一张，无惩罚。写「你」= 你执行，「对方」= 另一半。15 秒后自动遮挡。</p>
     <div id="missionList"></div>
     <div class="rowbtns"><button class="alt" id="missionHide">🙈 藏起来</button></div>
   </div>
@@ -463,7 +500,7 @@
     <div class="rowbtns">
       <button class="ok" data-reward="extra">🎲 再掷一次</button>
       <button class="ok" data-reward="revive">✈️ 复活一架在基地的飞机到起点</button>
-      <button class="ok" data-reward="punish">😏 让对方抽一个随机惩罚</button>
+      <button class="ok" data-reward="punish">😏 让对方抽一张惩罚卡</button>
       <button class="ok" data-reward="double">🎲🎲 下一回合掷两个骰子取大的</button>
     </div>
   </div>
@@ -484,40 +521,116 @@
   <div class="sheet">
     <div class="big-emoji">🏆💕</div>
     <h2 id="winTitle"></h2>
-    <p style="text-align:center">赢家可以提一个要求，输的人要照做：</p>
+    <p style="text-align:center">赢家可以提一个小愿望，只有对方确认同意后才生效；不同意就换一个，或直接跳过。</p>
     <textarea id="demandInput" placeholder="比如：今晚的安排由我说了算……"></textarea>
-    <div class="rowbtns"><button class="ok" id="demandShowBtn">说出我的要求</button></div>
+    <div class="rowbtns"><button class="ok" id="demandShowBtn">提出我的愿望，请对方确认</button>
+    <button class="ghost" id="demandSkip">跳过愿望环节</button></div>
     <div class="demandshow" id="demandShow"></div>
+    <div class="rowbtns" id="demandConfirm" style="display:none">
+      <button class="ok" id="demandAgree">💕 我同意这个愿望</button>
+      <button class="skip" id="demandDecline">想改一改 / 换一个</button>
+    </div>
     <div id="unfinishedBox"></div>
     <div class="rowbtns"><button class="alt" id="winRestart">🔄 再来一局</button></div>
   </div>
 </div>
 
-<!-- 规则 -->
+<!-- 规则（短版） -->
 <div class="overlay" id="ovRules">
   <div class="sheet">
     <h2>📖 玩法说明</h2>
-    <p style="text-align:center">♥ 中央徽章 = 终点 · 箭头格 = 终点跑道 · 发光描边格 = 安全区，不会被撞。格子上只有图案、不写任务也不标谁做，落上去弹出任务卡才知道做什么、谁来做。轮到谁就把手机递给谁，点发光的飞机走棋。</p>
-    <h3>一、基本玩法</h3>
+    <p style="text-align:center"><span class="agebadge">18+</span> 成人情侣游戏 · 两人共用一台手机轮流玩</p>
+    <h3>三步上手</h3>
     <ul>
-      <li>两个人玩，每人 4 架飞机：粉色是女生，黑色是男生，轮流掷骰子传手机玩。</li>
-      <li>棋盘一圈 52 格。掷到 <b>6</b> 才能让一架飞机起飞到起点格；掷到 6 可以再掷一次；连续三个 6，第三次作废并换人。<b>保底机制：</b>连续没掷到 6 时，下一次掷到 6 的概率会往上提——连错 1 次约 25%、2 次约 35%、3 次约 45%、4 次约 60%、连错 5 次下一次必出 6，不会半天出不了门。</li>
-      <li><b>终点在棋盘正中央的圆形徽章（写着「FINISH ♥ 终点」）。</b>点数走几格，顺时针绕一圈后进入自己颜色的终点跑道（带箭头的 5 格：女生走粉色箭头、男生走黑色箭头，顺着箭头方向走），最后一步进粉色终点必须刚好掷到，多了不能走、留在原地等下一轮。进入跑道时系统会提示还差几格。</li>
-      <li>落在对方飞机上，把对方撞回基地（被撞的人还要接受一个惩罚，由系统随机抽）。发光描边的安全格和自己颜色的格子不会被撞。</li>
-      <li>先把 4 架飞机全部送到终点的人赢，赢家可以向输家提一个要求。</li>
+      <li>轮流掷骰子，掷到 <b>6</b> 起飞（快节奏模式连错有保底，经典模式纯随机；掷到 6 再掷一次，连续三个 6 第三个作废）。</li>
+      <li>落到图案格弹出任务卡；落到对方飞机上把对方撞回基地（无额外惩罚）。<b>只有四个发光描边的起点格是安全格</b>，站在上面不会被撞；同色普通格不安全。</li>
+      <li>绕圈后进自己一侧的箭头跑道，刚好掷到点数进中央终点；4 架全到终点获胜，愿望需对方确认才生效。</li>
     </ul>
-    <h3>二、情趣格子（48 个）</h3>
-    <p>棋盘格子只保留图案，不写任务也不标执行者，保留神秘感：落在格子上会弹出任务卡，要完成对应任务；完不成就接受惩罚（见第四部分）。<b>任务卡上会大字写明执行者</b>——不管谁的飞机落在格子上，都按任务卡定的人执行（女生做 / 男生做 / 双方一起）。写了「后退」的格子，做完任务后落地的这架飞机要按写的格数后退（退到起点格为止）。</p>
-    <ul id="rulesTiles"></ul>
-    <h3>三、隐藏任务</h3>
-    <p>开局每人随机抽 3 张隐藏任务，只有自己能看（点底部右侧「隐藏任务」按钮）。隐藏任务是<b>更刺激的亲密任务</b>（口交、道具、角色支配、感官玩法都有），和棋盘格子不重复——格子上已经换成了别的玩法。完成时找个自然的时机偷偷做，<b>不要提前告诉对方这是任务</b>，每张都标了类型，写「你」就是任务主人执行、写「对方」就是另一半。偷偷完成，点「完成」亮出来并选一个奖励：再掷一次 / 复活一架在基地的飞机 / 让对方抽一个随机惩罚 / 下一回合掷两个骰子取大的。游戏结束时没完成的任务，每张要接受一次惩罚（系统随机抽）。</p>
-    <ul id="rulesMissions"></ul>
-    <h3>四、惩罚（系统随机抽）</h3>
-    <p>任务完不成、被撞回基地、或游戏结束时有没完成的隐藏任务，都要接受惩罚。惩罚由系统从下面全部惩罚池（共 36 个，分语言 / 服务 / 动作 / 感官 / 角色 / 道具 / 亲密等类型）里随机抽一个，<b>一局之内抽过的不重复</b>，抽完一轮才重新洗牌。每条都写明了是受罚者做还是对方做，抽中时还会按女生 / 男生把名字写清楚。</p>
-    <div id="rulesPunish"></div>
-    <div class="rowbtns"><button class="alt" id="rulesClose">知道啦，开始玩</button></div>
+    <h3>同意原则</h3>
+    <ul>
+      <li>任务卡只有<b>完成</b>和<b>跳过</b>两个选项。每人一局<b>最多跳过 3 次</b>（剩余次数显示在玩家卡上），选择跳过要<b>抽一个惩罚代替</b>；次数用完就必须完成任务。执行者按<b>男生 / 女生</b>标注，开局填的名称只是阵营名称。</li>
+      <li>开局选的禁区内容不会出现；不想玩了点右下「重新开始」即可结束本局。喊停立刻停。</li>
+      <li>开局先选内容强度与禁区，不在范围内的内容不会出现。</li>
+    </ul>
+    <h3>隐私</h3>
+    <p>只有隐藏任务会被遮挡：点「隐藏任务」后按住才显示，超时或切到后台自动遮挡。换人时不弹窗，直接递手机继续玩。无账号、无联网，游戏数据只在本机页面内，不上传。</p>
+    <div class="rowbtns">
+      <button class="alt" id="rulesSetup">⚙️ 重新开局设置</button>
+      <button class="alt" id="rulesStore">🏬 商店与英文包装 / Store Listing</button>
+      <button class="ok" id="rulesClose">知道啦，继续玩</button>
+    </div>
   </div>
 </div>
+
+<!-- 开局设置 + 新手流程 -->
+<div class="overlay" id="ovSetup">
+  <div class="sheet">
+    <div class="big-emoji">💕✈️</div>
+    <h2 id="setupTitle">私密飞行棋 · 开局设置</h2>
+    <p style="text-align:center"><span class="agebadge">18+ ADULTS ONLY</span></p>
+    <p style="text-align:center;font-size:14px;line-height:1.65">这是成人情侣双人游戏，含亲密任务内容。两人共用一台手机：掷 6 起飞、落格抽任务、先把 4 架飞机送到中央终点获胜。<b>任务卡只有完成和跳过：每人一局最多跳过 3 次，跳过抽一个惩罚代替。</b></p>
+    <div class="setup-sec"><h3>① 内容预览（按强度）</h3>
+      <p class="preview-item"><b>温柔：</b>贴身慢舞、情话、按摩、亲吻脸颊手背等。</p>
+      <p class="preview-item"><b>心动：</b>含脱衣、舌吻、亲吻身体、跪姿互动等更亲密内容。</p>
+      <p class="preview-item"><b>大胆：</b>含口交、道具、角色支配、拍照等露骨成人内容。</p>
+      <p class="preview-item">选哪档，只会出现哪档及以下的内容；禁区选中的类别永不出现。</p>
+    </div>
+    <div class="setup-sec"><h3>② 内容强度</h3><div class="optrow" id="optIntensity">
+      <button class="opt" data-v="1">🌸 温柔</button><button class="opt on" data-v="2">💗 心动</button><button class="opt" data-v="3">🔥 大胆</button></div>
+      <h3>禁区（点选 = 永不出现）</h3><div class="optrow" id="optBan">
+      <button class="opt ban" data-v="道具">🧸 道具</button><button class="opt ban" data-v="拍照">📸 拍照/视频</button>
+      <button class="opt ban" data-v="角色">👑 角色支配</button><button class="opt ban" data-v="脱衣">👗 脱衣</button>
+      <button class="opt ban" data-v="私密">👄 私密部位</button></div>
+    </div>
+    <div class="setup-sec"><h3>③ 规则模式</h3><div class="optrow" id="optRules">
+      <button class="opt on" data-v="fast">⚡ 快节奏（保底掷 6）</button><button class="opt" data-v="classic">🎲 经典（纯随机）</button></div>
+      <p class="preview-item">🙈 隐私：只有隐藏任务会被遮挡（按住才显示、超时自动遮挡），换人时不弹窗打断。</p>
+      <p class="preview-item">安全格说明：只有四个发光描边的起点格不会被撞，同色普通格不安全。</p>
+    </div>
+    <div class="setup-sec"><h3>④ 阵营名称与配色（名称只是阵营名，执行者按男生 / 女生标注）</h3>
+      <label style="font-size:13px;color:var(--muted)">♀ 女生阵营名称（左上基地）</label>
+      <input class="nameinput" id="inName0" maxlength="8" value="粉色" placeholder="阵营名称，如：文" />
+      <div class="swatches" id="sw0"></div>
+      <label style="font-size:13px;color:var(--muted)">♂ 男生阵营名称（右下基地）</label>
+      <input class="nameinput" id="inName1" maxlength="8" value="黑色" placeholder="阵营名称，如：玉子" />
+      <div class="swatches" id="sw1"></div>
+    </div>
+    <div class="setup-sec"><h3>⑤ 两人确认</h3>
+      <button class="confirmbtn" id="confirm0">○ 女生：我已成年，了解内容尺度，同意开始；知道每人最多跳过 3 次、跳过抽惩罚</button>
+      <button class="confirmbtn" id="confirm1">○ 男生：我已成年，了解内容尺度，同意开始；知道每人最多跳过 3 次、跳过抽惩罚</button>
+    </div>
+    <div class="rowbtns"><button class="ok" id="btnStart" disabled style="opacity:.45">两人确认后开始游戏</button></div>
+  </div>
+</div>
+
+<!-- 自动遮挡 -->
+<div class="overlay" id="ovMask"><div class="sheet">
+  <div class="big-emoji">🔒</div><h2>已自动遮挡</h2>
+  <p style="text-align:center">为防递手机时被看到，内容已隐藏。</p>
+  <div class="rowbtns"><button class="holdbtn" id="maskGo">按住显示，松手遮挡</button>
+  <button class="ghost" id="maskClose">关闭这张卡</button></div>
+</div></div>
+
+<!-- 商店包装 -->
+<div class="overlay" id="ovStore"><div class="sheet">
+  <h2>🏬 商店包装 / Store Listing</h2>
+  <p style="text-align:center"><span class="agebadge">18+ · Adults Only</span></p>
+  <div class="store-copy" id="storeCopy">【中文上架文案】
+私密飞行棋（18+ 成人情侣双人游戏）
+定位：成年伴侣的亲密互动飞行棋，两人共用一台手机轮流玩。含亲密任务、隐藏灵感卡与挑战卡，未成年人请勿购买/游玩。
+卖点：开局自选内容强度（温柔/心动/大胆）与禁区；任务卡只有完成/跳过，每人一局最多跳过3次、跳过抽惩罚代替；赢家愿望需双方确认；只有隐藏任务按住显示+自动遮挡，换人不弹窗；经典/快节奏两种规则；阵营名称与配色自定义，执行者按男生/女生标注。
+隐私：无账号、无联网、不收集不上传任何数据，进度只存在本机页面内，关页面即清除。
+适用年龄：18 岁以上。平台素材建议：封面只用棋盘+飞机+爱心（无人物、无露骨图），截图用开局设置/棋盘/同意按钮三张，标题与简介首行标注 18+，按目标平台现行成人内容政策逐项核对后再提交。
+
+[ENGLISH LISTING]
+Private Couple Ludo (18+ Adults-Only Couples Game)
+A pass-and-play ludo game for adult partners on one phone, with intimate task cards, secret inspiration cards and challenge cards. Not for minors.
+Highlights: choose content intensity (Gentle / Spicy / Bold) and off-limits categories before you start; task cards offer only Complete or Skip — max 3 skips per player per game, and skipping draws a punishment card instead; the winner's wish only counts if the partner confirms; only secret cards use hold-to-reveal and auto-masking, with no pop-ups between turns; Classic or Fast rules; custom camp names and colors, with the executor always labeled as the man or the woman.
+Privacy: no account, no network, no data collected or uploaded; game state lives only in this page on your device.
+Age rating: 18+. Store assets: cover = board + planes + heart only (no people, no explicit imagery); screenshots = setup, board, consent buttons; put 18+ in the first line of title/description; verify against each platform's current adult-content policy before submitting.</div>
+  <div class="rowbtns"><button class="ok" id="storeCopyBtn">📋 复制文案 / Copy</button>
+  <button class="alt" id="storeClose">关闭</button></div>
+</div></div>
 
 <script>
 (function(){
@@ -537,7 +650,7 @@ var SPECIALS=[
  {e:"🔥",n:"靠墙对视格",w:"boy",d:"男生把女生轻轻靠在墙上，鼻尖贴着鼻尖对视 20 秒，期间不许亲，忍不住就输"},
  {e:"💋",n:"亲吻格",w:"girl",d:"男生指定一个地方（脖子、耳后、锁骨、腰都算），女生亲那里"},
  {e:"👗",n:"脱衣格",w:"girl",d:"女生脱一件衣服，袜子、发圈都算"},
- {e:"🔄",n:"交换格",w:"both",d:"双方一起：落地的人选对方的一架飞机，和自己刚落地的飞机交换位置"},
+ {e:"🔄",n:"交换格",w:"both",swap:true,d:"双方一起：落地的人选对方的一架飞机，和自己刚落地的飞机交换位置"},
  {e:"🎯",n:"指定格",w:"boy",d:"女生指定一个动作，男生要在 10 秒内完成"},
  {e:"👕",n:"互脱格",w:"both",d:"双方一起：两个人同时脱对方一件衣服，谁先脱下来谁赢"},
  {e:"💋",n:"限时亲吻格",w:"both",d:"双方一起：两个人亲吻 30 秒，期间不能分开，分开了就重来"},
@@ -639,10 +752,22 @@ var PUNISH=[
  {t:"重惩罚",c:"角色类",x:"you",d:"接下来 10 分钟{me}听{you}的安排，{you}可以下三个指令"},
  {t:"重惩罚",c:"亲密类",x:"me",d:"{me}主动把{you}弄硬 / 弄湿，{you}没反应就不许停"}
 ];
-var PNAMES=["粉粉小鹿 · 女生","黑夜小熊 · 男生"];
+var SET={names:["粉色","黑色"],colors:["#ff5c97","#3a3a44"],intensity:2,ban:{},rules:"fast",started:false,lang:"zh"};
+var PNAMES=SET.names, SHORT_NAME=SET.names;
 var PCLASS=["p","b"];
-var WHO_LABEL={girl:"👧 执行者：女生（粉色）",boy:"👦 执行者：男生（黑色）",both:"👫 执行者：双方一起"};
-var SHORT_NAME=["女生","男生"];
+function genderOf(p){ return p===0?"女生":"男生"; }
+function campOf(p){ var n=(SET.names[p]||"").trim(); return /阵营$/.test(n)?n:n+"阵营"; }
+function playerLabel(p){ return genderOf(p)+"（"+campOf(p)+"）"; }
+function esc(t){ return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function whoLabel(w){ return w==="both" ? "👫 执行者：男生和女生一起完成" : "✈ 执行者："+(w==="girl"?"女生":"男生")+"来完成"; }
+function tagCats(t){var c=[]; if(/按摩棒|道具|冰块|冰水/.test(t))c.push("道具"); if(/拍|视频|镜头|自拍|AV/.test(t))c.push("拍照");
+ if(/主人|命令|跪|小猫|服务生|绑|支配|听.+安排|指令/.test(t))c.push("角色"); if(/脱|内衣|露腰|撩起/.test(t))c.push("脱衣");
+ if(/口交|隐私部位|乳头|69|高潮|弄硬|弄湿|敏感部位/.test(t))c.push("私密"); return c;}
+function levelOf(t){ if(/口交|69|高潮|按摩棒|后入|进入状态|私密照片|AV|弄硬|弄湿|吸吮|隐私部位|绑住|dirty/.test(t))return 3;
+ if(/脱|舔|咬|跪|胸|屁股|舌吻|内衣|敏感|耳垂|喉结|腰窝|大腿/.test(t))return 2; return 1;}
+function allowedText(t){ if(levelOf(t)>SET.intensity)return false; var c=tagCats(t);
+ for(var i=0;i<c.length;i++) if(SET.ban[c[i]])return false; return true;}
+function filteredPool(arr,get){ var f=arr.filter(function(x){return allowedText(get(x));}); return f.length?f:arr.slice(0,6); }
 /* 52格环路坐标 (row,col) */
 var LOOP=[[6,1],[6,2],[6,3],[6,4],[6,5],[5,6],[4,6],[3,6],[2,6],[1,6],[0,6],[0,7],[0,8],[1,8],[2,8],[3,8],[4,8],[5,8],[6,9],[6,10],[6,11],[6,12],[6,13],[6,14],[7,14],[8,14],[8,13],[8,12],[8,11],[8,10],[8,9],[9,8],[10,8],[11,8],[12,8],[13,8],[14,8],[14,7],[14,6],[13,6],[12,6],[11,6],[10,6],[9,6],[8,5],[8,4],[8,3],[8,2],[8,1],[8,0],[7,0],[6,0]];
 var START=[0,26];
@@ -650,7 +775,11 @@ var HOME={0:[[7,1],[7,2],[7,3],[7,4],[7,5]],1:[[7,13],[7,12],[7,11],[7,10],[7,9]
 var SAFE={0:1,13:1,26:1,39:1};
 /* 特殊格分布：环路下标 -> SPECIALS下标 */
 var TILEIDX=[]; for(var _li=0;_li<52;_li++){ if(_li!==0&&_li!==13&&_li!==26&&_li!==39) TILEIDX.push(_li); }
-var TILEMAP={}; TILEIDX.forEach(function(li,i){ TILEMAP[li]=SPECIALS[i]; });
+var TILEMAP={};
+function rebuildTiles(){ var pool=shuffle(filteredPool(SPECIALS,function(x){return x.n+x.d;})); TILEMAP={};
+ TILEIDX.forEach(function(li,i){ TILEMAP[li]=pool[i%pool.length]; });
+ TILEIDX.forEach(function(li){ var rc=LOOP[li], el=cellEls[key(rc[0],rc[1])];
+   if(el) el.innerHTML='<span class="em" aria-hidden="true">'+TILEMAP[li].e+"</span>"; }); }
 var FINISH=57;
 
 /* ---------- 状态 ---------- */
@@ -658,8 +787,9 @@ var S;
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function newGame(){
   S={cur:0, planes:[[-1,-1,-1,-1],[-1,-1,-1,-1]], dice:0, phase:"roll", sixStreak:0, noSix:[0,0], punishBag:[], lastPunish:-1,
-     movable:[], turn:1, doubleDice:[false,false], missions:[[],[]], pendingAfter:null, lastMoved:null, swapPlane:null, over:false};
-  [0,1].forEach(function(p){ S.missions[p]=shuffle(MISSIONS.map(function(_,i){return i;})).slice(0,3).map(function(i){return {idx:i,done:false};}); });
+     movable:[], turn:1, skipsLeft:[3,3], doubleDice:[false,false], missions:[[],[]], pendingAfter:null, lastMoved:null, swapPlane:null, over:false};
+  var mp=filteredPool(MISSIONS,function(x){return x.n+x.d+x.c;});
+  [0,1].forEach(function(p){ S.missions[p]=shuffle(mp.map(function(m){return MISSIONS.indexOf(m);})).slice(0,3).map(function(i){return {idx:i,done:false};}); });
 }
 newGame();
 
@@ -767,23 +897,34 @@ function refresh(){
     var prog=S.planes[p].reduce(function(a,x){return a+Math.max(0,x);},0);
     document.getElementById("bar"+p).style.width=Math.round(prog/(FINISH*4)*100)+"%";
     document.getElementById("state"+p).textContent = S.over ? (done===4?"🏆 赢啦":"本局结束") : (S.cur===p?"轮到你啦 ♡":"思考中… ✈");
-    document.getElementById("st"+p).textContent="第"+S.turn+"回合 · 终点"+done+"/4 · 场上"+out+"架"+(S.noSix[p]?" · 连"+S.noSix[p]+"次没6，保底↑":"");
+    document.getElementById("st"+p).textContent="第"+S.turn+"回合 · 终点"+done+"/4 · 场上"+out+"架"+(S.noSix[p]?" · 保底↑":"");
   });
   rollBtn.disabled = S.phase!=="roll"||S.over;
   document.getElementById("rollLabel").textContent="掷骰子";
-  document.getElementById("rollSub").textContent = S.over ? "GAME OVER" : ((S.cur===0?"轮到女生 · ":"轮到男生 · ")+"ROLL");
+  document.getElementById("rollSub").textContent = S.over ? "GAME OVER" : ("轮到 "+playerLabel(S.cur));
+  [0,1].forEach(function(p){ document.getElementById("name"+p).textContent=genderOf(p);
+    document.getElementById("face"+p).textContent=p===0?"♀":"♂";
+    document.getElementById("camp"+p).textContent=campOf(p);
+    document.getElementById("yardLabel"+p).innerHTML="<b>"+(p===0?"♀ 女生基地":"♂ 男生基地")+"</b><small>"+esc(campOf(p))+"</small>";
+    document.getElementById("yard"+p).classList.toggle("active",S.cur===p&&!S.over);
+    var sk=document.getElementById("skip"+p);
+    sk.innerHTML="跳过剩 <b>"+S.skipsLeft[p]+"</b>/3 次";
+    sk.classList.toggle("empty",S.skipsLeft[p]<=0);
+    document.getElementById("avatar"+p).style.background="radial-gradient(circle at 35% 28%,"+SET.colors[p]+","+SET.colors[p]+" 60%,#140a10)";
+    planeEls[p].forEach(function(el){ el.querySelector("path").style.fill=SET.colors[p]; }); });
   placePlanes();
 }
 
 /* ---------- 流程 ---------- */
 function pityText(p){
+  if(SET.rules==="classic")return "（经典规则：纯随机，掷到 6 起飞）";
   var st=S.noSix[p]; if(!st)return "";
   var pct=[0,25,35,45,60,100][Math.min(st,5)];
   return "（保底中：已连续 "+st+" 次没掷到 6，这次掷到 6 的概率约 "+pct+"%"+(pct===100?"，必出 6":"")+"）";
 }
 function endTurn(note){
   S.cur=1-S.cur; S.turn++; S.sixStreak=0; S.phase="roll"; S.movable=[];
-  setMsg((note?note+"<br>":"")+"轮到 <b>"+PNAMES[S.cur]+"</b>，把手机递过去，点「掷骰子」。<br>"+pityText(S.cur));
+  setMsg((note?note+"<br>":"")+"轮到 <b>"+playerLabel(S.cur)+"</b>，点「掷骰子」。<br>"+pityText(S.cur));
   refresh();
 }
 function afterMoveCheck(extra,note){
@@ -792,6 +933,7 @@ function afterMoveCheck(extra,note){
   else endTurn(note);
 }
 function rollDie(p){
+  if(SET.rules==="classic") return Math.floor(Math.random()*6)+1;
   var st=S.noSix[p];
   var p6 = st===0 ? 1/6 : [0,25,35,45,60,100][Math.min(st,5)]/100;
   if(Math.random()<p6) return 6;
@@ -827,13 +969,13 @@ function doRoll(val,useDouble,v1,v2){
   });
   S.movable=mov;
   if(!mov.length){
-    setMsg(PNAMES[p]+" 掷到 <b>"+val+"</b>，没有能走的飞机，换人。");
+    setMsg(playerLabel(p)+" 掷到 <b>"+val+"</b>，没有能走的飞机，换人。");
     S.phase="wait"; refresh();
     setTimeout(function(){ if(val===6){S.phase="roll";setMsg("掷到 6，再掷一次！");refresh();} else endTurn(); },1000);
     return;
   }
   S.phase="move";
-  setMsg(PNAMES[p]+" 掷到 <b>"+val+"</b>，点一架发光的飞机"+(val===6?"（可起飞 ✈️）":"")+"。");
+  setMsg(playerLabel(p)+" 掷到 <b>"+val+"</b>，点一架发光的飞机"+(val===6?"（可起飞 ✈️）":"")+"。");
   refresh();
 }
 function onPlaneTap(p,i){
@@ -863,9 +1005,9 @@ function landCheck(p,i,wasSix){
     }
   }
   if(captured){
-    setMsg("💥 撞到了！对方的飞机被撞回基地，被撞的人接受一个随机惩罚。");
+    setMsg("💥 撞到了！对方的飞机被撞回基地（无额外惩罚）。只有四个发光起点格是安全格。");
     refresh();
-    openPunish(1-p,"被撞回基地的人",function(){ afterLandTile(p,i,wasSix); });
+    setTimeout(function(){ afterLandTile(p,i,wasSix); },650);
     return;
   }
   afterLandTile(p,i,wasSix);
@@ -879,26 +1021,31 @@ function afterLandTile(p,i,wasSix){
   var note="";
   if(prog===FINISH){
     var left=S.planes[p].filter(function(x){return x!==FINISH;}).length;
-    note="🎉 "+SHORT_NAME[p]+"的一架飞机进终点啦！还差 "+left+" 架。";
+    note="🎉 "+genderOf(p)+"的一架飞机进终点啦！还差 "+left+" 架。";
   } else if(prog>=52){
-    note="🏁 "+SHORT_NAME[p]+"的飞机进入终点跑道！还差 "+(FINISH-prog)+" 格到终点，进终点必须刚好掷到 "+(FINISH-prog)+"。";
+    note="🏁 "+genderOf(p)+"的飞机进入终点跑道！还差 "+(FINISH-prog)+" 格到终点，进终点必须刚好掷到 "+(FINISH-prog)+"。";
   }
   afterMoveCheck(wasSix,note);
 }
 /* ---------- 任务卡 ---------- */
 var curTask=null;
 function openTask(sp,p,i,wasSix){
-  curTask={sp:sp,p:p,i:i,wasSix:wasSix};
+  var execP = sp.w==="both" ? p : (sp.w==="girl"?0:1);
+  curTask={sp:sp,p:p,i:i,wasSix:wasSix,execP:execP};
   document.getElementById("taskEmoji").textContent=sp.e;
   document.getElementById("taskName").textContent=sp.n;
   document.getElementById("taskDesc").textContent=sp.d;
   var tw=document.getElementById("taskWho");
   tw.className="who-banner "+sp.w;
-  tw.textContent=WHO_LABEL[sp.w]+"（不管谁落地，都按这个人执行）";
+  tw.textContent=whoLabel(sp.w)+"（不管谁落地，都按这个人执行）";
+  var left=S.skipsLeft[execP], skipBtn=document.getElementById("taskSkip");
+  skipBtn.disabled=left<=0;
+  skipBtn.textContent=left>0 ? "⏭ 跳过（"+genderOf(execP)+"剩 "+left+"/3 次，抽惩罚代替）" : "⏭ 跳过次数已用完（0/3），必须完成";
+  document.getElementById("taskNote").textContent="每人一局最多跳过 3 次，选择跳过后抽一个惩罚代替。";
   show("ovTask");
 }
 document.getElementById("taskDone").addEventListener("click",function(){
-  hide("ovTask"); var t=curTask; curTask=null;
+  hide("ovTask"); disarmMask(); var t=curTask; curTask=null;
   if(t.sp.swap){ openSwap(t); return; }
   if(t.sp.back){ applyBack(t); return; }
   afterMoveCheck(t.wasSix);
@@ -910,9 +1057,12 @@ function applyBack(t){
   refresh();
   setTimeout(function(){ afterMoveCheck(t.wasSix); },400);
 }
-document.getElementById("taskFail").addEventListener("click",function(){
-  hide("ovTask"); var t=curTask; curTask=null;
-  openPunish(t.p,PNAMES[t.p],function(){ afterMoveCheck(t.wasSix); });
+document.getElementById("taskSkip").addEventListener("click",function(){
+  var t=curTask; if(!t||S.skipsLeft[t.execP]<=0)return;
+  S.skipsLeft[t.execP]--; hide("ovTask"); disarmMask(); curTask=null; refresh();
+  openPunish(t.execP,genderOf(t.execP)+"跳过了任务，抽一个惩罚代替：",function(){
+    afterMoveCheck(t.wasSix,"⏭ "+genderOf(t.execP)+"已跳过（剩 "+S.skipsLeft[t.execP]+"/3 次），惩罚完成。");
+  },"🎲 跳过惩罚");
 });
 /* 交换 */
 function openSwap(t){
@@ -943,7 +1093,8 @@ document.getElementById("swapSkip").addEventListener("click",function(){
 var punishCb=null;
 function drawPunish(){
   if(!S.punishBag.length){
-    S.punishBag=shuffle(PUNISH.map(function(_,i){return i;}));
+    var pool=filteredPool(PUNISH,function(x){return x.d+x.c;});
+    S.punishBag=shuffle(pool.map(function(x){return PUNISH.indexOf(x);}));
     if(S.punishBag.length>1&&S.punishBag[S.punishBag.length-1]===S.lastPunish){
       var t=S.punishBag[0]; S.punishBag[0]=S.punishBag[S.punishBag.length-1]; S.punishBag[S.punishBag.length-1]=t;
     }
@@ -951,36 +1102,36 @@ function drawPunish(){
   var idx=S.punishBag.pop(); S.lastPunish=idx;
   return PUNISH[idx];
 }
-function openPunish(targetPlayer,whoText,cb){
+function openPunish(targetPlayer,whoText,cb,title){
   punishCb=cb;
   var pick=drawPunish();
-  var meName=SHORT_NAME[targetPlayer], youName=SHORT_NAME[1-targetPlayer];
-  var execName = pick.x==="you" ? youName+"（对方执行，受罚者承受）"
-               : pick.x==="both" ? "双方一起（受罚者："+meName+"）"
-               : meName+"（受罚者本人执行）";
+  var meName=genderOf(targetPlayer), youName=genderOf(1-targetPlayer);
+  var execName = pick.x==="you" ? youName+"来完成（受罚者是"+meName+"）"
+               : pick.x==="both" ? "男生和女生一起完成（受罚者是"+meName+"）"
+               : meName+"来完成";
   var execClass = pick.x==="both" ? "both" : ((pick.x==="you"?(1-targetPlayer):targetPlayer)===0?"girl":"boy");
   var text=pick.d.split("{me}").join(meName).split("{you}").join(youName);
-  document.getElementById("punishWho").innerHTML="接受惩罚的是 <b>"+whoText+"</b>：";
+  document.getElementById("punishTitle").textContent=title||"🎲 惩罚卡";
+  document.getElementById("punishWho").innerHTML="<b>"+whoText+"</b>";
+  S.curPunish=pick; S.curPunishTarget=targetPlayer;
   var s=document.getElementById("punishShow");
   s.innerHTML="🎲 抽中了【<b>"+pick.t+" · "+pick.c+"</b>】"
     +"<span class='who-banner "+execClass+"'>执行者："+execName+"</span>"
-    +"<b style='font-size:19px'>"+text+"</b><br>做完再继续哦 💕";
+    +"<b style='font-size:19px'>"+text+"</b><br>做完惩罚点完成，继续游戏 💕";
   show("ovPunish");
 }
-document.getElementById("punishClose").addEventListener("click",function(){
-  hide("ovPunish"); var cb=punishCb; punishCb=null; if(cb)cb();
-});
+function closePunish(){ hide("ovPunish"); disarmMask(); var cb=punishCb; punishCb=null; if(cb)cb(); }
+document.getElementById("punishClose").addEventListener("click",closePunish);
 /* ---------- 隐藏任务 ---------- */
 function show(id){document.getElementById(id).classList.add("show");}
 function hide(id){document.getElementById(id).classList.remove("show");}
 document.getElementById("btnMissions").addEventListener("click",function(){
-  document.getElementById("missionGateText").innerHTML="现在轮到 <b>"+PNAMES[S.cur]+"</b>，这是 TA 的隐藏任务。";
+  document.getElementById("missionGateText").innerHTML="现在轮到 <b>"+playerLabel(S.cur)+"</b>，这是"+genderOf(S.cur)+"的隐藏任务。";
   show("ovMissionGate");
 });
 document.getElementById("missionGateClose").addEventListener("click",function(){hide("ovMissionGate");});
-document.getElementById("missionReveal").addEventListener("click",function(){
-  hide("ovMissionGate");
-  document.getElementById("missionTitle").textContent="🃏 "+PNAMES[S.cur]+" 的隐藏任务";
+function renderMissions(){
+  document.getElementById("missionTitle").textContent="🃏 "+playerLabel(S.cur)+" 的隐藏任务";
   var list=document.getElementById("missionList"); list.innerHTML="";
   S.missions[S.cur].forEach(function(m,mi){
     var md=MISSIONS[m.idx];
@@ -989,36 +1140,50 @@ document.getElementById("missionReveal").addEventListener("click",function(){
     if(!m.done){
       var b=document.createElement("button"); b.textContent="完成";
       b.addEventListener("click",function(){
-        m.done=true; hide("ovMissions");
-        document.getElementById("rewardText").innerHTML=PNAMES[S.cur]+" 完成了隐藏任务「"+md.e+" "+md.n+"」！";
+        m.done=true; hide("ovMissions"); disarmMask();
+        document.getElementById("rewardText").innerHTML=playerLabel(S.cur)+" 完成了隐藏任务「"+md.e+" "+md.n+"」！";
         S.rewardFor=S.cur; show("ovReward");
       });
-      row.appendChild(b);
+      var sk=document.createElement("button"); sk.textContent="跳过"; sk.style.background="#571f38";
+      sk.addEventListener("click",function(){ m.done=true; m.skipped=true; renderMissions(); });
+      var sw=document.createElement("button"); sw.textContent="换一张"; sw.style.background="#3a3a44";
+      sw.addEventListener("click",function(){
+        var pool=filteredPool(MISSIONS,function(x){return x.n+x.d+x.c;});
+        m.idx=MISSIONS.indexOf(pool[Math.floor(Math.random()*pool.length)]); renderMissions();
+      });
+      var btns=document.createElement("span"); btns.style.display="flex"; btns.style.flexDirection="column"; btns.style.gap="6px";
+      btns.appendChild(b); btns.appendChild(sw); btns.appendChild(sk); row.appendChild(btns);
     } else {
-      var s=document.createElement("span"); s.textContent="✔ 已完成"; row.appendChild(s);
+      var sp=document.createElement("span"); sp.textContent=m.skipped?"⏭ 已跳过":"✔ 已完成"; row.appendChild(sp);
     }
     list.appendChild(row);
   });
-  show("ovMissions");
-});
-document.getElementById("missionHide").addEventListener("click",function(){hide("ovMissions");});
+}
+(function(){
+  var btn=document.getElementById("missionReveal"), holding=false;
+  function down(e){ e.preventDefault(); if(holding)return; holding=true;
+    hide("ovMissionGate"); renderMissions(); show("ovMissions"); armMask("ovMissions",15000); }
+  btn.addEventListener("pointerdown",down);
+  btn.addEventListener("click",function(e){ e.preventDefault(); });
+})();
+document.getElementById("missionHide").addEventListener("click",function(){hide("ovMissions");disarmMask();});
 document.querySelectorAll("[data-reward]").forEach(function(b){
   b.addEventListener("click",function(){
     var kind=b.dataset.reward, p=S.rewardFor; hide("ovReward");
     if(kind==="extra"){
-      if(S.cur===p&&!S.over){ S.phase="roll"; setMsg(PNAMES[p]+" 用奖励再掷一次！"); }
-      else setMsg(PNAMES[p]+" 的奖励：等轮到 TA 时可再掷一次（已记下，本回合先继续）。");
+      if(S.cur===p&&!S.over){ S.phase="roll"; setMsg(playerLabel(p)+" 用奖励再掷一次！"); }
+      else setMsg(playerLabel(p)+" 的奖励：等轮到"+genderOf(p)+"时可再掷一次（已记下，本回合先继续）。");
       if(S.cur===p){ /* 直接给当前玩家额外一掷 */ }
       refresh();
     } else if(kind==="revive"){
       var idx=S.planes[p].indexOf(-1);
-      if(idx>=0){ S.planes[p][idx]=0; setMsg("✈️ "+PNAMES[p]+" 的一架飞机复活到起点格！"); }
-      else setMsg(PNAMES[p]+" 基地里没有飞机可复活，奖励保留为再掷一次。");
+      if(idx>=0){ S.planes[p][idx]=0; setMsg("✈️ "+genderOf(p)+"的一架飞机复活到起点格！"); }
+      else setMsg(genderOf(p)+"基地里没有飞机可复活，奖励保留为再掷一次。");
       refresh();
     } else if(kind==="punish"){
-      openPunish(1-p,PNAMES[1-p]+"（随机惩罚）",function(){ refresh(); });
+      openPunish(1-p,genderOf(1-p)+"抽一张惩罚卡：",function(){ refresh(); },"🎲 惩罚卡");
     } else if(kind==="double"){
-      S.doubleDice[p]=true; setMsg(PNAMES[p]+" 下一回合掷两个骰子取大的那个 🎲🎲"); refresh();
+      S.doubleDice[p]=true; setMsg(playerLabel(p)+" 下一回合掷两个骰子取大的那个 🎲🎲"); refresh();
     }
   });
 });
@@ -1026,58 +1191,51 @@ document.querySelectorAll("[data-reward]").forEach(function(b){
 function winGame(){
   S.over=true; S.phase="over"; refresh();
   var w=S.cur, loser=1-w;
-  document.getElementById("winTitle").textContent="🎉 "+PNAMES[w]+" 赢啦！";
+  document.getElementById("winTitle").textContent="🎉 "+playerLabel(w)+" 赢啦！";
   var un=[];
   [0,1].forEach(function(p){ S.missions[p].forEach(function(m){ if(!m.done)un.push({p:p,m:MISSIONS[m.idx]}); }); });
   var box=document.getElementById("unfinishedBox");
   if(un.length){
-    var html="<h3>📌 没完成的隐藏任务（每张接受一次惩罚，由系统随机抽）</h3><ul>";
-    un.forEach(function(u){ html+="<li>"+PNAMES[u.p]+"：「"+u.m.e+" "+u.m.n+"」— "+u.m.d+"</li>"; });
-    html+="</ul>";
-    box.innerHTML=html+'<div class="rowbtns"><button class="ok" id="unfPunish">为未完成任务抽惩罚</button></div>';
-    setTimeout(function(){
-      var btn=document.getElementById("unfPunish");
-      if(btn)btn.addEventListener("click",function(){
-        hide("ovWin");
-        var queue=un.slice();
-        (function next(){
-          if(!queue.length){ show("ovWin"); return; }
-          var u=queue.shift();
-          openPunish(u.p,PNAMES[u.p]+"（未完成「"+u.m.n+"」）",next);
-        })();
-      });
-    },50);
-  } else box.innerHTML="<p style='text-align:center'>🎉 双方隐藏任务全部完成，太厉害了！</p>";
+    box.innerHTML="<p style='text-align:center;color:var(--muted);font-size:13px'>还有 "+un.length+" 张隐藏任务没做——没关系，无惩罚，想做再做。</p>";
+  } else box.innerHTML="<p style='text-align:center'>🎉 双方隐藏任务全部完成或已跳过。</p>";
   show("ovWin");
 }
 document.getElementById("demandShowBtn").addEventListener("click",function(){
   var v=document.getElementById("demandInput").value.trim()||"今晚的安排，由赢家说了算 💕";
-  var s=document.getElementById("demandShow"); s.style.display="block";
-  s.innerHTML="赢家的要求是：<br><b>"+v.replace(/</g,"&lt;")+"</b><br>输的人要照做哦 😏";
+  var sh=document.getElementById("demandShow"); sh.style.display="block";
+  sh.innerHTML="赢家的愿望是：<br><b>"+v.replace(/</g,"&lt;")+"</b><br>请对方确认：同意才生效 😏";
+  document.getElementById("demandConfirm").style.display="flex";
+});
+document.getElementById("demandAgree").addEventListener("click",function(){
+  document.getElementById("demandShow").innerHTML="💕 双方已确认，这个愿望生效！";
+  document.getElementById("demandConfirm").style.display="none";
+});
+document.getElementById("demandDecline").addEventListener("click",function(){
+  document.getElementById("demandShow").innerHTML="没关系，换一个双方都愿意的愿望，或跳过。";
+  document.getElementById("demandConfirm").style.display="none";
+  document.getElementById("demandInput").value=""; document.getElementById("demandInput").focus();
+});
+document.getElementById("demandSkip").addEventListener("click",function(){
+  document.getElementById("demandShow").style.display="block";
+  document.getElementById("demandShow").innerHTML="已跳过愿望环节，无惩罚。";
+  document.getElementById("demandConfirm").style.display="none";
 });
 document.getElementById("winRestart").addEventListener("click",function(){ hide("ovWin"); restart(); });
 /* ---------- 规则 & 重开 ---------- */
-(function fillRules(){
-  var t=document.getElementById("rulesTiles");
-  SPECIALS.forEach(function(s,i){ var li=document.createElement("li"); li.textContent=(i+1)+". "+s.e+" "+s.n+"【"+WHO_LABEL[s.w].replace("执行者：","")+"】："+s.d; t.appendChild(li); });
-  var m=document.getElementById("rulesMissions");
-  MISSIONS.forEach(function(s,i){ var li=document.createElement("li"); li.textContent=(i+1)+". "+s.e+" "+s.n+"【"+s.c+"】："+s.d; m.appendChild(li); });
-  var box=document.getElementById("rulesPunish");
-  ["轻惩罚","中惩罚","重惩罚"].forEach(function(tier){
-    var items=PUNISH.filter(function(x){return x.t===tier;}).map(function(x){
-      return "【"+x.c+"】"+x.d.split("{me}").join("受罚者").split("{you}").join("对方");
-    });
-    var p=document.createElement("p"); p.innerHTML="<b>"+tier+"（"+items.length+" 个）：</b>"+items.join(" / "); box.appendChild(p);
-  });
-})();
 document.getElementById("btnRules").addEventListener("click",function(){show("ovRules");});
 document.getElementById("rulesClose").addEventListener("click",function(){hide("ovRules");});
-function restart(){
-  newGame(); drawDice(6); document.getElementById("lastDice").textContent="上次：— 点";
+function restart(){ showSetup(); }
+function startGame(){
+  SET.names=[document.getElementById("inName0").value.trim()||"粉色",document.getElementById("inName1").value.trim()||"黑色"];
+  PNAMES=SET.names; SHORT_NAME=SET.names; SET.started=true;
+  newGame(); rebuildTiles(); drawDice(6);
+  document.getElementById("lastDice").textContent="上次：— 点";
   document.getElementById("demandInput").value="";
   document.getElementById("demandShow").style.display="none";
-  setMsg("新局开始！轮到 <b>粉粉小鹿 · 女生</b> 先掷，掷到 6 起飞（连错有保底），隐藏任务记得偷偷看。");
-  refresh();
+  document.getElementById("demandConfirm").style.display="none";
+  hide("ovSetup");
+  setMsg("新局开始！轮到 <b>"+playerLabel(0)+"</b> 先掷，掷到 6 起飞。任务卡只有完成和跳过，每人最多跳过 3 次、跳过抽惩罚。");
+  refresh(); setTimeout(placePlanes,60);
 }
 document.getElementById("btnRestart").addEventListener("click",restart);
 
@@ -1103,8 +1261,71 @@ document.getElementById("btnBack").addEventListener("click",function(){show("ovR
     tone(); timer=setInterval(tone,1150);
   });
 })();
-setMsg("轮到 <b>粉粉小鹿 · 女生</b> 先手：点「掷骰子」，掷到 6 起飞（连错有保底），隐藏任务记得偷偷看。");
-refresh();
+/* ---------- 隐藏任务遮挡（仅隐藏任务，换人不弹窗） ---------- */
+var maskTimer=null,maskTarget=null;
+function armMask(id,ms){ disarmMask(); maskTarget=id;
+  maskTimer=setTimeout(function(){ if(document.getElementById(id).classList.contains("show")) show("ovMask"); },ms||15000); }
+function disarmMask(){ if(maskTimer)clearTimeout(maskTimer); maskTimer=null; }
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden&&maskTarget&&document.getElementById(maskTarget).classList.contains("show")) show("ovMask"); });
+(function(){ var b=document.getElementById("maskGo");
+  b.addEventListener("pointerdown",function(e){ e.preventDefault(); hide("ovMask"); if(maskTarget)armMask(maskTarget,15000); });
+})();
+document.getElementById("maskClose").addEventListener("click",function(){
+  hide("ovMask"); if(maskTarget)hide(maskTarget); disarmMask(); maskTarget=null;
+});
+
+/* ---------- 开局设置 ---------- */
+var confirmed=[false,false];
+var PALETTE=["#ff5c97","#3a3a44","#7b5ea7","#2a9d8f","#e76f51","#457b9d"];
+function showSetup(){ confirmed=[false,false]; syncSetup(); show("ovSetup"); }
+function syncSetup(){
+  [0,1].forEach(function(p){ var b=document.getElementById("confirm"+p);
+    var nm=document.getElementById("inName"+p).value.trim()||(p===0?"粉色":"黑色");
+    b.textContent=(confirmed[p]?"☑ ":"○ ")+genderOf(p)+"（"+nm+"阵营）：我已成年，了解内容尺度，同意开始；知道每人最多跳过 3 次、跳过抽惩罚";
+    b.classList.toggle("on",confirmed[p]); });
+  var ok=confirmed[0]&&confirmed[1], st=document.getElementById("btnStart");
+  st.disabled=!ok; st.style.opacity=ok?"1":".45";
+  st.textContent=ok?"✈️ 开始游戏":"两人确认后开始游戏";
+}
+[0,1].forEach(function(p){
+  document.getElementById("confirm"+p).addEventListener("click",function(){ confirmed[p]=!confirmed[p]; syncSetup(); });
+  document.getElementById("inName"+p).addEventListener("input",syncSetup);
+  var sw=document.getElementById("sw"+p);
+  PALETTE.forEach(function(c){ var b=document.createElement("button"); b.className="sw"+(SET.colors[p]===c?" on":"");
+    b.style.background=c; b.setAttribute("aria-label","配色 "+c);
+    b.addEventListener("click",function(){ SET.colors[p]=c;
+      sw.querySelectorAll(".sw").forEach(function(x){x.classList.remove("on");}); b.classList.add("on"); refresh(); });
+    sw.appendChild(b); });
+});
+function optGroup(id,fn){ document.getElementById(id).querySelectorAll(".opt").forEach(function(b){
+  b.addEventListener("click",function(){ fn(b); }); }); }
+optGroup("optIntensity",function(b){ SET.intensity=parseInt(b.dataset.v,10);
+  document.getElementById("optIntensity").querySelectorAll(".opt").forEach(function(x){x.classList.toggle("on",x===b);}); });
+optGroup("optBan",function(b){ var v=b.dataset.v; SET.ban[v]=!SET.ban[v]; b.classList.toggle("on",!!SET.ban[v]); });
+optGroup("optRules",function(b){ SET.rules=b.dataset.v;
+  document.getElementById("optRules").querySelectorAll(".opt").forEach(function(x){x.classList.toggle("on",x===b);}); });
+document.getElementById("btnStart").addEventListener("click",startGame);
+document.getElementById("rulesSetup").addEventListener("click",function(){ hide("ovRules"); showSetup(); });
+document.getElementById("rulesStore").addEventListener("click",function(){ hide("ovRules"); show("ovStore"); });
+document.getElementById("storeClose").addEventListener("click",function(){ hide("ovStore"); });
+document.getElementById("storeCopyBtn").addEventListener("click",function(){
+  var t=document.getElementById("storeCopy").textContent, btn=this;
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(function(){ btn.textContent="✅ 已复制 / Copied"; }); }
+  else btn.textContent="请长按文案手动复制";
+});
+/* ---------- EN toggle (interface + packaging) ---------- */
+document.getElementById("btnLang").addEventListener("click",function(){
+  SET.lang=SET.lang==="zh"?"en":"zh"; this.textContent=SET.lang==="zh"?"EN":"中文";
+  document.documentElement.lang=SET.lang==="zh"?"zh-CN":"en";
+  document.querySelector("h1").textContent=SET.lang==="zh"?"情侣飞行棋":"Couple Ludo";
+  document.querySelector(".sub").textContent=SET.lang==="zh"?"COUPLE LUDO · 18+ 成人情侣游戏 · 与你一起飞向终点":"PRIVATE COUPLE LUDO · 18+ ADULTS ONLY";
+  document.getElementById("rollLabel").textContent=SET.lang==="zh"?"掷骰子":"ROLL";
+  document.getElementById("setupTitle").textContent=SET.lang==="zh"?"私密飞行棋 · 开局设置":"Private Couple Ludo · Setup (18+)";
+  if(SET.lang==="en") show("ovStore");
+});
+setMsg("先完成开局设置：选强度与禁区，两人确认后开始。每人最多跳过 3 次，跳过抽惩罚。");
+refresh(); rebuildTiles(); showSetup();
 setTimeout(placePlanes,60);
 })();
 </script>

@@ -486,7 +486,7 @@
 <div class="overlay" id="ovMissions">
   <div class="sheet">
     <h2 id="missionTitle"></h2>
-    <p style="font-size:13px;color:var(--muted)">这是给你的私密灵感卡，不是必须完成的任务：愿意时找个自然时机做，不愿意就跳过或换一张，无惩罚。写「你」= 你执行，「对方」= 另一半。15 秒后自动遮挡。</p>
+    <p style="font-size:13px;color:var(--muted)">这是给你的私密灵感卡，不是必须完成的任务：愿意时找个自然时机做，不愿意就跳过或换一张，无惩罚。写「你」= 你执行，「对方」= 另一半；卡上写了男生/女生就按标注执行。15 秒后自动遮挡。</p>
     <div id="missionList"></div>
     <div class="rowbtns"><button class="alt" id="missionHide">🙈 藏起来</button></div>
   </div>
@@ -543,7 +543,7 @@
     <h3>三步上手</h3>
     <ul>
       <li>轮流掷骰子，掷到 <b>6</b> 起飞（快节奏模式连错有保底，经典模式纯随机；掷到 6 再掷一次，连续三个 6 第三个作废）。</li>
-      <li>落到图案格弹出任务卡；落到对方飞机上把对方撞回基地（无额外惩罚）。<b>只有四个发光描边的起点格是安全格</b>，站在上面不会被撞；同色普通格不安全。</li>
+      <li>落到图案格弹出任务卡，刺激任务都在棋盘格上、落格就做；每局开局棋盘格与隐藏任务都重新随机洗牌（任务组合、位置、配色每局不同），隐藏任务抽取时避开本局棋盘格任务，不会重复。落到对方飞机上把对方撞回基地（无额外惩罚）。<b>只有四个发光描边的起点格是安全格</b>，站在上面不会被撞；同色普通格不安全。</li>
       <li>绕圈后进自己一侧的箭头跑道，刚好掷到点数进中央终点；4 架全到终点获胜，愿望需对方确认才生效。</li>
     </ul>
     <h3>同意原则</h3>
@@ -572,8 +572,8 @@
     <div class="setup-sec"><h3>① 内容预览（按强度）</h3>
       <p class="preview-item"><b>温柔：</b>贴身慢舞、情话、按摩、亲吻脸颊手背等。</p>
       <p class="preview-item"><b>心动：</b>含脱衣、舌吻、亲吻身体、跪姿互动等更亲密内容。</p>
-      <p class="preview-item"><b>大胆：</b>含口交、道具、角色支配、拍照等露骨成人内容。</p>
-      <p class="preview-item">选哪档，只会出现哪档及以下的内容；禁区选中的类别永不出现。</p>
+      <p class="preview-item"><b>大胆：</b>棋盘格直接含口交、69、冰火两重天、道具、高潮等露骨内容，落到哪格做哪格，不用等隐藏格。</p>
+      <p class="preview-item">选哪档，只会出现哪档及以下的内容；禁区选中的类别永不出现。每局开局重新洗牌：棋盘格的任务组合、位置、配色和隐藏任务都随机变换，不会每局同一张棋盘；隐藏任务从没上棋盘的任务里抽，不与棋盘格任务重复。</p>
     </div>
     <div class="setup-sec"><h3>② 内容强度</h3><div class="optrow" id="optIntensity">
       <button class="opt" data-v="1">🌸 温柔</button><button class="opt on" data-v="2">💗 心动</button><button class="opt" data-v="3">🔥 大胆</button></div>
@@ -618,14 +618,14 @@
   <div class="store-copy" id="storeCopy">【中文上架文案】
 私密飞行棋（18+ 成人情侣双人游戏）
 定位：成年伴侣的亲密互动飞行棋，两人共用一台手机轮流玩。含亲密任务、隐藏灵感卡与挑战卡，未成年人请勿购买/游玩。
-卖点：开局自选内容强度（温柔/心动/大胆）与禁区；任务卡只有完成/跳过，每人一局最多跳过3次、跳过抽惩罚代替；赢家愿望需双方确认；只有隐藏任务按住显示+自动遮挡，换人不弹窗；经典/快节奏两种规则；阵营名称与配色自定义，执行者按男生/女生标注。
+卖点：开局自选内容强度（温柔/心动/大胆）与禁区；刺激任务直接上棋盘格、落格就做，隐藏任务每局与棋盘格不重复；任务卡只有完成/跳过，每人一局最多跳过3次、跳过抽惩罚代替；赢家愿望需双方确认；只有隐藏任务按住显示+自动遮挡，换人不弹窗；经典/快节奏两种规则；阵营名称与配色自定义，执行者按男生/女生标注。
 隐私：无账号、无联网、不收集不上传任何数据，进度只存在本机页面内，关页面即清除。
 适用年龄：18 岁以上。平台素材建议：封面只用棋盘+飞机+爱心（无人物、无露骨图），截图用开局设置/棋盘/同意按钮三张，标题与简介首行标注 18+，按目标平台现行成人内容政策逐项核对后再提交。
 
 [ENGLISH LISTING]
 Private Couple Ludo (18+ Adults-Only Couples Game)
 A pass-and-play ludo game for adult partners on one phone, with intimate task cards, secret inspiration cards and challenge cards. Not for minors.
-Highlights: choose content intensity (Gentle / Spicy / Bold) and off-limits categories before you start; task cards offer only Complete or Skip — max 3 skips per player per game, and skipping draws a punishment card instead; the winner's wish only counts if the partner confirms; only secret cards use hold-to-reveal and auto-masking, with no pop-ups between turns; Classic or Fast rules; custom camp names and colors, with the executor always labeled as the man or the woman.
+Highlights: choose content intensity (Gentle / Spicy / Bold) and off-limits categories before you start; the spiciest tasks sit right on the board tiles and secret cards never duplicate the board tasks of that game; task cards offer only Complete or Skip — max 3 skips per player per game, and skipping draws a punishment card instead; the winner's wish only counts if the partner confirms; only secret cards use hold-to-reveal and auto-masking, with no pop-ups between turns; Classic or Fast rules; custom camp names and colors, with the executor always labeled as the man or the woman.
 Privacy: no account, no network, no data collected or uploaded; game state lives only in this page on your device.
 Age rating: 18+. Store assets: cover = board + planes + heart only (no people, no explicit imagery); screenshots = setup, board, consent buttons; put 18+ in the first line of title/description; verify against each platform's current adult-content policy before submitting.</div>
   <div class="rowbtns"><button class="ok" id="storeCopyBtn">📋 复制文案 / Copy</button>
@@ -714,6 +714,38 @@ var MISSIONS=[
  {e:"🛏️",n:"姿势解锁",c:"偷袭亲密",d:"你主动选一个平时少用的姿势，由你主导和对方做 1 分钟"},
  {e:"💓",n:"高潮任务",c:"偷袭亲密",d:"你用手、嘴或道具把对方弄到高潮，或弄到接近高潮、主动求饶为止；对方喊停立刻停"}
 ];
+/* 隐藏任务的棋盘格版本：刺激任务直接上棋盘，落格就做；key 与 MISSIONS 一一对应，
+   每局分配时棋盘先拿最刺激的，隐藏任务只从没上棋盘的任务里抽，保证不冲突 */
+var SPICY_TILES=[
+ {key:"m0",e:"👄",n:"偷袭口交格",w:"girl",lv:3,cats:["私密"],d:"女生主动给男生口交 1 分钟，男生喊停才停"},
+ {key:"m1",e:"🧎",n:"跪下伺候格",w:"boy",lv:3,cats:["私密","角色"],d:"男生跪在女生面前，用嘴伺候女生 2 分钟，期间抬头看着女生"},
+ {key:"m2",e:"🍒",n:"胸前攻势格",w:"girl",lv:2,cats:["脱衣"],d:"女生脱掉上衣，用胸口贴着男生的敏感部位慢慢蹭 1 分钟，男生不许伸手碰她"},
+ {key:"m3",e:"👅",n:"全身巡游格",w:"boy",lv:3,cats:["私密"],d:"男生从女生的脖子一路亲、舔到大腿内侧，慢慢来，至少 1 分钟"},
+ {key:"m4",e:"🔥",n:"浅尝辄止格",w:"both",lv:3,cats:["私密"],d:"双方一起：进入状态后动 5 下就停 10 秒，循环三次，节奏由女生主导，男生不许加速"},
+ {key:"m5",e:"🪞",n:"镜前play格",w:"both",lv:3,cats:["私密"],d:"双方一起：到镜子前以后入的姿势做 1 分钟，两个人都要看着镜子里的对方"},
+ {key:"m6",e:"🎥",n:"私密影像格",w:"both",lv:3,cats:["拍照","私密"],d:"双方一起：拍一张私密照片或一段亲密视频，拍完两个人一起欣赏；只留给两个人看，任何一方说删就立刻删"},
+ {key:"m7",e:"👗",n:"脱衣秀格",w:"boy",lv:2,cats:["脱衣"],d:"男生当着女生的面一件一件脱到只剩内衣，慢慢脱至少 30 秒，女生不许碰他"},
+ {key:"m8",e:"🍆",n:"道具攻势格",w:"boy",lv:3,cats:["道具","私密"],d:"男生用按摩棒逗女生的敏感部位 2 分钟，忽快忽慢，女生求饶或喊停才停"},
+ {key:"m9",e:"💦",n:"弄到求饶格",w:"girl",lv:3,cats:["私密"],d:"女生用手或嘴把男生弄硬，并持续到男生主动求她继续或停下为止"},
+ {key:"m10",e:"🤏",n:"伸手偷袭格",w:"boy",lv:3,cats:["私密"],d:"男生趁女生掷骰子或看棋盘不注意，把手伸进女生裤子里揉 30 秒"},
+ {key:"m11",e:"🔄",n:"互相口格",w:"both",lv:3,cats:["私密"],d:"双方一起：以 69 的姿势互相口 1 分钟"},
+ {key:"m12",e:"🧊",n:"冰火两重天格",w:"girl",lv:3,cats:["道具","私密"],d:"女生含一口冰水或冰块，再去亲吻、舔男生的敏感部位 30 秒"},
+ {key:"m13",e:"🙈",n:"蒙眼任你摆布格",w:"boy",lv:2,cats:["道具","私密"],d:"男生蒙住女生的眼睛，亲吻抚摸女生全身敏感处 2 分钟，让女生猜下一步碰哪里"},
+ {key:"m14",e:"👑",n:"主人命令格",w:"girl",lv:2,cats:["角色"],d:"女生以主人的语气命令男生做三件亲密小事（比如脱一件衣服、跪下、喊亲密昵称），男生照做算完成"},
+ {key:"m15",e:"🐱",n:"小猫伺候格",w:"boy",lv:2,cats:["角色"],d:"男生学小猫爬到女生身边，蹭女生、舔女生的手指和脖子，伺候 1 分钟"},
+ {key:"m16",e:"💋",n:"种草莓格",w:"boy",lv:1,cats:[],d:"男生在女生的脖子或锁骨上留一个吻痕，女生不许躲"},
+ {key:"m17",e:"🍷",n:"嘴对嘴喂格",w:"both",lv:1,cats:[],d:"双方一起：女生用嘴喂男生喝酒或喝水，连续喂三口，不许洒出来"},
+ {key:"m18",e:"💃",n:"膝上舞格",w:"girl",lv:2,cats:[],d:"女生坐到男生腿上贴身扭动 30 秒，男生不许伸手扶她"},
+ {key:"m19",e:"👂",n:"耳边脏话格",w:"boy",lv:3,cats:[],d:"男生贴着女生的耳朵说一句最露骨的dirty talk，让女生脸红或有反应，女生承认算完成"},
+ {key:"m20",e:"✋",n:"手活挑战格",w:"girl",lv:3,cats:["私密"],d:"女生用手帮男生 1 分钟，快慢节奏由男生指挥，女生必须照做"},
+ {key:"m21",e:"👅",n:"舔耳颈格",w:"boy",lv:2,cats:[],d:"男生舔女生的耳后到脖子再到锁骨 30 秒，中间轻轻咬一口"},
+ {key:"m22",e:"🔥",n:"壁咚强吻格",w:"girl",lv:2,cats:[],d:"女生把男生壁咚，强吻并抚摸男生 30 秒，男生推不开她算完成"},
+ {key:"m23",e:"🎬",n:"看片照做格",w:"both",lv:3,cats:["拍照","私密"],d:"双方一起：找一段AV片段一起看，看完照着里面的一个动作做一遍"},
+ {key:"m24",e:"🛏️",n:"姿势解锁格",w:"both",lv:3,cats:["私密"],d:"双方一起：选一个平时少用的姿势，由女生主导做 1 分钟"},
+ {key:"m25",e:"💓",n:"高潮任务格",w:"boy",lv:3,cats:["私密","道具"],d:"男生用手、嘴或道具把女生弄到高潮，或弄到接近高潮、主动求饶为止；女生喊停立刻停"}
+];
+SPECIALS.forEach(function(x,i){ x.key="s"+i; });
+MISSIONS.forEach(function(x,i){ x.key="m"+i; x.lv=SPICY_TILES[i].lv; x.cats=SPICY_TILES[i].cats; });
 var PUNISH=[
  {t:"轻惩罚",c:"语言类",x:"me",d:"{me}对{you}说一句最撩的情话，{you}不满意就换一句重说"},
  {t:"轻惩罚",c:"服务类",x:"me",d:"{me}给{you}按摩肩膀 1 分钟"},
@@ -767,6 +799,10 @@ function levelOf(t){ if(/口交|69|高潮|按摩棒|后入|进入状态|私密�
  if(/脱|舔|咬|跪|胸|屁股|舌吻|内衣|敏感|耳垂|喉结|腰窝|大腿/.test(t))return 2; return 1;}
 function allowedText(t){ if(levelOf(t)>SET.intensity)return false; var c=tagCats(t);
  for(var i=0;i<c.length;i++) if(SET.ban[c[i]])return false; return true;}
+function entryLevel(x){ return x.lv||levelOf(x.n+x.d+(x.c||"")); }
+function entryAllowed(x){ if(entryLevel(x)>SET.intensity)return false;
+ var c=(x.cats||[]).concat(tagCats(x.n+x.d));
+ for(var i=0;i<c.length;i++) if(SET.ban[c[i]])return false; return true; }
 function filteredPool(arr,get){ var f=arr.filter(function(x){return allowedText(get(x));}); return f.length?f:arr.slice(0,6); }
 /* 52格环路坐标 (row,col) */
 var LOOP=[[6,1],[6,2],[6,3],[6,4],[6,5],[5,6],[4,6],[3,6],[2,6],[1,6],[0,6],[0,7],[0,8],[1,8],[2,8],[3,8],[4,8],[5,8],[6,9],[6,10],[6,11],[6,12],[6,13],[6,14],[7,14],[8,14],[8,13],[8,12],[8,11],[8,10],[8,9],[9,8],[10,8],[11,8],[12,8],[13,8],[14,8],[14,7],[14,6],[13,6],[12,6],[11,6],[10,6],[9,6],[8,5],[8,4],[8,3],[8,2],[8,1],[8,0],[7,0],[6,0]];
@@ -776,10 +812,80 @@ var SAFE={0:1,13:1,26:1,39:1};
 /* 特殊格分布：环路下标 -> SPECIALS下标 */
 var TILEIDX=[]; for(var _li=0;_li<52;_li++){ if(_li!==0&&_li!==13&&_li!==26&&_li!==39) TILEIDX.push(_li); }
 var TILEMAP={};
-function rebuildTiles(){ var pool=shuffle(filteredPool(SPECIALS,function(x){return x.n+x.d;})); TILEMAP={};
- TILEIDX.forEach(function(li,i){ TILEMAP[li]=pool[i%pool.length]; });
- TILEIDX.forEach(function(li){ var rc=LOOP[li], el=cellEls[key(rc[0],rc[1])];
-   if(el) el.innerHTML='<span class="em" aria-hidden="true">'+TILEMAP[li].e+"</span>"; }); }
+function hiddenCard(x){
+ if(x.key.charAt(0)==="m"){ var m=MISSIONS[parseInt(x.key.slice(1),10)];
+   return {key:x.key,e:m.e,n:m.n,c:m.c,d:m.d,done:false,skipped:false}; }
+ return {key:x.key,e:x.e,n:x.n.replace(/格$/,""),c:"秘密灵感",d:x.d,done:false,skipped:false};
+}
+/* 每局统一分配任务，每次打开/开局都重新随机洗牌：
+   按强度加权抽取上棋盘的任务组合（越刺激越容易上棋盘、落格就做，但每局抽到哪几张不同），
+   再把任务位置和格子配色打乱；隐藏任务从本局没上棋盘的任务里随机抽，两边不重复、不冲突；
+   池子小时棋盘格允许重复填充 */
+function allocateTasks(){
+ var pool=SPECIALS.concat(SPICY_TILES).filter(entryAllowed);
+ var reserve=pool.length>6?Math.min(6,pool.length-6):0;
+ var distinct=Math.min(48,pool.length-reserve);
+ /* 加权随机抽样：lv3 权重最高、lv1 最低，刺激任务大多在棋盘上，又不每局同一套 */
+ var weights=[0,1,2.2,4];
+ var scored=pool.map(function(x){
+   return {x:x,score:Math.pow(Math.random(),1/weights[entryLevel(x)])};
+ });
+ scored.sort(function(a,b){ return b.score-a.score; });
+ var selected=scored.slice(0,distinct).map(function(s){ return s.x; });
+ var remaining=scored.slice(distinct).map(function(s){ return s.x; });
+ function replaceableIndex(){
+   var best=-1;
+   selected.forEach(function(x,i){
+     if(x.swap||x.back)return;
+     if(best<0||entryLevel(x)<entryLevel(selected[best]))best=i;
+   });
+   return best;
+ }
+ /* 最高档全上棋盘：刺激任务一个不落、落格就做（放得下时）；其余格子随机抽，
+    所以每局棋盘组合仍不同。最高档放不下时（如温柔档）至少三分之二上棋盘 */
+ var topTotal=pool.filter(function(x){ return entryLevel(x)===SET.intensity; }).length;
+ var topTarget=topTotal<=distinct?topTotal:Math.ceil(topTotal*2/3);
+ while(selected.filter(function(x){ return entryLevel(x)===SET.intensity; }).length<topTarget){
+   var ri=remaining.findIndex(function(x){ return entryLevel(x)===SET.intensity&&!x.swap&&!x.back; });
+   var si=replaceableIndex();
+   if(ri<0||si<0||entryLevel(selected[si])>=SET.intensity)break;
+   var tmp=selected[si]; selected[si]=remaining[ri]; remaining[ri]=tmp;
+ }
+ /* 交换/后退等机制格必须上棋盘：与棋盘上最温柔的普通格互换位置 */
+ remaining.filter(function(x){return x.swap||x.back;}).forEach(function(mech){
+   var si=replaceableIndex();
+   if(si>=0){ remaining[remaining.indexOf(mech)]=selected[si]; selected[si]=mech; }
+ });
+ var cand=remaining.filter(function(x){return !x.swap&&!x.back;});
+ while(cand.length<reserve&&selected.length){
+   var si2=replaceableIndex();
+   if(si2<0)break;
+   cand.push(selected.splice(si2,1)[0]);
+ }
+ /* 隐藏任务从没上棋盘的任务里纯随机抽（含刺激任务），再随机分给两人 */
+ cand=shuffle(cand);
+ var hiddenEntries=cand.slice(0,reserve);
+ S.hiddenPool=cand.slice(reserve).map(hiddenCard);
+ var cards=hiddenEntries.map(hiddenCard), half=Math.ceil(cards.length/2);
+ S.missions=[cards.slice(0,half),cards.slice(half)];
+ var tiles=selected.slice();
+ var fill=selected.filter(function(x){return !x.swap&&!x.back;});
+ if(!fill.length)fill=selected;
+ while(tiles.length<48&&fill.length)tiles.push(fill[Math.floor(Math.random()*fill.length)]);
+ tiles=shuffle(tiles);
+ TILEMAP={};
+ TILEIDX.forEach(function(li,i){ TILEMAP[li]=tiles[i%tiles.length]; });
+ if(typeof cellEls!=="undefined"&&cellEls){
+   /* 格子配色每局重新打乱（四色各 12 格），棋盘外观每局也不一样 */
+   var colors=shuffle(TILEIDX.map(function(_,i){ return i%4; }));
+   TILEIDX.forEach(function(li,i){ var rc=LOOP[li], el=cellEls[key(rc[0],rc[1])];
+     if(el){
+       el.classList.remove("cyc0","cyc1","cyc2","cyc3");
+       el.classList.add("cyc"+colors[i]);
+       el.innerHTML='<span class="em" aria-hidden="true">'+TILEMAP[li].e+"</span>";
+     } });
+ }
+}
 var FINISH=57;
 
 /* ---------- 状态 ---------- */
@@ -787,9 +893,7 @@ var S;
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function newGame(){
   S={cur:0, planes:[[-1,-1,-1,-1],[-1,-1,-1,-1]], dice:0, phase:"roll", sixStreak:0, noSix:[0,0], punishBag:[], lastPunish:-1,
-     movable:[], turn:1, skipsLeft:[3,3], doubleDice:[false,false], missions:[[],[]], pendingAfter:null, lastMoved:null, swapPlane:null, over:false};
-  var mp=filteredPool(MISSIONS,function(x){return x.n+x.d+x.c;});
-  [0,1].forEach(function(p){ S.missions[p]=shuffle(mp.map(function(m){return MISSIONS.indexOf(m);})).slice(0,3).map(function(i){return {idx:i,done:false};}); });
+     movable:[], turn:1, skipsLeft:[3,3], doubleDice:[false,false], missions:[[],[]], hiddenPool:[], pendingAfter:null, lastMoved:null, swapPlane:null, over:false};
 }
 newGame();
 
@@ -1134,7 +1238,7 @@ function renderMissions(){
   document.getElementById("missionTitle").textContent="🃏 "+playerLabel(S.cur)+" 的隐藏任务";
   var list=document.getElementById("missionList"); list.innerHTML="";
   S.missions[S.cur].forEach(function(m,mi){
-    var md=MISSIONS[m.idx];
+    var md=m;
     var row=document.createElement("div"); row.className="mission"+(m.done?" done":"");
     row.innerHTML='<span class="t"><span class="mission-who">'+md.c+'</span>'+md.e+" <b>"+md.n+"</b>："+md.d+"</span>";
     if(!m.done){
@@ -1148,8 +1252,11 @@ function renderMissions(){
       sk.addEventListener("click",function(){ m.done=true; m.skipped=true; renderMissions(); });
       var sw=document.createElement("button"); sw.textContent="换一张"; sw.style.background="#3a3a44";
       sw.addEventListener("click",function(){
-        var pool=filteredPool(MISSIONS,function(x){return x.n+x.d+x.c;});
-        m.idx=MISSIONS.indexOf(pool[Math.floor(Math.random()*pool.length)]); renderMissions();
+        if(!S.hiddenPool.length){ sw.textContent="没有可换的了"; return; }
+        var ni=Math.floor(Math.random()*S.hiddenPool.length);
+        var fresh=S.hiddenPool.splice(ni,1)[0];
+        S.hiddenPool.push({key:m.key,e:m.e,n:m.n,c:m.c,d:m.d,done:false,skipped:false});
+        S.missions[S.cur][mi]=fresh; renderMissions();
       });
       var btns=document.createElement("span"); btns.style.display="flex"; btns.style.flexDirection="column"; btns.style.gap="6px";
       btns.appendChild(b); btns.appendChild(sw); btns.appendChild(sk); row.appendChild(btns);
@@ -1193,7 +1300,7 @@ function winGame(){
   var w=S.cur, loser=1-w;
   document.getElementById("winTitle").textContent="🎉 "+playerLabel(w)+" 赢啦！";
   var un=[];
-  [0,1].forEach(function(p){ S.missions[p].forEach(function(m){ if(!m.done)un.push({p:p,m:MISSIONS[m.idx]}); }); });
+  [0,1].forEach(function(p){ S.missions[p].forEach(function(m){ if(!m.done)un.push({p:p,m:m}); }); });
   var box=document.getElementById("unfinishedBox");
   if(un.length){
     box.innerHTML="<p style='text-align:center;color:var(--muted);font-size:13px'>还有 "+un.length+" 张隐藏任务没做——没关系，无惩罚，想做再做。</p>";
@@ -1228,13 +1335,13 @@ function restart(){ showSetup(); }
 function startGame(){
   SET.names=[document.getElementById("inName0").value.trim()||"粉色",document.getElementById("inName1").value.trim()||"黑色"];
   PNAMES=SET.names; SHORT_NAME=SET.names; SET.started=true;
-  newGame(); rebuildTiles(); drawDice(6);
+  newGame(); allocateTasks(); drawDice(6);
   document.getElementById("lastDice").textContent="上次：— 点";
   document.getElementById("demandInput").value="";
   document.getElementById("demandShow").style.display="none";
   document.getElementById("demandConfirm").style.display="none";
   hide("ovSetup");
-  setMsg("新局开始！轮到 <b>"+playerLabel(0)+"</b> 先掷，掷到 6 起飞。任务卡只有完成和跳过，每人最多跳过 3 次、跳过抽惩罚。");
+  setMsg("新局开始！本局棋盘格和隐藏任务已重新随机洗牌。轮到 <b>"+playerLabel(0)+"</b> 先掷，掷到 6 起飞。任务卡只有完成和跳过，每人最多跳过 3 次、跳过抽惩罚。");
   refresh(); setTimeout(placePlanes,60);
 }
 document.getElementById("btnRestart").addEventListener("click",restart);
@@ -1325,7 +1432,7 @@ document.getElementById("btnLang").addEventListener("click",function(){
   if(SET.lang==="en") show("ovStore");
 });
 setMsg("先完成开局设置：选强度与禁区，两人确认后开始。每人最多跳过 3 次，跳过抽惩罚。");
-refresh(); rebuildTiles(); showSetup();
+refresh(); allocateTasks(); showSetup();
 setTimeout(placePlanes,60);
 })();
 </script>
